@@ -1,0 +1,23 @@
+(module "SOT323" (layer F.Cu) (tedit 5F5765E0)
+  (attr smd)
+  (fp_text reference "Q" (at 0 0) (layer B.SilkS) hide
+    (effects (font (size 1.524 1.524) (thickness 0.05)) (justify mirror))
+    (tstamp 9955de1d-a8fd-4955-879c-648e537f97bf)
+  )
+  (fp_text value "SOT323" (at 0 0) (layer B.SilkS) hide
+    (effects (font (size 1.524 1.524) (thickness 0.05)) (justify mirror))
+    (tstamp e58c5c0a-dd3b-4b93-87c4-8c0e2ac3ee06)
+  )
+  (fp_line (start 0.6985 -1.27) (end -0.6985 -1.27) (layer F.SilkS) (width 0.2) (tstamp 3cc97b18-1a5c-420a-b8ab-78a69da3ba40))
+  (fp_line (start 0.6985 1.27) (end -0.6985 1.27) (layer F.SilkS) (width 0.2) (tstamp 4dafb55f-b23e-4645-9253-1b1bde40e3c6))
+  (fp_line (start 0.6985 1.27) (end 0.6985 0.635) (layer F.SilkS) (width 0.2) (tstamp 56b610fb-f85e-4919-906c-e86ac1cd5767))
+  (fp_line (start 0.6985 -0.635) (end 0.6985 -1.27) (layer F.SilkS) (width 0.2) (tstamp 61135086-c66c-4660-9db8-2ba8ed5e6768))
+  (pad "1" smd rect (at -0.95 -0.65) (size 0.9 0.7) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp 37e197eb-d775-49f0-9013-5ac55c03e0e7))
+  (pad "2" smd rect (at -0.95 0.65) (size 0.9 0.7) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp 7dcef244-789d-4794-b1b7-3bd60d956ae6))
+  (pad "3" smd rect (at 0.95 0) (size 0.9 0.7) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp 663158c5-4a7c-4979-ba7d-2fc2d98e4474))
+  (model "${KISYS3DMOD}/Package_TO_SOT_SMD.3dshapes/SOT-323_SC-70.step"
+    (offset (xyz 0 0 0))
+    (scale (xyz 1 1 1))
+    (rotate (xyz 0 0 0))
+  )
+)

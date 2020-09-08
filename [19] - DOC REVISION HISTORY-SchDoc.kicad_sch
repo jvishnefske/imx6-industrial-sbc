@@ -1,0 +1,76 @@
+(kicad_sch (version 20200828) (generator eeschema)
+
+  (page 16 20)
+
+  (paper "A3")
+
+  (title_block
+    (title "[19] - DOC REVISION HISTORY-SchDoc")
+    (date "27 03 2020")
+  )
+
+  (lib_symbols
+  )
+
+
+  (text "01-AUG-2013" (at 25.4 55.7022 0)
+    (effects (font (size 3.048 3.048)) (justify left bottom))
+  )
+  (text "19-AUG-2013" (at 25.4 68.4022 0)
+    (effects (font (size 3.048 3.048)) (justify left bottom))
+  )
+  (text "21-AUG-2013" (at 25.4 91.2622 0)
+    (effects (font (size 3.048 3.048)) (justify left bottom))
+  )
+  (text "22-AUG-2013" (at 25.4 114.1222 0)
+    (effects (font (size 3.048 3.048)) (justify left bottom))
+  )
+  (text "23-AUG-2013" (at 25.4 136.9822 0)
+    (effects (font (size 3.048 3.048)) (justify left bottom))
+  )
+  (text "27-AUG-2013" (at 25.4 149.6822 0)
+    (effects (font (size 3.048 3.048)) (justify left bottom))
+  )
+  (text "08-SEP-2020" (at 25.4 162.56 0)
+    (effects (font (size 3.048 3.048)) (justify left bottom))
+  )
+  (text "Some HDMI and Ethernet signals swapped on J1" (at 68.58 55.7022 0)
+    (effects (font (size 3.048 3.048) (thickness 0.6096) bold) (justify left bottom))
+  )
+  (text "Signals for SPI FLASH has been moved to CSPI3" (at 68.58 68.4022 0)
+    (effects (font (size 3.048 3.048) (thickness 0.6096) bold) (justify left bottom))
+  )
+  (text "Added additional capacitors to +2V5 and +1V1_VDDSOC_CAP"
+    (at 68.58 78.5622 0)
+    (effects (font (size 3.048 3.048) (thickness 0.6096) bold) (justify left bottom))
+  )
+  (text "Added resistor from CPU_XTALO to GND" (at 68.58 91.2622 0)
+    (effects (font (size 3.048 3.048) (thickness 0.6096) bold) (justify left bottom))
+  )
+  (text "I2C3_SDA and I2C3_SCL has been moved to another CPU pins"
+    (at 68.58 101.4222 0)
+    (effects (font (size 3.048 3.048) (thickness 0.6096) bold) (justify left bottom))
+  )
+  (text "Always powered voltage change level to 3V0 - supply voltage +3V0_ALWAYS"
+    (at 68.58 114.1222 0)
+    (effects (font (size 3.048 3.048) (thickness 0.6096) bold) (justify left bottom))
+  )
+  (text "Added bead to connect together +1V2_ETH and +1V375 (Only for testing purpose)."
+    (at 68.58 124.2822 0)
+    (effects (font (size 3.048 3.048) (thickness 0.6096) bold) (justify left bottom))
+  )
+  (text "Added resistor to connect SLEEP pin of TPS62175DQCT to +3V0_ALWAYS."
+    (at 68.58 136.9822 0)
+    (effects (font (size 3.048 3.048) (thickness 0.6096) bold) (justify left bottom))
+  )
+  (text "On connector J1 added BOOT_MODE signal to select boot source."
+    (at 68.58 149.6822 0)
+    (effects (font (size 3.048 3.048) (thickness 0.6096) bold) (justify left bottom))
+  )
+  (text "Translated to KiCad format" (at 68.58 162.56 0)
+    (effects (font (size 3.048 3.048) (thickness 0.6096) bold) (justify left bottom))
+  )
+  (text "DOC: REVISION HISTORY" (at 139.7 40.64 0)
+    (effects (font (size 7.3152 7.3152) (thickness 1.463) bold) (justify left bottom))
+  )
+)

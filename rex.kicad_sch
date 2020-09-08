@@ -1,0 +1,2722 @@
+(kicad_sch (version 20200828) (generator eeschema)
+
+  (page 1 20)
+
+  (paper "A4")
+
+  (lib_symbols
+  )
+
+
+  (sheet (at 54.61 40.64) (size 35.56 30.48)
+    (stroke (width 0.001) (type solid) (color 132 0 132 1))
+    (fill (color 255 255 255 0.0000))
+    (uuid 51f37720-f299-449c-a1c5-6421f2463239)
+    (property "Sheet name" "BLOCK DIAGRAM" (id 0) (at 64.77 54.61 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheet file" "[02] - BLOCK DIAGRAM-SchDoc.kicad_sch" (id 1) (at 54.61 53.8489 0)
+      (effects (font (size 1.27 1.27)) (justify left top) hide)
+    )
+  )
+
+  (sheet (at 93.98 40.64) (size 35.56 30.48)
+    (stroke (width 0) (type solid) (color 132 0 132 1))
+    (fill (color 255 255 255 0.0000))
+    (uuid 00000000-0000-0000-0000-00005e7db854)
+    (property "Sheet name" "CONNECTORS" (id 0) (at 100.33 55.2445 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheet file" "[03] - CONNECTORS.kicad_sch" (id 1) (at 93.98 61.4685 0)
+      (effects (font (size 1.27 1.27)) (justify left top) hide)
+    )
+  )
+
+  (sheet (at 15.24 40.64) (size 35.56 30.48)
+    (stroke (width 0.001) (type solid) (color 132 0 132 1))
+    (fill (color 255 255 255 0.0000))
+    (uuid 5336db15-af48-4171-b0db-4d37fe10f044)
+    (property "Sheet name" "COVER PAGE" (id 0) (at 21.59 55.2441 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheet file" "[01] - COVER PAGE-SchDoc.kicad_sch" (id 1) (at 15.24 53.8489 0)
+      (effects (font (size 1.27 1.27)) (justify left top) hide)
+    )
+  )
+
+  (sheet (at 93.98 74.93) (size 35.56 30.48)
+    (stroke (width 0.001) (type solid) (color 132 0 132 1))
+    (fill (color 255 255 255 0.0000))
+    (uuid 2637e4b9-4089-46e9-98ec-73d39261c60b)
+    (property "Sheet name" "CPU - JTAG, CONTROL" (id 0) (at 100.33 89.5341 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheet file" "[10] - CPU - JTAG, CONTROL-SchDoc.kicad_sch" (id 1) (at 93.98 89.4089 0)
+      (effects (font (size 1.27 1.27)) (justify left top) hide)
+    )
+  )
+
+  (sheet (at 15.24 74.93) (size 35.56 30.48)
+    (stroke (width 0.001) (type solid) (color 132 0 132 1))
+    (fill (color 255 255 255 0.0000))
+    (uuid 53adb98f-9d8c-49c0-800c-5440e41d4833)
+    (property "Sheet name" "CPU - SPI, I2C, SD, MMC" (id 0) (at 21.59 89.5341 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheet file" "[08] - CPU - SPI, I2C, SD, MMC-SchDoc.kicad_sch" (id 1) (at 15.24 89.4089 0)
+      (effects (font (size 1.27 1.27)) (justify left top) hide)
+    )
+  )
+
+  (sheet (at 54.61 74.93) (size 35.56 30.48)
+    (stroke (width 0.001) (type solid) (color 132 0 132 1))
+    (fill (color 255 255 255 0.0000))
+    (uuid de97a279-f3cf-4fed-b979-80364415c428)
+    (property "Sheet name" "CPU - UART, AUDIO" (id 0) (at 60.96 89.5341 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheet file" "[09] - CPU - UART, AUDIO-SchDoc.kicad_sch" (id 1) (at 54.61 89.4089 0)
+      (effects (font (size 1.27 1.27)) (justify left top) hide)
+    )
+  )
+
+  (sheet (at 170.18 74.93) (size 35.56 30.48)
+    (stroke (width 0.001) (type solid) (color 132 0 132 1))
+    (fill (color 255 255 255 0.0000))
+    (uuid 1476e0d6-78e4-452a-aee8-a9762d336270)
+    (property "Sheet name" "CPU - UNUSED" (id 0) (at 176.53 89.5341 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheet file" "[12] - CPU - UNUSED-SchDoc.kicad_sch" (id 1) (at 170.18 89.4089 0)
+      (effects (font (size 1.27 1.27)) (justify left top) hide)
+    )
+  )
+
+  (sheet (at 247.65 40.64) (size 35.56 30.48)
+    (stroke (width 0.001) (type solid) (color 132 0 132 1))
+    (fill (color 255 255 255 0.0000))
+    (uuid 6e91bc87-847d-42cc-b618-d1e8483e9f58)
+    (property "Sheet name" "CPU - USB, ETHERNET" (id 0) (at 254 55.2441 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheet file" "[07] - CPU - USB, ETHERNET-SchDoc.kicad_sch" (id 1) (at 247.65 55.1189 0)
+      (effects (font (size 1.27 1.27)) (justify left top) hide)
+    )
+  )
+
+  (sheet (at 132.08 40.64) (size 35.56 30.48)
+    (stroke (width 0.001) (type solid) (color 132 0 132 1))
+    (fill (color 255 255 255 0.0000))
+    (uuid b493355e-8d93-48c9-8f46-b51805a9921b)
+    (property "Sheet name" "CPU-DDR3, DDR3 MEM" (id 0) (at 138.43 55.2441 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheet file" "[04] - CPU - DDR3, DDR3 MEM-SchDoc.kicad_sch" (id 1) (at 132.08 55.1189 0)
+      (effects (font (size 1.27 1.27)) (justify left top) hide)
+    )
+  )
+
+  (sheet (at 208.28 40.64) (size 35.56 30.48)
+    (stroke (width 0.001) (type solid) (color 132 0 132 1))
+    (fill (color 255 255 255 0.0000))
+    (uuid 9972d3e4-ac9f-4334-9bf5-d918cae83bcc)
+    (property "Sheet name" "CPU-HDMI, LVDS" (id 0) (at 214.63 55.2441 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheet file" "[06] - CPU - HDMI, LVDS-SchDoc.kicad_sch" (id 1) (at 208.28 55.1189 0)
+      (effects (font (size 1.27 1.27)) (justify left top) hide)
+    )
+  )
+
+  (sheet (at 170.18 40.64) (size 35.56 30.48)
+    (stroke (width 0.001) (type solid) (color 132 0 132 1))
+    (fill (color 255 255 255 0.0000))
+    (uuid ae5de89b-008f-4db3-968f-5147a988e14a)
+    (property "Sheet name" "CPU-PCIE, SATA" (id 0) (at 176.53 55.2441 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheet file" "[05] - CPU - PCIE, SATA-SchDoc.kicad_sch" (id 1) (at 170.18 55.1189 0)
+      (effects (font (size 1.27 1.27)) (justify left top) hide)
+    )
+  )
+
+  (sheet (at 132.08 74.93) (size 35.56 30.48)
+    (stroke (width 0.001) (type solid) (color 132 0 132 1))
+    (fill (color 255 255 255 0.0000))
+    (uuid 694b4555-edb9-47cf-9cac-d13fbd479eb6)
+    (property "Sheet name" "CPU-POWER" (id 0) (at 138.43 89.5341 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheet file" "[11] - CPU - POWER-SchDoc.kicad_sch" (id 1) (at 132.08 89.4089 0)
+      (effects (font (size 1.27 1.27)) (justify left top) hide)
+    )
+  )
+
+  (sheet (at 170.18 109.22) (size 35.56 30.48)
+    (stroke (width 0.001) (type solid) (color 132 0 132 1))
+    (fill (color 255 255 255 0.0000))
+    (uuid f9f2d366-009f-4378-9794-ad9d55e7e186)
+    (property "Sheet name" "DOC REVISION HISTORY" (id 0) (at 176.53 123.8241 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheet file" "[19] - DOC REVISION HISTORY-SchDoc.kicad_sch" (id 1) (at 170.18 122.4289 0)
+      (effects (font (size 1.27 1.27)) (justify left top) hide)
+    )
+  )
+
+  (sheet (at 208.28 74.93) (size 35.56 30.48)
+    (stroke (width 0.001) (type solid) (color 132 0 132 1))
+    (fill (color 255 255 255 0.0000))
+    (uuid 3fa318df-d681-43b1-a67c-b41a78e79c51)
+    (property "Sheet name" "ETHERNET_PHY" (id 0) (at 214.63 89.5341 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheet file" "[13] - ETHERNET PHY-SchDoc.kicad_sch" (id 1) (at 208.28 89.4089 0)
+      (effects (font (size 1.27 1.27)) (justify left top) hide)
+    )
+  )
+
+  (sheet (at 93.98 109.22) (size 35.56 30.48)
+    (stroke (width 0.001) (type solid) (color 132 0 132 1))
+    (fill (color 255 255 255 0.0000))
+    (uuid 2cc53835-1d95-4876-b8e3-4ebcc256844d)
+    (property "Sheet name" "MECH" (id 0) (at 100.33 123.8241 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheet file" "[17] - MECH-SchDoc.kicad_sch" (id 1) (at 93.98 122.4289 0)
+      (effects (font (size 1.27 1.27)) (justify left top) hide)
+    )
+  )
+
+  (sheet (at 132.08 109.22) (size 35.56 30.48)
+    (stroke (width 0.001) (type solid) (color 132 0 132 1))
+    (fill (color 255 255 255 0.0000))
+    (uuid 1bdc971a-df72-476a-a3a2-33a5607b801c)
+    (property "Sheet name" "POWER SEQUENCING" (id 0) (at 138.43 123.8241 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheet file" "[18] - POWER SEQUENCING-SchDoc.kicad_sch" (id 1) (at 132.08 122.4289 0)
+      (effects (font (size 1.27 1.27)) (justify left top) hide)
+    )
+  )
+
+  (sheet (at 54.61 109.22) (size 35.56 30.48)
+    (stroke (width 0.001) (type solid) (color 132 0 132 1))
+    (fill (color 255 255 255 0.0000))
+    (uuid c7195354-9f57-4693-8a61-ae7b5804d14e)
+    (property "Sheet name" "PWR 2V5, 1V5-SchDoc" (id 0) (at 60.96 123.8241 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheet file" "[16] - PWR 2V5, 1V5-SchDoc.kicad_sch" (id 1) (at 54.61 123.6989 0)
+      (effects (font (size 1.27 1.27)) (justify left top) hide)
+    )
+  )
+
+  (sheet (at 15.24 109.22) (size 35.56 30.48)
+    (stroke (width 0.001) (type solid) (color 132 0 132 1))
+    (fill (color 255 255 255 0.0000))
+    (uuid e39be7e0-a263-4942-a322-1b19f1f7db29)
+    (property "Sheet name" "PWR 3V3, 1V375" (id 0) (at 21.59 123.8241 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheet file" "[15] - PWR 3V3, 1V375-SchDoc.kicad_sch" (id 1) (at 15.24 123.6989 0)
+      (effects (font (size 1.27 1.27)) (justify left top) hide)
+    )
+  )
+
+  (sheet (at 247.65 74.93) (size 35.56 30.48)
+    (stroke (width 0.001) (type solid) (color 132 0 132 1))
+    (fill (color 255 255 255 0.0000))
+    (uuid e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b)
+    (property "Sheet name" "SPI FLASH, LEDS" (id 0) (at 254 89.5341 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheet file" "[14] - SPI FLASH, LEDS-SchDoc.kicad_sch" (id 1) (at 247.65 89.4089 0)
+      (effects (font (size 1.27 1.27)) (justify left top) hide)
+    )
+  )
+
+  (symbol_instances
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/8bcd7a55-cfaf-4c8c-8ef2-df50e483d101"
+      (reference "#PWR0306") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/44e80c75-72d6-4ab3-a535-425ec57549cb"
+      (reference "#PWR0307") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/b23bc94e-f504-471d-a5e3-5a14dbcaedca"
+      (reference "#PWR0308") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/00000000-0000-0000-0000-00005e7d9de4"
+      (reference "R1") (unit 1) (value "22R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/00000000-0000-0000-0000-00005e7d9dda"
+      (reference "R38") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/00000000-0000-0000-0000-00005e7d9dd8"
+      (reference "R39") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/00000000-0000-0000-0000-00005e7d9ddb"
+      (reference "R40") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/00000000-0000-0000-0000-00005e7d9dd7"
+      (reference "R41") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/00000000-0000-0000-0000-00005e7d9dd6"
+      (reference "R42") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/00000000-0000-0000-0000-00005e7d9dd9"
+      (reference "R43") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/00000000-0000-0000-0000-00005e7d9ddd"
+      (reference "R44") (unit 1) (value "4k99") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/00000000-0000-0000-0000-00005e7d9ddc"
+      (reference "R45") (unit 1) (value "4k99") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/00000000-0000-0000-0000-00005e7d9de3"
+      (reference "R50") (unit 1) (value "22R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/00000000-0000-0000-0000-00005e7d9dd3"
+      (reference "R52") (unit 1) (value "22R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/00000000-0000-0000-0000-00005e7d9dd2"
+      (reference "R66") (unit 1) (value "22R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/00000000-0000-0000-0000-00005e7d9dd5"
+      (reference "R112") (unit 1) (value "22R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/00000000-0000-0000-0000-00005e7d9ddf"
+      (reference "R156") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/00000000-0000-0000-0000-00005e7d9dde"
+      (reference "R157") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/00000000-0000-0000-0000-00005e7d9dd4"
+      (reference "R159") (unit 1) (value "22R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/5169714c-c566-4606-baed-313eba0d4bb4"
+      (reference "U1") (unit 10) (value "MCIMX6Q5EYM10AC") (footprint "Package_BGA:BGA-624_21.0x21.0mm_Layout25x25_P0.8mm")
+    )
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/95282d84-137b-4925-93f5-6cca6d66997c"
+      (reference "U1") (unit 11) (value "MCIMX6Q5EYM10AC") (footprint "Package_BGA:BGA-624_21.0x21.0mm_Layout25x25_P0.8mm")
+    )
+    (path "/53adb98f-9d8c-49c0-800c-5440e41d4833/e43eb506-20a0-4992-8482-c1e71606a339"
+      (reference "U1") (unit 12) (value "MCIMX6Q5EYM10AC") (footprint "Package_BGA:BGA-624_21.0x21.0mm_Layout25x25_P0.8mm")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/b6a61a4a-2175-4d6a-9f88-fb896c0262a4"
+      (reference "#+V0101") (unit 1) (value "+5V_VCC1") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/289759f7-6ba3-4b2b-a238-a098c9ed24c6"
+      (reference "#+V0102") (unit 1) (value "+5V_VCC1") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/91bfe6d8-7e29-42f4-9bb4-1036a5368f12"
+      (reference "#+V0155") (unit 1) (value "+5V_VCC1") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/1082dd84-f9f6-4cc9-86d1-a07a5c7a216a"
+      (reference "#+V0157") (unit 1) (value "+5V_LDO1") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/8262c5d4-c1fe-4848-85a7-ff2bb4854be5"
+      (reference "#+V0158") (unit 1) (value "+5V_VCC1") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/65620665-9a87-4613-841e-040caf9b9702"
+      (reference "#+V0159") (unit 1) (value "+5V_LDO1") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/2edfeaa6-4313-4a7c-b887-67a6c57ad554"
+      (reference "#+V0161") (unit 1) (value "+5V_PVCC1") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/f913b074-c22f-46b0-a3be-03442710c062"
+      (reference "#+V0168") (unit 1) (value "+5V_LDO1") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/27b51527-c746-4c4f-9032-1a86d7019d74"
+      (reference "#FLG0103") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/e1aadcf4-d4e7-457a-b6e8-db3f754713e3"
+      (reference "#FLG0104") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/232abbda-55e0-4d01-81ef-862b8dc703f8"
+      (reference "#FLG0111") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/767ee265-69f9-40dc-873b-75881667ec85"
+      (reference "#PWR0275") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/5f0d21ec-33c6-45c2-984b-867e5d10b105"
+      (reference "#PWR0276") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/6a135efc-5efb-48ac-8744-72089c632470"
+      (reference "#PWR0277") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/3cef0574-8091-4c40-ae42-7f7859dff514"
+      (reference "#PWR0278") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/6d312e46-9f56-42f8-ad0c-c5bf8f0e3146"
+      (reference "#PWR0279") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/7b7637c0-1d52-4b60-86e6-50bc429f15b8"
+      (reference "#PWR0280") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/7b7504ab-c196-4b0c-baff-4d06a39ab940"
+      (reference "#PWR0281") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/ec41b7bf-5d2f-4837-a7ae-14cfd9ec12b6"
+      (reference "#PWR0282") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/119e982f-950d-4dc4-bf84-471e595e653b"
+      (reference "#PWR0283") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/9821e673-2ab6-4d07-8544-1d8920471e05"
+      (reference "#PWR0284") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/6b7a936e-c058-4764-a175-a13391d0dba1"
+      (reference "#PWR0285") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/6b69c803-c21f-4df1-876b-7711dfa723e3"
+      (reference "#PWR0286") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/cd0e98fd-8586-4d8d-a57a-2fed781e68bb"
+      (reference "#PWR0287") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/05b8994f-15bb-4a1a-9668-dc92489cb550"
+      (reference "#PWR0288") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/577e0396-c14e-4a1f-a223-e77cc1cdcb6c"
+      (reference "#PWR0289") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/3c2a2afa-7752-41d5-b692-2707a0b059d6"
+      (reference "#PWR0290") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/d16c9168-4fbb-4e82-bb7c-4f3ac6769d8b"
+      (reference "#PWR0291") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/27fb0c92-3ca0-44ec-b971-bd41b89c83fa"
+      (reference "#PWR0292") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/3dca6db9-8bb3-4b54-b6f2-e88a8ac4cca7"
+      (reference "#PWR0293") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/1fd8836b-b7b2-4fd2-ac7b-d6ef162624ee"
+      (reference "#PWR0294") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/9849750b-6a30-424e-a3a3-798c46cd0464"
+      (reference "#PWR0295") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/e286f0e4-d0db-4dfc-b27d-8a9f7451feba"
+      (reference "#PWR0296") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/15949275-3169-43e7-ab89-7c47566819b7"
+      (reference "#PWR0297") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/778a3660-c15f-4a8c-85a7-a5f2d37d466a"
+      (reference "#PWR0298") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/54063784-543e-46ed-a3e2-20be36dd0434"
+      (reference "#PWR0299") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/166b8ac3-8074-4abc-87ff-664da14dc2c2"
+      (reference "#PWR0300") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/ef6377bd-2d65-4031-b22c-ce019e3218f9"
+      (reference "#PWR0301") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/2ba1c02e-41e3-4b54-ab58-736e963c92a9"
+      (reference "#PWR0302") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/98060ebe-a6f2-4390-89fa-71cc36016cf6"
+      (reference "#PWR0303") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/31032940-e985-4c83-ae56-3c59b534eb3f"
+      (reference "#PWR0304") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/fd0d7254-75b1-4ece-b135-1895a7a74ed1"
+      (reference "#PWR0305") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/8d326239-ff13-4e96-b006-89c5a73181dc"
+      (reference "#PWR0357") (unit 1) (value "+3V0_ALWAYS") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/4fd01e90-5180-46b9-b70f-8d363ae0cdb7"
+      (reference "#PWR0358") (unit 1) (value "+3V0_ALWAYS") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/471daeda-9270-4248-9ee6-d71861b69b37"
+      (reference "#PWR0359") (unit 1) (value "+3V0_ALWAYS") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/9175ea95-030a-40bd-b1f7-5c2932b29d69"
+      (reference "#PWR0365") (unit 1) (value "+1V375") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/2d4cb222-b3ea-4422-81f8-09d23fa81d8f"
+      (reference "#PWR0371") (unit 1) (value "+VIN") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/024f24da-7b2d-4e90-b103-3b8f3c8ee753"
+      (reference "#PWR0372") (unit 1) (value "+VIN") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/84e17784-3be2-4768-970c-376d404db4a8"
+      (reference "#PWR0373") (unit 1) (value "+VIN") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/1aeac904-702c-4be8-896a-86249373fe53"
+      (reference "#PWR0374") (unit 1) (value "+VIN") (footprint "")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c2e"
+      (reference "C204") (unit 1) (value "10u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c2f"
+      (reference "C205") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c2c"
+      (reference "C206") (unit 1) (value "1u") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c2d"
+      (reference "C207") (unit 1) (value "1u") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c1b"
+      (reference "C208") (unit 1) (value "1uF 50V") (footprint "Capacitor_SMD:C_0805_2012Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c19"
+      (reference "C209") (unit 1) (value "10uF 35V") (footprint "Capacitor_SMD:C_1206_3216Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c1a"
+      (reference "C210") (unit 1) (value "10uF 35V") (footprint "Capacitor_SMD:C_1206_3216Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c35"
+      (reference "C211") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c07"
+      (reference "C212") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c00"
+      (reference "C213") (unit 1) (value "100µF") (footprint "Capacitor_SMD:C_1206_3216Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c0a"
+      (reference "C214") (unit 1) (value "100µF") (footprint "Capacitor_SMD:C_1206_3216Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c15"
+      (reference "C215") (unit 1) (value "100µF") (footprint "Capacitor_SMD:C_1206_3216Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c2b"
+      (reference "C216") (unit 1) (value "100µF") (footprint "Capacitor_SMD:C_1206_3216Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c20"
+      (reference "C217") (unit 1) (value "100µF") (footprint "Capacitor_SMD:C_1206_3216Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c26"
+      (reference "C218") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c27"
+      (reference "C219") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c14"
+      (reference "C220") (unit 1) (value "10uF 35V") (footprint "Capacitor_SMD:C_1206_3216Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c13"
+      (reference "C221") (unit 1) (value "10u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c12"
+      (reference "C222") (unit 1) (value "10u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c0d"
+      (reference "C232") (unit 1) (value "100µF") (footprint "Capacitor_SMD:C_1206_3216Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9bff"
+      (reference "L1") (unit 1) (value "4µ7") (footprint "rex:inductor")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c09"
+      (reference "L2") (unit 1) (value "3u3") (footprint "rex:inductor")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c10"
+      (reference "L3") (unit 1) (value "VLCF4020T-100MR85") (footprint "rex:inductor2")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/22dffb14-b4aa-4d3d-b11c-f7247fe43d35"
+      (reference "Q3") (unit 1) (value "SI4816BDY-T1-GE3") (footprint "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/42211ffa-0fb8-4c69-ae05-831c755124da"
+      (reference "Q4") (unit 1) (value "SI4816BDY-T1-GE3") (footprint "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/cfbedaac-dc06-4608-a238-1af8df030774"
+      (reference "Q5") (unit 1) (value "2N7002BKW,115") (footprint "rex:SOT323")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/a33f80c6-832e-4841-8c18-831c2eb3ccf7"
+      (reference "Q8") (unit 1) (value "2N7002BKW,115") (footprint "rex:SOT323")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c0f"
+      (reference "R93") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c03"
+      (reference "R106") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c02"
+      (reference "R107") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c01"
+      (reference "R108") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c2a"
+      (reference "R116") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c29"
+      (reference "R117") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c28"
+      (reference "R118") (unit 1) (value "10R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c0c"
+      (reference "R119") (unit 1) (value "14K") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c0b"
+      (reference "R120") (unit 1) (value "4k99") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9bfe"
+      (reference "R121") (unit 1) (value "1R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9bfd"
+      (reference "R122") (unit 1) (value "1R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c1d"
+      (reference "R123") (unit 1) (value "39k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c34"
+      (reference "R124") (unit 1) (value "200k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c33"
+      (reference "R125") (unit 1) (value "200k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c1c"
+      (reference "R126") (unit 1) (value "10k5") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c24"
+      (reference "R127") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c22"
+      (reference "R128") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c1f"
+      (reference "R129") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c21"
+      (reference "R130") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c1e"
+      (reference "R131") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c25"
+      (reference "R132") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c23"
+      (reference "R133") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c18"
+      (reference "R136") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c08"
+      (reference "R138") (unit 1) (value "330k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/00000000-0000-0000-0000-00005e7d9c04"
+      (reference "R139") (unit 1) (value "120k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/ec03fdcf-46c0-408a-91f0-6ca6e5716625"
+      (reference "TP6") (unit 1) (value "TestPoint") (footprint "rex:TestPoint_25mil")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/bb7844ce-0c92-47a7-ae6e-afc7ea49ae81"
+      (reference "TP7") (unit 1) (value "TestPoint") (footprint "rex:TestPoint_25mil")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/b0d15284-124f-4f89-b4a6-bec0d8659136"
+      (reference "TP11") (unit 1) (value "TestPoint") (footprint "rex:TestPoint_25mil")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/23d10ee6-7744-472d-b1bd-4773195be31a"
+      (reference "U11") (unit 1) (value "ISL6236AIRZ") (footprint "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm")
+    )
+    (path "/e39be7e0-a263-4942-a322-1b19f1f7db29/ebc736e2-6b9b-41ac-a3a8-296d9f81781e"
+      (reference "U12") (unit 1) (value "TPS62175DQC") (footprint "Package_SON:WSON-10-1EP_2x3mm_P0.5mm_EP0.84x2.4mm_ThermalVias")
+    )
+    (path "/de97a279-f3cf-4fed-b979-80364415c428/58d9cf20-a13d-4fd4-86d7-85be01571a1b"
+      (reference "#PWR0110") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/de97a279-f3cf-4fed-b979-80364415c428/00000000-0000-0000-0000-00005e7d9dcb"
+      (reference "R46") (unit 1) (value "4k99") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/de97a279-f3cf-4fed-b979-80364415c428/00000000-0000-0000-0000-00005e7d9dca"
+      (reference "R47") (unit 1) (value "4k99") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/de97a279-f3cf-4fed-b979-80364415c428/00000000-0000-0000-0000-00005e7d9dce"
+      (reference "R72") (unit 1) (value "22R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/de97a279-f3cf-4fed-b979-80364415c428/00000000-0000-0000-0000-00005e7d9dcf"
+      (reference "R160") (unit 1) (value "22R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/de97a279-f3cf-4fed-b979-80364415c428/2d9235d1-33da-4f67-a097-8fdced0685fb"
+      (reference "U1") (unit 13) (value "MCIMX6Q5EYM10AC") (footprint "Package_BGA:BGA-624_21.0x21.0mm_Layout25x25_P0.8mm")
+    )
+    (path "/de97a279-f3cf-4fed-b979-80364415c428/88b97871-2b3b-4ddc-9799-a0c01403fd2c"
+      (reference "U1") (unit 14) (value "MCIMX6Q5EYM10AC") (footprint "Package_BGA:BGA-624_21.0x21.0mm_Layout25x25_P0.8mm")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/db5e8794-75b9-4a06-9c5d-d5f29d79d631"
+      (reference "#+V0170") (unit 1) (value "+5V_VCC2") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/2da07c2e-a164-4f86-8115-b767db8b5b24"
+      (reference "#+V0171") (unit 1) (value "+5V_VCC2") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/b6d6100b-9d8d-4f81-979e-b846b8a41c53"
+      (reference "#+V0172") (unit 1) (value "+5V_VCC2") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/d35bd73c-89c5-41d1-a62b-283794f1c488"
+      (reference "#+V0174") (unit 1) (value "+5V_LDO2") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/f2531030-0446-4711-8292-bc33a768596a"
+      (reference "#+V0177") (unit 1) (value "+5V_VCC2") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/e867e783-7191-4721-85c6-95fa755b619e"
+      (reference "#FLG0105") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/2b4a9b6f-7c5d-436c-b5dd-0c9061535261"
+      (reference "#FLG0106") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/166915ea-5f40-4c17-8d0e-f088f62f7f5e"
+      (reference "#PWR0309") (unit 1) (value "+2V5") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/4d312101-5d03-4be3-bac7-264a70da0178"
+      (reference "#PWR0310") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/2774c416-919f-4def-a1d3-7c80d1d3815e"
+      (reference "#PWR0311") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/c8d633ce-b245-47ff-a5b8-83c56025803e"
+      (reference "#PWR0312") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/deb307e0-ab08-4f49-b16b-5dfe2308df28"
+      (reference "#PWR0313") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/f6e14080-93b4-466e-951b-4417af66d1ec"
+      (reference "#PWR0314") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/4398eee3-e346-4d2b-bcd5-62f0e4c17d47"
+      (reference "#PWR0315") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/77f50323-72b4-4e07-ba3e-3ff23f443473"
+      (reference "#PWR0316") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/d427cef2-b291-4a3c-871e-352b61c2c637"
+      (reference "#PWR0317") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/f6b84060-f752-409c-89b9-0cf209fd25a0"
+      (reference "#PWR0318") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/11a5d26f-8e4b-4240-8bbc-2fb09680259d"
+      (reference "#PWR0319") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/7a8345a6-dc96-4191-9b76-1a0906a581f2"
+      (reference "#PWR0320") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/640f7234-24d8-44b1-9dce-13969f79246e"
+      (reference "#PWR0321") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/02c5e3e7-66d4-40ac-b9b0-117b0b1a71f9"
+      (reference "#PWR0322") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/e8231484-b5ba-4fc2-be62-b8136c5d09d0"
+      (reference "#PWR0323") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/525dcab8-52b4-4f51-8086-9afdba795fb0"
+      (reference "#PWR0324") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/b82ee9a6-277f-4290-a1db-11606f4cdc1c"
+      (reference "#PWR0325") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/715ce54f-5c01-4858-bf8c-7108b0145449"
+      (reference "#PWR0326") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/19fc34b0-0d47-4249-9298-b979caa25d2e"
+      (reference "#PWR0327") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/c5d42c38-116c-473f-a210-79e0a2cf2415"
+      (reference "#PWR0328") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/d9176f10-97de-42fb-8a80-1d83cc5474bd"
+      (reference "#PWR0329") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/f475bbcc-9236-44b7-b401-802ba441051e"
+      (reference "#PWR0349") (unit 1) (value "+1V5_DDR") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/84ed302d-8200-4862-aeee-b305fae37fe3"
+      (reference "#PWR0360") (unit 1) (value "+3V0_ALWAYS") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/b8d6e19c-e0c1-4cf0-b1de-f5bfe183f69b"
+      (reference "#PWR0361") (unit 1) (value "+3V0_ALWAYS") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/5675a479-6daa-45fa-b5bc-507caa220000"
+      (reference "#PWR0375") (unit 1) (value "+VIN") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/802121c7-8f1e-4b83-ac28-7e1b4a6a8da3"
+      (reference "#PWR0376") (unit 1) (value "+VIN") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/e31074d3-b45a-4ccb-88a6-7d9c908dbb04"
+      (reference "#PWR0377") (unit 1) (value "+VIN") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/a1601a18-7f38-44dc-9884-3ac4d635c02a"
+      (reference "#PWR0378") (unit 1) (value "+5V_PVCC2") (footprint "")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bd6"
+      (reference "C223") (unit 1) (value "10u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bd7"
+      (reference "C224") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bd4"
+      (reference "C225") (unit 1) (value "1u") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bd5"
+      (reference "C226") (unit 1) (value "1u") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bc7"
+      (reference "C227") (unit 1) (value "1uF 50V") (footprint "Capacitor_SMD:C_0805_2012Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bc4"
+      (reference "C228") (unit 1) (value "10uF 35V") (footprint "Capacitor_SMD:C_1206_3216Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bc6"
+      (reference "C229") (unit 1) (value "10uF 35V") (footprint "Capacitor_SMD:C_1206_3216Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bbc"
+      (reference "C230") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bbb"
+      (reference "C231") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bb6"
+      (reference "C233") (unit 1) (value "100µF") (footprint "Capacitor_SMD:C_1206_3216Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bba"
+      (reference "C234") (unit 1) (value "100µF") (footprint "Capacitor_SMD:C_1206_3216Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bd0"
+      (reference "C235") (unit 1) (value "100µF") (footprint "Capacitor_SMD:C_1206_3216Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bc5"
+      (reference "C236") (unit 1) (value "100µF") (footprint "Capacitor_SMD:C_1206_3216Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bce"
+      (reference "C237") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bcf"
+      (reference "C238") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bbd"
+      (reference "L4") (unit 1) (value "3u3") (footprint "rex:inductor")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/e819247a-deeb-415f-aac4-9221a1208402"
+      (reference "L5") (unit 1) (value "3u3") (footprint "rex:inductor")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/17070a29-857f-4361-b6d2-98b21e533647"
+      (reference "Q6") (unit 1) (value "SI4816BDY-T1-GE3") (footprint "Package_SO:SOP-8_3.76x4.96mm_P1.27mm")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/07665cf9-61c4-40fd-910e-a63c7c0df15b"
+      (reference "Q7") (unit 1) (value "SI4816BDY-T1-GE3") (footprint "Package_SO:SOP-8_3.76x4.96mm_P1.27mm")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bbf"
+      (reference "R134") (unit 1) (value "12k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bc0"
+      (reference "R135") (unit 1) (value "3k3") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bd3"
+      (reference "R140") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bd2"
+      (reference "R141") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bd1"
+      (reference "R142") (unit 1) (value "10R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bb4"
+      (reference "R145") (unit 1) (value "1R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bb5"
+      (reference "R146") (unit 1) (value "1R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bb9"
+      (reference "R147") (unit 1) (value "27k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bb3"
+      (reference "R148") (unit 1) (value "200k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bb2"
+      (reference "R149") (unit 1) (value "200k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bc8"
+      (reference "R150") (unit 1) (value "10k5") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bcd"
+      (reference "R151") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bcb"
+      (reference "R152") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bc9"
+      (reference "R153") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bca"
+      (reference "R154") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bcc"
+      (reference "R155") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bc3"
+      (reference "R158") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bb8"
+      (reference "R163") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/00000000-0000-0000-0000-00005e7d9bb7"
+      (reference "R164") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/2a4c351d-58a3-41df-987c-df4c8571cafc"
+      (reference "TP8") (unit 1) (value "TestPoint") (footprint "rex:TestPoint_25mil")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/f8cf0877-242d-4202-b88e-b8d54b155a85"
+      (reference "TP9") (unit 1) (value "TestPoint") (footprint "rex:TestPoint_25mil")
+    )
+    (path "/c7195354-9f57-4693-8a61-ae7b5804d14e/ef0230f1-c334-4606-a5f4-dfad0bf204d6"
+      (reference "U13") (unit 1) (value "ISL6236AIRZ") (footprint "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm")
+    )
+    (path "/00000000-0000-0000-0000-00005e7db854/c8e597e3-a161-4a63-8311-738206fb212f"
+      (reference "#FLG0101") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/00000000-0000-0000-0000-00005e7db854/6a028bb7-aa7b-42d7-a4b0-f25c309dccd2"
+      (reference "#FLG0107") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/00000000-0000-0000-0000-00005e7db854/d045d29f-1451-49f7-b358-26b126e29fb7"
+      (reference "#PWR0101") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/00000000-0000-0000-0000-00005e7db854/0c1f4092-fb88-4269-b6cf-2d368585739f"
+      (reference "#PWR0102") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/00000000-0000-0000-0000-00005e7db854/f3207bfe-14ef-439c-9bdf-4b4ebbe9db5a"
+      (reference "#PWR0103") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/00000000-0000-0000-0000-00005e7db854/16de7108-9b88-4a57-aede-90a1a836616c"
+      (reference "#PWR0104") (unit 1) (value "+5V_USB_VBUS") (footprint "")
+    )
+    (path "/00000000-0000-0000-0000-00005e7db854/81a34fc7-bf01-474e-b28a-310d5677aa77"
+      (reference "#PWR0105") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/00000000-0000-0000-0000-00005e7db854/31edc66c-20d3-4d73-a919-8871c8c5cec4"
+      (reference "#PWR0106") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/00000000-0000-0000-0000-00005e7db854/cc4005a1-b03b-4170-abb6-39e0845ee749"
+      (reference "#PWR0107") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/00000000-0000-0000-0000-00005e7db854/2147a1b0-e94c-4483-a609-31722b37a371"
+      (reference "#PWR0108") (unit 1) (value "+VIN") (footprint "")
+    )
+    (path "/00000000-0000-0000-0000-00005e7db854/5f8976f6-39f3-4cd9-a278-8e23e223517c"
+      (reference "#PWR0109") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/00000000-0000-0000-0000-00005e7db854/b2af237a-b186-40ee-8167-5c7e1b06de13"
+      (reference "#PWR0379") (unit 1) (value "+VIN") (footprint "")
+    )
+    (path "/00000000-0000-0000-0000-00005e7db854/00000000-0000-0000-0000-00005e7d9ec1"
+      (reference "C1") (unit 1) (value "1u") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/00000000-0000-0000-0000-00005e7db854/00000000-0000-0000-0000-00005e7d9ec5"
+      (reference "C2") (unit 1) (value "10uF 35V") (footprint "Capacitor_SMD:C_1210_3225Metric")
+    )
+    (path "/00000000-0000-0000-0000-00005e7db854/00000000-0000-0000-0000-00005e7d9ec2"
+      (reference "C239") (unit 1) (value "100 nF") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/00000000-0000-0000-0000-00005e7db854/00000000-0000-0000-0000-00005e7d9ec3"
+      (reference "C240") (unit 1) (value "100 nF") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/00000000-0000-0000-0000-00005e7db854/00000000-0000-0000-0000-00005e7d9ec4"
+      (reference "C241") (unit 1) (value "10uF 35V") (footprint "Capacitor_SMD:C_1210_3225Metric")
+    )
+    (path "/00000000-0000-0000-0000-00005e7db854/00000000-0000-0000-0000-00005e7d9ec0"
+      (reference "C242") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/00000000-0000-0000-0000-00005e7db854/00000000-0000-0000-0000-00005e8809b0"
+      (reference "J1") (unit 1) (value "~") (footprint "rex:QSH-030-01-L-D-A")
+    )
+    (path "/00000000-0000-0000-0000-00005e7db854/ff521f82-3613-4f7f-a429-d6610709f2b3"
+      (reference "J2") (unit 1) (value "~") (footprint "rex:QSH-030-01-L-D-A")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/0eb91ab2-7e60-4eb8-b847-e788adfa166f"
+      (reference "#PWR0138") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/1c37edbc-48da-4212-9a8b-fe9a19d6fd4c"
+      (reference "#PWR0139") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/462c50c8-3587-425b-b205-e75ce4499bbb"
+      (reference "#PWR0140") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/c8174c8d-ef21-4053-9e80-919e5dbb7169"
+      (reference "#PWR0141") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/b98c1f03-ff1f-48d8-b14e-50431872968b"
+      (reference "#PWR0142") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/30ea1e6b-fbc8-4543-9ef1-8bb096d557d0"
+      (reference "#PWR0143") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/aa1955ee-434b-478b-8f9f-47d206be38fc"
+      (reference "#PWR0144") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/3e35f9e0-d06c-44d5-b1d1-88f43fc4459a"
+      (reference "#PWR0145") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/29a70fe1-6234-4f33-9ca6-2d5a7074f566"
+      (reference "#PWR0146") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/f8ca7363-bca1-4902-bd5a-c024ec80c01e"
+      (reference "#PWR0147") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/7072027f-9512-44c5-8622-ded059fa631f"
+      (reference "#PWR0148") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/751516f6-cc77-425c-a74b-91c58b4bb49b"
+      (reference "#PWR0149") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/afcfc664-a418-4aa1-a50b-650a38ae765c"
+      (reference "#PWR0150") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/79b10813-5b4e-4332-bbda-c7d272e7205a"
+      (reference "#PWR0151") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/c9fa5ac4-de50-49ea-a087-dbba6d225fe2"
+      (reference "#PWR0152") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/9e72e121-6319-4e80-a1a7-c11a3f44b3e2"
+      (reference "#PWR0153") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/6bcc418d-e864-4b7b-8513-3406b7ca3684"
+      (reference "#PWR0154") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00c444be-d2cf-42d0-a57b-f9e8d8034d59"
+      (reference "#PWR0155") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/4bd4c8fe-fe45-4cc5-b215-098d04d4e553"
+      (reference "#PWR0156") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/84c05eee-baf4-4c9e-b7f3-289ad57ef14d"
+      (reference "#PWR0347") (unit 1) (value "+1V5_DDR") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/f6c8e14f-b331-4068-9893-4833d11fa8d0"
+      (reference "#PWR0350") (unit 1) (value "+3V0_ALWAYS") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/0bd71da2-9abb-4204-ab3d-0b5db5b53f2c"
+      (reference "#PWR0351") (unit 1) (value "+3V0_ALWAYS") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/7ac3b49a-9012-4fde-bfc0-fe162c822b69"
+      (reference "#PWR0352") (unit 1) (value "+3V0_ALWAYS") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/37c72473-8ab2-4c37-9b51-2b2977358e6d"
+      (reference "#PWR0353") (unit 1) (value "+3V0_ALWAYS") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/95f90f16-cee4-4a55-b1e2-8d08715c1058"
+      (reference "#PWR0354") (unit 1) (value "+3V0_ALWAYS") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/65335895-7ef9-4c96-a91f-b046d213fc01"
+      (reference "#PWR0355") (unit 1) (value "+3V0_ALWAYS") (footprint "")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d9e"
+      (reference "C83") (unit 1) (value "18p") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d9f"
+      (reference "C84") (unit 1) (value "18p") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9da3"
+      (reference "C85") (unit 1) (value "18p") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9da5"
+      (reference "C86") (unit 1) (value "18p") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d99"
+      (reference "C87") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9da4"
+      (reference "C88") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d83"
+      (reference "C89") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/c2c59ab6-9a4c-4437-b786-46edf1467156"
+      (reference "D1") (unit 1) (value "RB751V-40-TP") (footprint "Diode_SMD:D_SOD-323")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/1bc9e5d0-b08c-4d82-8f21-fe2519e07f49"
+      (reference "Q9") (unit 1) (value "2N7002BKW,115") (footprint "rex:SOT323")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d86"
+      (reference "R37") (unit 1) (value "2M2") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d82"
+      (reference "R48") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d9a"
+      (reference "R49") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d98"
+      (reference "R51") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9da0"
+      (reference "R53") (unit 1) (value "10M") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9da6"
+      (reference "R54") (unit 1) (value "10M") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d8a"
+      (reference "R55") (unit 1) (value "4k99") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d89"
+      (reference "R56") (unit 1) (value "4k99") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9daa"
+      (reference "R57") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9da9"
+      (reference "R58") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d8e"
+      (reference "R59") (unit 1) (value "4k99") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d80"
+      (reference "R60") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d8b"
+      (reference "R61") (unit 1) (value "1k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9dad"
+      (reference "R62") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9dac"
+      (reference "R63") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9dab"
+      (reference "R64") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d88"
+      (reference "R65") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d81"
+      (reference "R67") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d7f"
+      (reference "R68") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9dae"
+      (reference "R69") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9da8"
+      (reference "R70") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9da7"
+      (reference "R71") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d97"
+      (reference "R73") (unit 1) (value "100k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d95"
+      (reference "R90") (unit 1) (value "22R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d94"
+      (reference "R92") (unit 1) (value "22R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d92"
+      (reference "R103") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d91"
+      (reference "R104") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d8f"
+      (reference "R111") (unit 1) (value "100k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d8c"
+      (reference "R137") (unit 1) (value "100k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d90"
+      (reference "R143") (unit 1) (value "100k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d8d"
+      (reference "R144") (unit 1) (value "100k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d9b"
+      (reference "R161") (unit 1) (value "22R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9d84"
+      (reference "R165") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/3f97a91d-f376-4632-ad9f-7d3d533254c1"
+      (reference "TP3") (unit 1) (value "TestPoint") (footprint "rex:TestPoint_25mil")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/bd1ea284-4795-4c88-b806-e1e825890a42"
+      (reference "U1") (unit 1) (value "MCIMX6Q5EYM10AC") (footprint "Package_BGA:BGA-624_21.0x21.0mm_Layout25x25_P0.8mm")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/c3eb4991-a5eb-4111-ad85-b9f614317626"
+      (reference "U6") (unit 1) (value "TPS3808DBV") (footprint "Package_TO_SOT_SMD:SOT-23-6")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/4d667ae2-04c0-4f78-8789-c554ea5d1ec5"
+      (reference "U7") (unit 1) (value "SN74AHC1G09DBVR") (footprint "Package_TO_SOT_SMD:SOT-23-5")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9da1"
+      (reference "Y1") (unit 1) (value "24MHz") (footprint "rex:CRYSTAL")
+    )
+    (path "/2637e4b9-4089-46e9-98ec-73d39261c60b/00000000-0000-0000-0000-00005e7d9da2"
+      (reference "Y2") (unit 1) (value "32.768kHz") (footprint "rex:CRYSTAL")
+    )
+    (path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/35b78bbe-e5d9-4b02-b94f-decbdca30599"
+      (reference "#PWR?") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/e9001135-2b43-4f23-8bb1-ab214c0d689c"
+      (reference "#PWR?") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/1736b39f-2527-473c-8c51-f84a46f8ddb2"
+      (reference "FID?") (unit 1) (value "Fiducial") (footprint "rex:Fiducial_40mil_diameter_Mask_52mil")
+    )
+    (path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/7390c9bf-2d03-4599-b188-9b65a1a09524"
+      (reference "FID?") (unit 1) (value "Fiducial") (footprint "rex:Fiducial_40mil_diameter_Mask_52mil")
+    )
+    (path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/89ffc9f1-1171-4e12-9de3-b10ac173996b"
+      (reference "FID?") (unit 1) (value "Fiducial") (footprint "rex:Fiducial_40mil_diameter_Mask_52mil")
+    )
+    (path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/a2cf643c-41e2-47b5-889f-1d006e2af911"
+      (reference "FID?") (unit 1) (value "Fiducial") (footprint "rex:Fiducial_40mil_diameter_Mask_52mil")
+    )
+    (path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/6e51d140-c0d3-404f-8f76-443c27cef0ca"
+      (reference "MH1") (unit 1) (value "MountingHole_Pad") (footprint "MountingHole:MountingHole_2.2mm_M2_Pad")
+    )
+    (path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/b55365b1-9dd6-4d2e-9cfe-a8822fa3e59b"
+      (reference "MH2") (unit 1) (value "MountingHole_Pad") (footprint "MountingHole:MountingHole_2.2mm_M2_Pad")
+    )
+    (path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/6a5e2ce8-351a-47e4-8fc1-b780fd7c4dab"
+      (reference "MH3") (unit 1) (value "MountingHole_Pad") (footprint "MountingHole:MountingHole_2.2mm_M2_Pad")
+    )
+    (path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/263c3629-1ac5-4f0a-b614-bd3e4ce0bef5"
+      (reference "MH4") (unit 1) (value "MountingHole_Pad") (footprint "MountingHole:MountingHole_2.2mm_M2_Pad")
+    )
+    (path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/20b696f9-a413-4788-8a3d-d5ccb31f6619"
+      (reference "TP10") (unit 1) (value "TestPoint") (footprint "rex:TestPoint_25mil")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/677ab7d2-56e8-4503-81c9-09197c68866c"
+      (reference "#FLG0102") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/c10f7774-e8bd-42b2-a02a-ee9716bb026b"
+      (reference "#PWR0111") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/b24b6b58-0dd7-4531-b767-9956550857ff"
+      (reference "#PWR0112") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/b5e1b6dc-7af0-4e5e-9ba3-bc542e54d8db"
+      (reference "#PWR0113") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/cc0a392f-ae5d-4550-818e-271bf01f27c6"
+      (reference "#PWR0114") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/bf8fecb9-09c4-436a-9675-27bf7ea7bca7"
+      (reference "#PWR0115") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/90f6a30e-5f4a-4c66-a5f9-f3694f8ce526"
+      (reference "#PWR0116") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/8eac7fbf-e10a-4aa6-9007-c9775f6f68e7"
+      (reference "#PWR0117") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/b8f6e4ac-be53-4c97-85d6-b3e44d67a58f"
+      (reference "#PWR0118") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/d2701434-f258-4c88-81c1-08d99201c583"
+      (reference "#PWR0119") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/cfe8ec91-60e3-4c23-adcc-5a3199c5d557"
+      (reference "#PWR0120") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/3eaf385e-8b45-4534-99a1-9ee4eafcdbc7"
+      (reference "#PWR0121") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/a57c2c78-2f98-448e-a191-f3a92a57e309"
+      (reference "#PWR0122") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/a1778b48-625b-4e67-b78d-0dacdc9c7763"
+      (reference "#PWR0123") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/b5b3a55f-573b-4ddd-a643-faa24a03bd0d"
+      (reference "#PWR0124") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/60cc3fbd-75cb-4887-8a25-9f4b7a5b4d0f"
+      (reference "#PWR0125") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/5243a0de-2dab-4a15-ae4e-829877573aef"
+      (reference "#PWR0126") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/6d27120b-32e4-49e3-8245-3ba245a6468f"
+      (reference "#PWR0127") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/a7cb231e-a499-4674-8eb3-5b49757fa861"
+      (reference "#PWR0128") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/38b9dd87-b31a-4535-bd48-229a1e3d25ee"
+      (reference "#PWR0129") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/1c5b5c13-c72f-444e-9db3-3eaf2958ec6a"
+      (reference "#PWR0130") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00711a3f-5cfa-48f6-9895-91caaaa4b482"
+      (reference "#PWR0131") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/ac40fc21-bfc4-4d26-8a8b-1f1d8511ff92"
+      (reference "#PWR0132") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/e999719e-4edf-458d-910c-8a5a38ec7df1"
+      (reference "#PWR0133") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/40e9c352-4a56-492e-9109-e8a1f71701fe"
+      (reference "#PWR0134") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/1af1a2c6-e19a-40d9-b45b-c10d077b90fb"
+      (reference "#PWR0135") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/575c9670-a104-42b1-9c8d-b271521b8a52"
+      (reference "#PWR0136") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/20b454e4-e760-441f-b694-ca405175eb59"
+      (reference "#PWR0137") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/592a1f72-612a-4087-b717-1b95a7e6c2df"
+      (reference "#PWR0330") (unit 1) (value "+DDR_VREF") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/e9431898-7e8f-4f0b-9163-6b6996f008ca"
+      (reference "#PWR0331") (unit 1) (value "+DDR_VREF") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/126b53dc-4ddd-49db-84b1-e4e4b5c7db11"
+      (reference "#PWR0332") (unit 1) (value "+DDR_VREF") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/8d31751a-bd7a-4f3c-aec8-c31c36e1a256"
+      (reference "#PWR0333") (unit 1) (value "+DDR_VREF") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/0f442322-0a88-4542-9de7-864e2c96e1dd"
+      (reference "#PWR0334") (unit 1) (value "+DDR_VREF") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/cd9ddc1b-b7fc-4a71-9fa0-d6f733702530"
+      (reference "#PWR0335") (unit 1) (value "+DDR_VREF") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/65f71e05-7efd-494e-a544-9eff62f4031e"
+      (reference "#PWR0336") (unit 1) (value "+1V5_DDR") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/7c235ff7-41e1-42c6-a26a-13940437e332"
+      (reference "#PWR0337") (unit 1) (value "+1V5_DDR") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/6c5455d7-8660-49d9-a74c-0df3f0b2aee8"
+      (reference "#PWR0338") (unit 1) (value "+1V5_DDR") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/6c528dfe-6ee1-4e7b-9584-8a20bd2fe359"
+      (reference "#PWR0339") (unit 1) (value "+1V5_DDR") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/6f2bc3d4-4c0e-44e5-99f6-a7308eea0acd"
+      (reference "#PWR0340") (unit 1) (value "+1V5_DDR") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/f71578d9-bff3-43ac-8100-dc6ca05ec1b6"
+      (reference "#PWR0341") (unit 1) (value "+1V5_DDR") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/aaf4f119-c146-4ed8-8f90-c3fbcff777eb"
+      (reference "#PWR0342") (unit 1) (value "+1V5_DDR") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/a5161346-84ec-44ef-8fa9-49e3c334431a"
+      (reference "#PWR0343") (unit 1) (value "+1V5_DDR") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/2db2c8a7-698f-4710-8bc8-ee580b3f8514"
+      (reference "#PWR0344") (unit 1) (value "+1V5_DDR") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/8a544d89-2351-4838-b39c-15ada22a2bee"
+      (reference "#PWR0345") (unit 1) (value "+1V5_DDR") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/a4d30312-47ca-4f37-9fe6-9d2e0cd60500"
+      (reference "#PWR0346") (unit 1) (value "+1V5_DDR") (footprint "")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e8f"
+      (reference "C3") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e7a"
+      (reference "C4") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e8a"
+      (reference "C5") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e72"
+      (reference "C6") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e60"
+      (reference "C7") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e7f"
+      (reference "C8") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e67"
+      (reference "C9") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e5a"
+      (reference "C10") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e6e"
+      (reference "C11") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e53"
+      (reference "C12") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0805_2012Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e51"
+      (reference "C13") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0805_2012Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e4d"
+      (reference "C14") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0805_2012Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e4f"
+      (reference "C15") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0805_2012Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e4e"
+      (reference "C16") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0805_2012Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e50"
+      (reference "C17") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0805_2012Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e56"
+      (reference "C18") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e54"
+      (reference "C19") (unit 1) (value "10u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e55"
+      (reference "C20") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e70"
+      (reference "C21") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e6b"
+      (reference "C22") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e61"
+      (reference "C23") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e84"
+      (reference "C24") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e66"
+      (reference "C25") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e75"
+      (reference "C26") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e80"
+      (reference "C27") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e8b"
+      (reference "C28") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e65"
+      (reference "C29") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e69"
+      (reference "C30") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e87"
+      (reference "C31") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e64"
+      (reference "C32") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e71"
+      (reference "C33") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e6d"
+      (reference "C34") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e77"
+      (reference "C35") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e59"
+      (reference "C36") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e7c"
+      (reference "C37") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e7b"
+      (reference "C38") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e88"
+      (reference "C39") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e74"
+      (reference "C40") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e85"
+      (reference "C41") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e81"
+      (reference "C42") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e92"
+      (reference "C43") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e6f"
+      (reference "C44") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e8d"
+      (reference "C45") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e6a"
+      (reference "C46") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e6c"
+      (reference "C47") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e79"
+      (reference "C48") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e76"
+      (reference "C49") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e90"
+      (reference "C50") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e8c"
+      (reference "C51") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e86"
+      (reference "C52") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e7d"
+      (reference "C53") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e62"
+      (reference "C54") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e78"
+      (reference "C55") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e8e"
+      (reference "C56") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e91"
+      (reference "C57") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e82"
+      (reference "C58") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e83"
+      (reference "C59") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e63"
+      (reference "C60") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e7e"
+      (reference "R2") (unit 1) (value "200R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e89"
+      (reference "R3") (unit 1) (value "200R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e73"
+      (reference "R4") (unit 1) (value "240R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e5d"
+      (reference "R5") (unit 1) (value "240R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e4a"
+      (reference "R6") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e93"
+      (reference "R7") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e68"
+      (reference "R8") (unit 1) (value "240R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e4b"
+      (reference "R9") (unit 1) (value "240R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e52"
+      (reference "R10") (unit 1) (value "240R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e58"
+      (reference "R11") (unit 1) (value "240R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/00000000-0000-0000-0000-00005e7d9e57"
+      (reference "R12") (unit 1) (value "240R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/8e1b3d10-1fb0-4ad6-8abb-78aa3d3c7a93"
+      (reference "U1") (unit 3) (value "MCIMX6Q5EYM10AC") (footprint "Package_BGA:BGA-624_21.0x21.0mm_Layout25x25_P0.8mm")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/765be9fa-aa64-4bf4-a3bd-9c3ca429b63e"
+      (reference "U2") (unit 1) (value "MT41J128M16HA-15E_D_TR") (footprint "rex:JEDEC_DDR3_96BGA")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/c5b41321-476d-4cb7-9f99-50e99243a1dd"
+      (reference "U3") (unit 1) (value "MT41J128M16HA-15E_D_TR") (footprint "rex:JEDEC_DDR3_96BGA")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/dabb2d89-1ffb-400a-8e6c-b830f219ccce"
+      (reference "U4") (unit 1) (value "MT41J128M16HA-15E_D_TR") (footprint "rex:JEDEC_DDR3_96BGA")
+    )
+    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/925ca3cf-436d-4043-895f-e080592bc1e4"
+      (reference "U5") (unit 1) (value "MT41J128M16HA-15E_D_TR") (footprint "rex:JEDEC_DDR3_96BGA")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/552b0af5-3bde-47b8-8204-2fe988606d7b"
+      (reference "#FLG0108") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/968667b4-881f-46f3-a37a-36240409fd44"
+      (reference "#FLG0109") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/3a1928d2-c091-4c47-96b6-c8069eeda3c5"
+      (reference "#FLG0110") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/0750df9e-4855-4a6b-b233-76a614bd5696"
+      (reference "#FLG0112") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/1aa84007-6827-44e0-a58f-0bf63e03a816"
+      (reference "#FLG0113") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/a1dd6540-33b9-423f-a431-2c84b76a9854"
+      (reference "#FLG0114") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/36ad32f7-b899-4331-9827-1aaed9942c94"
+      (reference "#FLG0115") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/8781d504-e6b0-42fb-9fe5-8afc479da75b"
+      (reference "#FLG0116") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/394b9b79-a8cf-409d-9bca-8f6048c04abc"
+      (reference "#FLG0117") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/df51a849-9f86-4638-9a1d-4b5dc2adcf7b"
+      (reference "#FLG0118") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/db0ab6ca-c909-4502-91dd-5e2240ef5f76"
+      (reference "#FLG0119") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/4724bcac-2ad9-4053-b5b4-e0635b352855"
+      (reference "#PWR0157") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/d525bb9e-e7a7-42de-afca-ab7725e07577"
+      (reference "#PWR0158") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/36520431-234a-46f7-8677-be690c21d917"
+      (reference "#PWR0159") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/62ccec29-fd64-4e47-802a-0bdee037ff6c"
+      (reference "#PWR0160") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/4282f0f5-ce3c-4b67-8981-ba82123ece05"
+      (reference "#PWR0161") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/77c828af-eaad-4a5c-bdba-26e0665fbd33"
+      (reference "#PWR0162") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/a7bbd367-beec-4a04-9e60-6f7d23425ba9"
+      (reference "#PWR0163") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/9f2d98c9-12c8-4177-a636-de3bb15f8338"
+      (reference "#PWR0164") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/0c4c1778-5eb6-4dab-afeb-ab779de7b45f"
+      (reference "#PWR0165") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/cedc2e86-105c-4264-a3a5-d011db0a521f"
+      (reference "#PWR0166") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/62612c95-473b-452c-b8f4-32c451ef4f27"
+      (reference "#PWR0167") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/dcb27025-6855-46c6-89dc-3ad33e20bb91"
+      (reference "#PWR0168") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/691496a9-5b4b-40c3-9b5c-e3a9e6ee8f83"
+      (reference "#PWR0169") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/a372a2a9-d46b-4ec8-9bd7-4f047dbc5070"
+      (reference "#PWR0170") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/ae6c6354-c3a5-4e04-b6e0-b8ea51c6d3ff"
+      (reference "#PWR0171") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/c3740a62-ac3a-4c1e-a648-72f30fb4b2f5"
+      (reference "#PWR0172") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/23e4e07b-e56f-469d-bacb-09f11e11c73c"
+      (reference "#PWR0173") (unit 1) (value "+2V5") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/99a4f328-38ab-40cb-95e7-400a359464a5"
+      (reference "#PWR0174") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/8aec3c0f-7a82-4e4b-9b9c-134ccbed49b3"
+      (reference "#PWR0175") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/8504ab0e-c3ec-495b-972a-d2b472c469c3"
+      (reference "#PWR0176") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/c7aa701b-5725-4283-ab1a-e3849d4d8387"
+      (reference "#PWR0177") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/3179e715-e0aa-4034-bb20-811b6b9ed314"
+      (reference "#PWR0178") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/8a21dd00-37c1-47bb-9e2c-f46242d6b255"
+      (reference "#PWR0179") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/7f07b7f0-dd36-4101-b072-6bbc9a021aef"
+      (reference "#PWR0180") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/ed2db8fb-e15a-4d95-b817-a50c6547d93b"
+      (reference "#PWR0181") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/1cb24eb1-2b05-4d10-8d6e-fb47760f1b8d"
+      (reference "#PWR0182") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/e584ccf7-5820-46e7-a119-971611c3ecd0"
+      (reference "#PWR0183") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/bcfc5a16-7a15-4043-9cf5-1a89bbd2050a"
+      (reference "#PWR0184") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/989fb905-f078-44a0-8792-3237017d115d"
+      (reference "#PWR0185") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/793b0426-78ca-4f6c-afd8-34525ea7ced3"
+      (reference "#PWR0186") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/10b8111a-3b00-402f-a44a-16b6c1a09bac"
+      (reference "#PWR0187") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/35622d33-e94e-47a9-8829-566e5e150826"
+      (reference "#PWR0188") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/98f81acb-bf0b-47ae-98b4-3b302938886e"
+      (reference "#PWR0189") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/9bf69acb-3060-4672-a201-aa9f1a1b0e4b"
+      (reference "#PWR0190") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/5915285d-7a68-45b0-bd6a-82b055137edf"
+      (reference "#PWR0191") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/ba046cbc-2031-48f0-86f1-159172e37ef0"
+      (reference "#PWR0192") (unit 1) (value "+2V5") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/ad0c1741-3bb0-4d47-91dd-8915d23a75aa"
+      (reference "#PWR0193") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/7d810ac9-c1eb-4958-a686-fbb6deb47696"
+      (reference "#PWR0194") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/2bb16dc8-d41a-46e1-abcb-46a3880f3c12"
+      (reference "#PWR0195") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/bd0ff756-ef38-4bf5-83b0-dbfc730271db"
+      (reference "#PWR0196") (unit 1) (value "+2V5") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/b80a7e96-3d4e-4cc3-b8c6-a9f28b4f9845"
+      (reference "#PWR0197") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/13e773e4-b0af-4514-b3b3-11f82b6f8621"
+      (reference "#PWR0348") (unit 1) (value "+1V5_DDR") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/d943d6b9-4965-4e5c-b956-6db74ae25269"
+      (reference "#PWR0356") (unit 1) (value "+3V0_ALWAYS") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/987a36cc-1402-4447-9e09-9abd46b3d4a7"
+      (reference "#PWR0362") (unit 1) (value "+1V375") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/a8461b20-3b46-4410-8e6a-4abea40bda6f"
+      (reference "#PWR0363") (unit 1) (value "+1V375") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/f8ae7423-6e79-4e0e-916c-c16d1f1baac4"
+      (reference "#PWR0366") (unit 1) (value "+1V1_VDDSOC_CAP") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/1128ed78-fc3b-4124-9ca5-0b8671c1e45e"
+      (reference "#PWR0380") (unit 1) (value "+1V2_ETH") (footprint "")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d40"
+      (reference "C90") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d0d"
+      (reference "C91") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d19"
+      (reference "C92") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d25"
+      (reference "C93") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d21"
+      (reference "C94") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d3b"
+      (reference "C95") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9cfa"
+      (reference "C96") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d0f"
+      (reference "C97") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d2b"
+      (reference "C98") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d22"
+      (reference "C99") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d37"
+      (reference "C100") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9cfb"
+      (reference "C101") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d32"
+      (reference "C102") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d2c"
+      (reference "C103") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d23"
+      (reference "C104") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d1e"
+      (reference "C105") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9cfd"
+      (reference "C106") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d20"
+      (reference "C107") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d31"
+      (reference "C108") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d2a"
+      (reference "C109") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d3f"
+      (reference "C110") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9cf8"
+      (reference "C111") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d33"
+      (reference "C112") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d2d"
+      (reference "C113") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d1b"
+      (reference "C114") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d1a"
+      (reference "C115") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d2e"
+      (reference "C116") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d1f"
+      (reference "C117") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9cfc"
+      (reference "C118") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d26"
+      (reference "C119") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d4d"
+      (reference "C120") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d3c"
+      (reference "C121") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d41"
+      (reference "C122") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d02"
+      (reference "C123") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d30"
+      (reference "C124") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d3e"
+      (reference "C125") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d34"
+      (reference "C126") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d00"
+      (reference "C127") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d01"
+      (reference "C128") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d03"
+      (reference "C129") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d27"
+      (reference "C130") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d17"
+      (reference "C131") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d4a"
+      (reference "C132") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9cf7"
+      (reference "C133") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d1c"
+      (reference "C134") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9cf6"
+      (reference "C135") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d42"
+      (reference "C136") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d0e"
+      (reference "C137") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0805_2012Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d28"
+      (reference "C138") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d08"
+      (reference "C139") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d45"
+      (reference "C140") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d0c"
+      (reference "C141") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0805_2012Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d3a"
+      (reference "C142") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d36"
+      (reference "C143") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d43"
+      (reference "C144") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d15"
+      (reference "C145") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d11"
+      (reference "C146") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d0b"
+      (reference "C147") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0805_2012Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d0a"
+      (reference "C148") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0805_2012Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d14"
+      (reference "C149") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9cf3"
+      (reference "C150") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9cf9"
+      (reference "C151") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0805_2012Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d13"
+      (reference "C152") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d12"
+      (reference "C153") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d49"
+      (reference "C154") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d10"
+      (reference "C155") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d09"
+      (reference "C156") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0805_2012Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d47"
+      (reference "C157") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d3d"
+      (reference "C158") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d35"
+      (reference "C159") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d2f"
+      (reference "C160") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d29"
+      (reference "C161") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d18"
+      (reference "C162") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d38"
+      (reference "C163") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d48"
+      (reference "C164") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d24"
+      (reference "C165") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9cf1"
+      (reference "C166") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d4b"
+      (reference "C167") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d46"
+      (reference "C168") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d1d"
+      (reference "C169") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d16"
+      (reference "C170") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d4e"
+      (reference "C171") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9cfe"
+      (reference "C172") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0805_2012Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9cff"
+      (reference "C173") (unit 1) (value "22u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d4c"
+      (reference "C174") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d04"
+      (reference "FB2") (unit 1) (value "220R, 2.5A") (footprint "Inductor_SMD:L_0603_1608Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9cf2"
+      (reference "R74") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d06"
+      (reference "R76") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d39"
+      (reference "R77") (unit 1) (value "2R2") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d07"
+      (reference "R78") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d44"
+      (reference "R79") (unit 1) (value "10R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9d05"
+      (reference "R80") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/00000000-0000-0000-0000-00005e7d9cf4"
+      (reference "R105") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/694b4555-edb9-47cf-9cac-d13fbd479eb6/ba4230ea-6aac-4760-a584-11867ff67fe9"
+      (reference "U1") (unit 2) (value "MCIMX6Q5EYM10AC") (footprint "Package_BGA:BGA-624_21.0x21.0mm_Layout25x25_P0.8mm")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/39ec068c-5a07-44a9-9dad-19be7bca0396"
+      (reference "#FLG0120") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/dbc383c5-664c-4612-9e4d-9055caf5cc54"
+      (reference "#FLG0121") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/72b4b88b-1e16-4d0f-9a39-0d4c2dac6b1c"
+      (reference "#FLG0122") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/fc6d06e5-1c05-41be-b761-6cf94ade4024"
+      (reference "#FLG0123") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/8afbcf4e-acf3-4ec4-a428-6e1c05f90b6b"
+      (reference "#FLG0124") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/58221615-3478-4a01-aba8-284890824a51"
+      (reference "#PWR0198") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/ea4e124d-993f-4e51-961a-5e873f61c125"
+      (reference "#PWR0199") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/dc23f0c5-6082-4a9b-90d8-0a9e3a552f60"
+      (reference "#PWR0200") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/eb2ff5bb-8a24-481a-9770-7780b3ca4c8b"
+      (reference "#PWR0201") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/99ff4f37-2039-4d11-9b1c-16344e20029c"
+      (reference "#PWR0202") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/521c827d-dcb5-4c39-8637-44be6ed55e72"
+      (reference "#PWR0203") (unit 1) (value "+2V5") (footprint "")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/f53271cf-b600-421a-8d97-1101cc6b3ee4"
+      (reference "#PWR0204") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/85434471-1b48-455d-a68d-5acaa468ebe5"
+      (reference "#PWR0205") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/e5eafaf5-57ab-4363-bfd3-8b27c5021072"
+      (reference "#PWR0206") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/3a50b889-ab25-40a1-9f61-9eef2629952c"
+      (reference "#PWR0207") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/1a5d342d-d142-43ff-af00-de48044d0015"
+      (reference "#PWR0208") (unit 1) (value "+2V5") (footprint "")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/66e7f15b-089f-41dd-b7e6-8d4be02bc686"
+      (reference "#PWR0209") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/1ca3900d-01a0-4d70-b53c-0aca4368324c"
+      (reference "#PWR0210") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/886560ec-69e7-4ece-bc76-75a32410a4ff"
+      (reference "#PWR0367") (unit 1) (value "+1V1_VDDSOC_CAP") (footprint "")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/bd1f1b38-922a-4fad-ac46-c9432cc0cce7"
+      (reference "#PWR0368") (unit 1) (value "+1V1_VDDSOC_CAP") (footprint "")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e23"
+      (reference "C61") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e22"
+      (reference "C62") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e20"
+      (reference "C63") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e21"
+      (reference "C64") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e38"
+      (reference "C65") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e39"
+      (reference "C66") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e1f"
+      (reference "C67") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e25"
+      (reference "C68") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e33"
+      (reference "C69") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e34"
+      (reference "C70") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e32"
+      (reference "C71") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e31"
+      (reference "C72") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e24"
+      (reference "C73") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e27"
+      (reference "C78") (unit 1) (value "4u7") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e28"
+      (reference "C244") (unit 1) (value "4u7") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e26"
+      (reference "C245") (unit 1) (value "4u7") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e2b"
+      (reference "FB1") (unit 1) (value "220R, 2.5A") (footprint "Inductor_SMD:L_0603_1608Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e2d"
+      (reference "R13") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e2c"
+      (reference "R14") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e2f"
+      (reference "R15") (unit 1) (value "200R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e37"
+      (reference "R16") (unit 1) (value "49R9") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e36"
+      (reference "R17") (unit 1) (value "49R9") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e30"
+      (reference "R18") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e2e"
+      (reference "R19") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/00000000-0000-0000-0000-00005e7d9e35"
+      (reference "R20") (unit 1) (value "191R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/4f99e39f-e7ba-4763-a947-c162281093e4"
+      (reference "U1") (unit 4) (value "MCIMX6Q5EYM10AC") (footprint "Package_BGA:BGA-624_21.0x21.0mm_Layout25x25_P0.8mm")
+    )
+    (path "/ae5de89b-008f-4db3-968f-5147a988e14a/7b0e4a8a-7edd-47fe-a982-cdc87fb1bd81"
+      (reference "U1") (unit 9) (value "MCIMX6Q5EYM10AC") (footprint "Package_BGA:BGA-624_21.0x21.0mm_Layout25x25_P0.8mm")
+    )
+    (path "/1476e0d6-78e4-452a-aee8-a9762d336270/c6182810-272d-4afd-9839-fee05b6da41d"
+      (reference "U1") (unit 15) (value "MCIMX6Q5EYM10AC") (footprint "Package_BGA:BGA-624_21.0x21.0mm_Layout25x25_P0.8mm")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/3eac8b8f-52c9-44dd-acb3-5040fc85b656"
+      (reference "#FLG0125") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/51a03a3b-ac97-41e3-96bc-0e7a74f59ed5"
+      (reference "#FLG0126") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/d2fc1632-6027-47b6-beb1-d97fe22382d2"
+      (reference "#FLG0127") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/11435416-ff05-480e-ba02-d4f111926bea"
+      (reference "#PWR0248") (unit 1) (value "+2V5") (footprint "")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/3183449c-a2ea-4af4-94f2-5a615da3963d"
+      (reference "#PWR0249") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/b984d9b1-d91a-4a76-9d3e-df52ba6d4e71"
+      (reference "#PWR0250") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/ecbee330-1d4f-4fdf-b484-9debee0df758"
+      (reference "#PWR0251") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/eb1fde8e-118d-4426-8386-e86f5838c2ea"
+      (reference "#PWR0252") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/b271e5d4-ca87-42eb-8175-45e8b7c2f4c5"
+      (reference "#PWR0253") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/07cdeffa-6571-4de4-9a96-f128834dbb4f"
+      (reference "#PWR0254") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/22afaa30-bbc2-43b6-97f7-2083489cd9aa"
+      (reference "#PWR0255") (unit 1) (value "+2V5") (footprint "")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/57af9b09-3b98-40f4-b3e5-119697654f14"
+      (reference "#PWR0256") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/a0f2a261-d03b-43ef-a786-896c3d59c9d9"
+      (reference "#PWR0257") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/7aa93a3f-595d-407c-a0b5-f02150dc11d0"
+      (reference "#PWR0258") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/50791b80-6f7d-402e-96c5-bab0c7193272"
+      (reference "#PWR0259") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/5ae386b7-d114-44d5-a247-43465a8a18b1"
+      (reference "#PWR0260") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/63a32e02-c4f4-422a-b219-625328f03b9b"
+      (reference "#PWR0261") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/258b68a0-984f-4a2e-b9f1-0dffddf9bb97"
+      (reference "#PWR0369") (unit 1) (value "+1V1_VDDSOC_CAP") (footprint "")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/00000000-0000-0000-0000-00005e7d9dfd"
+      (reference "C74") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/00000000-0000-0000-0000-00005e7d9e0f"
+      (reference "C75") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/00000000-0000-0000-0000-00005e7d9e04"
+      (reference "C76") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/00000000-0000-0000-0000-00005e7d9dfe"
+      (reference "C77") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/00000000-0000-0000-0000-00005e7d9e06"
+      (reference "C243") (unit 1) (value "4u7") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/00000000-0000-0000-0000-00005e7d9dff"
+      (reference "C246") (unit 1) (value "4u7") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/00000000-0000-0000-0000-00005e7d9e00"
+      (reference "C247") (unit 1) (value "4u7") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/00000000-0000-0000-0000-00005e7d9e0d"
+      (reference "R21") (unit 1) (value "47k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/00000000-0000-0000-0000-00005e7d9e0c"
+      (reference "R22") (unit 1) (value "47k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/00000000-0000-0000-0000-00005e7d9dfc"
+      (reference "R23") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/00000000-0000-0000-0000-00005e7d9e0e"
+      (reference "R24") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/00000000-0000-0000-0000-00005e7d9df9"
+      (reference "R25") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/00000000-0000-0000-0000-00005e7d9df8"
+      (reference "R26") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/00000000-0000-0000-0000-00005e7d9dfb"
+      (reference "R27") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/00000000-0000-0000-0000-00005e7d9e05"
+      (reference "R28") (unit 1) (value "4k99") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/00000000-0000-0000-0000-00005e7d9e03"
+      (reference "R29") (unit 1) (value "4k99") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/00000000-0000-0000-0000-00005e7d9e0b"
+      (reference "R30") (unit 1) (value "1k6") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/00000000-0000-0000-0000-00005e7d9e02"
+      (reference "R31") (unit 1) (value "4k99") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/00000000-0000-0000-0000-00005e7d9e01"
+      (reference "R32") (unit 1) (value "4k99") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/00000000-0000-0000-0000-00005e7d9e0a"
+      (reference "R33") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/00000000-0000-0000-0000-00005e7d9dfa"
+      (reference "R34") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/3be0d9bb-b3ae-461b-8628-e7d94f733716"
+      (reference "U1") (unit 6) (value "MCIMX6Q5EYM10AC") (footprint "Package_BGA:BGA-624_21.0x21.0mm_Layout25x25_P0.8mm")
+    )
+    (path "/9972d3e4-ac9f-4334-9bf5-d918cae83bcc/abb912df-b509-40a4-b45c-09427114bc43"
+      (reference "U1") (unit 7) (value "MCIMX6Q5EYM10AC") (footprint "Package_BGA:BGA-624_21.0x21.0mm_Layout25x25_P0.8mm")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/01d5f68b-cdea-46fe-95a1-330174cf255d"
+      (reference "#+V0133") (unit 1) (value "+2V5_ETH_DVDDH") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/939cfadc-a34a-4c96-8c0d-d8c17681ed52"
+      (reference "#+V0134") (unit 1) (value "+2V5_ETH_DVDDH") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/99a44206-3153-4d6f-be20-554a3bcec288"
+      (reference "#+V0137") (unit 1) (value "+3V3_ETH_AVDDH") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/710133d2-60c1-4eb0-9ed4-0dc4a2e66e7b"
+      (reference "#+V0139") (unit 1) (value "+1V2_ETH_AVDDL_PLL") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/45a27344-e2c6-46b0-950a-034b6c847924"
+      (reference "#+V0140") (unit 1) (value "+2V5_ETH_DVDDH") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/5a625495-1be7-4d30-a2ef-92c4fa288061"
+      (reference "#+V0141") (unit 1) (value "+1V2_ETH_DVDDL") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/1d242bb5-f1d1-473f-b877-281e931ae30e"
+      (reference "#+V0142") (unit 1) (value "+1V2_ETH_DVDDL") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/1a7235c0-2aa0-43ab-83d1-d924297a1ea4"
+      (reference "#+V0144") (unit 1) (value "+2V5_ETH_DVDDH") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/65d6a90d-ca59-4430-b2cc-808510ac85ce"
+      (reference "#+V0146") (unit 1) (value "+1V2_ETH_AVDDL_PLL") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/5bc910b9-625e-4f0b-bf52-5aec3797fde5"
+      (reference "#+V0150") (unit 1) (value "+3V3_ETH_AVDDH") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/73a57651-2e71-4559-9fc6-d4771703d01f"
+      (reference "#PWR0211") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/10479cf4-e213-4309-a501-d51dba890a03"
+      (reference "#PWR0212") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/ea446519-f890-4431-a1b8-a4f674e03ad3"
+      (reference "#PWR0213") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/c9564425-3d73-43fe-ba7e-7937dd4a85b2"
+      (reference "#PWR0214") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/acd6e734-78dd-41c5-b95a-373ff287179e"
+      (reference "#PWR0215") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/a04046cc-9c06-4019-9ca5-852bd01a501c"
+      (reference "#PWR0216") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/1542eaa0-5f0c-41b2-9bce-a7617cbee9d7"
+      (reference "#PWR0217") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/ac964210-e6ae-4103-978d-db23e719aadc"
+      (reference "#PWR0218") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/a2921716-226d-4058-ac35-063de1ab970f"
+      (reference "#PWR0219") (unit 1) (value "+2V5") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/691de534-e119-48e6-962f-b1615a18145b"
+      (reference "#PWR0220") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/aa7dc88f-ab96-460a-88a5-bc2e53d490f3"
+      (reference "#PWR0221") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/4838074a-45ea-4155-93a7-da63017247a0"
+      (reference "#PWR0222") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/2c7cf41b-42c0-4ead-8005-b36cfad8c85b"
+      (reference "#PWR0223") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/fea02e67-a700-4bfa-acd7-0194ea213427"
+      (reference "#PWR0224") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/507479f0-12e0-448b-9ef1-1963152d7257"
+      (reference "#PWR0225") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/0fd9d150-2bdd-447a-91db-c6154f777453"
+      (reference "#PWR0226") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/cc742e64-58e9-41e6-b76f-3a691b20ccbb"
+      (reference "#PWR0227") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/70ef4670-f811-4eda-9fcf-61fe24d44a28"
+      (reference "#PWR0228") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/d30d35c1-b29b-4fc6-9cab-e758232b28a5"
+      (reference "#PWR0229") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/6afdef3a-ee4a-43d4-93f2-e9e9dc957c1e"
+      (reference "#PWR0230") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/92a89ab8-5957-4c88-8988-816b8e3af86c"
+      (reference "#PWR0231") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/52711006-3e21-450b-bdc6-45736a668e7a"
+      (reference "#PWR0232") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/7a32af82-2d0c-4bc2-b353-661dedbf0f20"
+      (reference "#PWR0233") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/7ce91549-f621-45fc-9346-631b3d1ad5ce"
+      (reference "#PWR0234") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/a34f1e48-9c77-4b3b-8fa7-3b315e76e5a0"
+      (reference "#PWR0235") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/563ac1ec-9f92-4e08-a10d-4f4554857a3e"
+      (reference "#PWR0236") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/e070044c-d22c-4a37-922f-9946f463d1d5"
+      (reference "#PWR0237") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/b3f5d0bc-279c-4044-b644-dbdd4d61e94a"
+      (reference "#PWR0238") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/9d47bd06-81bb-43e5-ae1a-b2596ff9ed10"
+      (reference "#PWR0239") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/ea12fbad-3568-46bc-a78c-a8ba6a5c7301"
+      (reference "#PWR0240") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/5fefd7a1-9bef-4066-b437-fdef85ba37cc"
+      (reference "#PWR0241") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/4c8d0a50-de1b-445e-99d0-61969c1417e0"
+      (reference "#PWR0242") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/fea4ab7f-e108-4c72-906a-1850aa50ddce"
+      (reference "#PWR0243") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/8b584938-18c6-4d87-b75a-e539775f341b"
+      (reference "#PWR0244") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/4cfbb4e6-5d43-4723-a333-d2eb19a62f04"
+      (reference "#PWR0245") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/80a9b147-00fb-423f-befc-8558356aa94c"
+      (reference "#PWR0246") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/c9f42587-2f6e-481a-bd83-cf8e89077db1"
+      (reference "#PWR0247") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/cebe5658-2e1e-4bd6-b59f-502cf7fb42ec"
+      (reference "#PWR0364") (unit 1) (value "+1V375") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/7e910b3e-0852-4335-803f-c4a1a5220796"
+      (reference "#PWR0381") (unit 1) (value "+1V2_ETH_AVDDL") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/33a424bd-96f7-4353-a0d8-ae7a7936d9ba"
+      (reference "#PWR0382") (unit 1) (value "+1V2_ETH") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/74cf1927-2263-46ed-aed3-165067a1141e"
+      (reference "#PWR0383") (unit 1) (value "+1V2_ETH") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/da1b6871-1416-405a-b0b4-fdf5ec56afc7"
+      (reference "#PWR0384") (unit 1) (value "+1V2_ETH") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/fcd39b1e-2e96-4dcb-82ab-7ae0b59e8b3a"
+      (reference "#PWR0385") (unit 1) (value "+1V2_ETH_AVDDL") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/e4b1e64f-9070-4a13-9183-4870d60eac28"
+      (reference "#PWR0386") (unit 1) (value "+1V2_ETH") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/18dcc1d7-b061-4e70-99cb-d1384fea5311"
+      (reference "#PWR0387") (unit 1) (value "+1V2_ETH") (footprint "")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c97"
+      (reference "C175") (unit 1) (value "22pF") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c95"
+      (reference "C176") (unit 1) (value "22pF") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c7d"
+      (reference "C177") (unit 1) (value "10u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c7c"
+      (reference "C178") (unit 1) (value "10u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9ca2"
+      (reference "C179") (unit 1) (value "560pF") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9caf"
+      (reference "C180") (unit 1) (value "10u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c86"
+      (reference "C181") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9cae"
+      (reference "C182") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9cad"
+      (reference "C183") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9cab"
+      (reference "C184") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9caa"
+      (reference "C185") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9ca9"
+      (reference "C186") (unit 1) (value "10u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c85"
+      (reference "C187") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9ca8"
+      (reference "C188") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9ca7"
+      (reference "C189") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c84"
+      (reference "C190") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9ca6"
+      (reference "C191") (unit 1) (value "10u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9ca5"
+      (reference "C192") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9ca4"
+      (reference "C193") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c7b"
+      (reference "C194") (unit 1) (value "10u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c87"
+      (reference "C195") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9cb5"
+      (reference "C196") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9cb4"
+      (reference "C197") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9cb3"
+      (reference "C198") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9cb6"
+      (reference "C199") (unit 1) (value "10u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9cb2"
+      (reference "C200") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9cb1"
+      (reference "C201") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9cb0"
+      (reference "C202") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c81"
+      (reference "C248") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c7f"
+      (reference "C249") (unit 1) (value "10n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9ca1"
+      (reference "FB3") (unit 1) (value "BLM18KG101TN1D") (footprint "Inductor_SMD:L_0603_1608Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c8b"
+      (reference "FB4") (unit 1) (value "BLM18KG101TN1D") (footprint "Inductor_SMD:L_0603_1608Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c80"
+      (reference "FB5") (unit 1) (value "BLM15AX601SN1D") (footprint "Inductor_SMD:L_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9cac"
+      (reference "FB6") (unit 1) (value "BLM18KG101TN1D") (footprint "Inductor_SMD:L_0603_1608Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c96"
+      (reference "FB7") (unit 1) (value "BLM18KG101TN1D") (footprint "Inductor_SMD:L_0603_1608Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c82"
+      (reference "FB8") (unit 1) (value "220R, 2.5A") (footprint "Inductor_SMD:L_0603_1608Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c83"
+      (reference "R36") (unit 1) (value "22R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c88"
+      (reference "R75") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c9f"
+      (reference "R81") (unit 1) (value "220R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c9e"
+      (reference "R82") (unit 1) (value "220R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c9c"
+      (reference "R83") (unit 1) (value "22R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c9d"
+      (reference "R84") (unit 1) (value "4k99") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c9b"
+      (reference "R85") (unit 1) (value "22R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c9a"
+      (reference "R86") (unit 1) (value "22R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c98"
+      (reference "R87") (unit 1) (value "4k99") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c99"
+      (reference "R89") (unit 1) (value "4k99") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c8c"
+      (reference "R91") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c94"
+      (reference "R94") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c8f"
+      (reference "R95") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c8e"
+      (reference "R96") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c8d"
+      (reference "R97") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c90"
+      (reference "R98") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c93"
+      (reference "R99") (unit 1) (value "1k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c92"
+      (reference "R101") (unit 1) (value "1k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c91"
+      (reference "R102") (unit 1) (value "1k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c89"
+      (reference "R162") (unit 1) (value "1k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/000bf1ed-39c4-40dc-a243-d9b08ba66303"
+      (reference "TP5") (unit 1) (value "TestPoint") (footprint "rex:TestPoint_25mil")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/f6a63f8c-5a85-4286-984b-4645abdcf6e0"
+      (reference "U8") (unit 1) (value "KSZ9021RN") (footprint "Package_DFN_QFN:QFN-48-1EP_7x7mm_P0.5mm_EP5.3x5.3mm")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/ac9048fd-97aa-4fec-810a-a4ad417a586e"
+      (reference "U9") (unit 1) (value "MIC33050-4YHL_TR") (footprint "rex:12-MLF")
+    )
+    (path "/3fa318df-d681-43b1-a67c-b41a78e79c51/00000000-0000-0000-0000-00005e7d9c7e"
+      (reference "Y3") (unit 1) (value "25MHz") (footprint "rex:CRYSTAL")
+    )
+    (path "/6e91bc87-847d-42cc-b618-d1e8483e9f58/a4fa5994-0e30-4560-86c0-cf0816d31e13"
+      (reference "#FLG0128") (unit 1) (value "PWR_FLAG") (footprint "")
+    )
+    (path "/6e91bc87-847d-42cc-b618-d1e8483e9f58/dc624f16-25dc-4927-be2c-8f6cbbe7d999"
+      (reference "#PWR0271") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/6e91bc87-847d-42cc-b618-d1e8483e9f58/68b41e40-29fd-4646-95c5-40a4279c09f2"
+      (reference "#PWR0272") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/6e91bc87-847d-42cc-b618-d1e8483e9f58/b7313362-cff6-48b4-a458-afb07f770e62"
+      (reference "#PWR0273") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/6e91bc87-847d-42cc-b618-d1e8483e9f58/e4d46f37-4ddd-430a-8c7a-922c1d5b8535"
+      (reference "#PWR0274") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/6e91bc87-847d-42cc-b618-d1e8483e9f58/d47d18fe-25f8-4624-9fe5-a50d19c81120"
+      (reference "#PWR0370") (unit 1) (value "+5V_USB_VBUS") (footprint "")
+    )
+    (path "/6e91bc87-847d-42cc-b618-d1e8483e9f58/00000000-0000-0000-0000-00005e7d9def"
+      (reference "C79") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/6e91bc87-847d-42cc-b618-d1e8483e9f58/00000000-0000-0000-0000-00005e7d9ded"
+      (reference "C80") (unit 1) (value "10u") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/6e91bc87-847d-42cc-b618-d1e8483e9f58/00000000-0000-0000-0000-00005e7d9dee"
+      (reference "C81") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/6e91bc87-847d-42cc-b618-d1e8483e9f58/00000000-0000-0000-0000-00005e7d9df0"
+      (reference "C82") (unit 1) (value "220n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/6e91bc87-847d-42cc-b618-d1e8483e9f58/00000000-0000-0000-0000-00005e7d9df2"
+      (reference "R35") (unit 1) (value "22R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/6e91bc87-847d-42cc-b618-d1e8483e9f58/00000000-0000-0000-0000-00005e7d9df1"
+      (reference "R88") (unit 1) (value "0R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/6e91bc87-847d-42cc-b618-d1e8483e9f58/00000000-0000-0000-0000-00005e7d9dec"
+      (reference "R100") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/6e91bc87-847d-42cc-b618-d1e8483e9f58/a0ac182e-4eb7-4fa7-bd92-3534cb05e4f9"
+      (reference "U1") (unit 5) (value "MCIMX6Q5EYM10AC") (footprint "Package_BGA:BGA-624_21.0x21.0mm_Layout25x25_P0.8mm")
+    )
+    (path "/6e91bc87-847d-42cc-b618-d1e8483e9f58/4f6193b1-89fc-40b6-a784-08df09a9f959"
+      (reference "U1") (unit 8) (value "MCIMX6Q5EYM10AC") (footprint "Package_BGA:BGA-624_21.0x21.0mm_Layout25x25_P0.8mm")
+    )
+    (path "/e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b/8a15b3c1-bbdf-45c9-b451-26edc54255f4"
+      (reference "#PWR0262") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b/449020cb-304c-4d0a-ae9f-a94ae4668ebf"
+      (reference "#PWR0263") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b/c57603e0-0414-4b36-9132-c136ab4a97db"
+      (reference "#PWR0264") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b/c4398192-bd90-4bea-a2a1-e1714180257e"
+      (reference "#PWR0265") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b/38277eb4-d7f4-4d0f-a9a4-8602f2e157e3"
+      (reference "#PWR0266") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b/91763161-10fb-48c5-ba52-745019a71991"
+      (reference "#PWR0267") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b/83635315-7369-48ff-9b45-d31eef8a7041"
+      (reference "#PWR0268") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b/4a699f28-128d-4e0c-a325-60785f1ef861"
+      (reference "#PWR0269") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b/598411f8-8282-437c-b34a-43ac28ac2b41"
+      (reference "#PWR0270") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b/00000000-0000-0000-0000-00005e7d9c6b"
+      (reference "C203") (unit 1) (value "100n") (footprint "Capacitor_SMD:C_0402_1005Metric")
+    )
+    (path "/e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b/00000000-0000-0000-0000-00005e7d9c69"
+      (reference "D2") (unit 1) (value "Green") (footprint "LED_SMD:LED_0603_1608Metric")
+    )
+    (path "/e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b/00000000-0000-0000-0000-00005e7d9c70"
+      (reference "D3") (unit 1) (value "Orange") (footprint "LED_SMD:LED_0603_1608Metric")
+    )
+    (path "/e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b/00000000-0000-0000-0000-00005e7d9c6f"
+      (reference "Q1") (unit 1) (value "2N7002BKW,115") (footprint "rex:SOT323")
+    )
+    (path "/e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b/00000000-0000-0000-0000-00005e7d9c6e"
+      (reference "Q2") (unit 1) (value "2N7002BKW,115") (footprint "rex:SOT323")
+    )
+    (path "/e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b/00000000-0000-0000-0000-00005e7d9c6c"
+      (reference "R109") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b/00000000-0000-0000-0000-00005e7d9c6d"
+      (reference "R110") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b/00000000-0000-0000-0000-00005e7d9c6a"
+      (reference "R113") (unit 1) (value "220R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b/00000000-0000-0000-0000-00005e7d9c68"
+      (reference "R114") (unit 1) (value "220R") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b/00000000-0000-0000-0000-00005e7d9c67"
+      (reference "R115") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0402_1005Metric")
+    )
+    (path "/e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b/6f7f529b-c899-43c7-8224-416d958235c1"
+      (reference "U10") (unit 1) (value "SST25VF016B-75-4I-QAF") (footprint "Package_SON:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4mm")
+    )
+  )
+)
