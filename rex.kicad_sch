@@ -1156,22 +1156,22 @@
       (reference "Y2") (unit 1) (value "32.768kHz") (footprint "rex:CRYSTAL")
     )
     (path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/35b78bbe-e5d9-4b02-b94f-decbdca30599"
-      (reference "#PWR?") (unit 1) (value "GND") (footprint "")
+      (reference "#PWR0122") (unit 1) (value "GND") (footprint "")
     )
     (path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/e9001135-2b43-4f23-8bb1-ab214c0d689c"
-      (reference "#PWR?") (unit 1) (value "GND") (footprint "")
-    )
-    (path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/1736b39f-2527-473c-8c51-f84a46f8ddb2"
-      (reference "FID?") (unit 1) (value "Fiducial") (footprint "rex:Fiducial_40mil_diameter_Mask_52mil")
-    )
-    (path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/7390c9bf-2d03-4599-b188-9b65a1a09524"
-      (reference "FID?") (unit 1) (value "Fiducial") (footprint "rex:Fiducial_40mil_diameter_Mask_52mil")
-    )
-    (path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/89ffc9f1-1171-4e12-9de3-b10ac173996b"
-      (reference "FID?") (unit 1) (value "Fiducial") (footprint "rex:Fiducial_40mil_diameter_Mask_52mil")
+      (reference "#PWR0388") (unit 1) (value "GND") (footprint "")
     )
     (path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/a2cf643c-41e2-47b5-889f-1d006e2af911"
-      (reference "FID?") (unit 1) (value "Fiducial") (footprint "rex:Fiducial_40mil_diameter_Mask_52mil")
+      (reference "FID1") (unit 1) (value "Fiducial") (footprint "rex:Fiducial_40mil_diameter_Mask_52mil")
+    )
+    (path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/1736b39f-2527-473c-8c51-f84a46f8ddb2"
+      (reference "FID2") (unit 1) (value "Fiducial") (footprint "rex:Fiducial_40mil_diameter_Mask_52mil")
+    )
+    (path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/89ffc9f1-1171-4e12-9de3-b10ac173996b"
+      (reference "FID3") (unit 1) (value "Fiducial") (footprint "rex:Fiducial_40mil_diameter_Mask_52mil")
+    )
+    (path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/7390c9bf-2d03-4599-b188-9b65a1a09524"
+      (reference "FID4") (unit 1) (value "Fiducial") (footprint "rex:Fiducial_40mil_diameter_Mask_52mil")
     )
     (path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/6e51d140-c0d3-404f-8f76-443c27cef0ca"
       (reference "MH1") (unit 1) (value "MountingHole_Pad") (footprint "MountingHole:MountingHole_2.2mm_M2_Pad")
@@ -1223,9 +1223,6 @@
     )
     (path "/b493355e-8d93-48c9-8f46-b51805a9921b/3eaf385e-8b45-4534-99a1-9ee4eafcdbc7"
       (reference "#PWR0121") (unit 1) (value "GND") (footprint "")
-    )
-    (path "/b493355e-8d93-48c9-8f46-b51805a9921b/a57c2c78-2f98-448e-a191-f3a92a57e309"
-      (reference "#PWR0122") (unit 1) (value "GND") (footprint "")
     )
     (path "/b493355e-8d93-48c9-8f46-b51805a9921b/a1778b48-625b-4e67-b78d-0dacdc9c7763"
       (reference "#PWR0123") (unit 1) (value "GND") (footprint "")
