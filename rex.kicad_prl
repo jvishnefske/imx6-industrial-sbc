@@ -12,17 +12,17 @@
       "zones": 1.0
     },
     "selection_filter": {
-      "dimensions": false,
+      "dimensions": true,
       "footprints": true,
-      "graphics": false,
-      "keepouts": false,
-      "lockedItems": false,
-      "otherItems": false,
-      "pads": false,
-      "text": false,
-      "tracks": false,
+      "graphics": true,
+      "keepouts": true,
+      "lockedItems": true,
+      "otherItems": true,
+      "pads": true,
+      "text": true,
+      "tracks": true,
       "vias": true,
-      "zones": false
+      "zones": true
     },
     "visible_items": [
       0,
@@ -58,7 +58,7 @@
       36,
       37
     ],
-    "visible_layers": "00020_80000003"
+    "visible_layers": "02038_00000001"
   },
   "meta": {
     "filename": "rex.kicad_prl",
