@@ -15,3 +15,11 @@ Unfortunately I used nightly build for porting openRex, so you have to use follo
 (git) https://gitlab.com/kicad/code/kicad/-/commit/16b85ed56771d4b5af47010abedc4eab3b221c8a
 
 (windows) https://kicad-downloads.s3.cern.ch/windows/nightly/kicad-r17275.16b85ed56-x86_64-lite.exe
+
+# Screenshots
+
+![layout](kicadLayout.png)
+
+![3d](kicad3d.png)
+
+![scheme](kicadscheme.png)
