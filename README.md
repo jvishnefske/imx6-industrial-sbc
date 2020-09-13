@@ -1,9 +1,9 @@
-# Imx6 OpenRex Kicad port
+# iMX6 Rex module Kicad port
 
-imx6 OpenRex KiCad port.
-OpenRex official site is: https://www.imx6rex.com/open-rex/
+iMX6 Rex module KiCad port.
+Module official site is: https://www.imx6rex.com/
 
-This is adapted for KiCad imx6 OpenRex SOM version.
+This is adapted for KiCad iMX6 Rex module.
 It is not the exact copy of Altum board - some things were changed and adjusted by hands, so there possibly can be some mistakes.
 If you found any issues or make any improvements, please contact me, fill bug report or create a merge request.
 
