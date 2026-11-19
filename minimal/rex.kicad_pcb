@@ -80093,7 +80093,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "MT41J128M16HA-15E_D_TR"
+		(property "Value" "H5TC4G63AFR"
 			(at 1.075 -9.4 270)
 			(layer "F.SilkS")
 			(hide yes)
