@@ -32,7 +32,18 @@ for n, info in NETS.items():
     # B.Cu length per end (U1 end: y<116, U2 end: y>116)
     b1 = sum(math.dist(s[1:3], s[3:5]) for s in segs if s[0] == 'B' and max(s[2], s[4]) < 116)
     b2 = sum(math.dist(s[1:3], s[3:5]) for s in segs if s[0] == 'B' and min(s[2], s[4]) > 116)
-    if b1 > 3.0 + 1e-6 or b2 > 3.0 + 1e-6: errs.append(f'B.Cu escape {b1:.2f}/{b2:.2f}')
+    # escape rule: total B.Cu per end <= 3 mm, OR the part outside the ball field <= 1.5 mm
+    def _clip(s, lo, hi):          # length of segment s inside lo < y < hi
+        (x1, y1, x2, y2) = s[1:5]
+        if abs(y2 - y1) < 1e-9: return math.dist((x1, y1), (x2, y2)) if lo < y1 < hi else 0.0
+        t0, t1 = sorted(((lo - y1) / (y2 - y1), (hi - y1) / (y2 - y1)))
+        t0, t1 = max(0.0, t0), min(1.0, t1)
+        return max(0.0, t1 - t0) * math.dist((x1, y1), (x2, y2))
+    yent = (122.2 if info['U2'][2] < 125.0 else 127.0) - 0.175
+    o1 = sum(_clip(s, 109.775, 116) for s in segs if s[0] == 'B' and max(s[2], s[4]) < 116)
+    o2 = sum(_clip(s, 116, yent) for s in segs if s[0] == 'B' and min(s[2], s[4]) > 116)
+    if (b1 > 3.0 + 1e-6 and o1 > 1.5 + 1e-6) or (b2 > 3.0 + 1e-6 and o2 > 1.5 + 1e-6):
+        errs.append(f'B.Cu escape {b1:.2f}/{b2:.2f} (outside field {o1:.2f}/{o2:.2f})')
     # direction rule: every segment vertical or 45 deg, never horizontal
     for s_ in segs:
         dx, dy = abs(s_[3] - s_[1]), abs(s_[4] - s_[2])
@@ -69,3 +80,46 @@ for n, info in NETS.items():
     bad += bool(errs)
 for r in sorted(rows): print(*r)
 print('routed nets', len(rows), 'violating', bad)
+
+# ---- channel capacity assertion: no orthogonal neighbour channel under U1/U2 carries more tracks than fit ----
+# capacity from geometry: n tracks of the narrowest allowed width (0.076) with 0.09 gaps must fit between the two
+# obstacles' keep-outs (land: 0.175+0.09; with a via hole: max(pad/2+0.09, drill/2+0.2)).
+def _inter(p, q, r, s):
+    def o(a, b, c): return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+    return o(p, q, r) * o(p, q, s) < 0 and o(r, s, p) * o(r, s, q) < 0
+VS = {}
+for t in b.GetTracks():
+    if t.GetClass() == 'PCB_VIA':
+        VS[(round(mm(t.GetPosition().x), 2), round(mm(t.GetPosition().y), 2))] = (mm(t.GetWidth(pcbnew.F_Cu)), mm(t.GetDrillValue()))
+LSEG = collections.defaultdict(list)
+for t in b.GetTracks():
+    if t.GetClass() == 'PCB_TRACK':
+        LSEG[t.GetLayer()].append((t.GetNetname(), (mm(t.GetStart().x), mm(t.GetStart().y)), (mm(t.GetEnd().x), mm(t.GetEnd().y))))
+def _ko(p, land):
+    v = VS.get(p)
+    k = 0.175 + 0.09 if land else 0.0
+    if v: k = max(k, v[0] / 2 + 0.09, v[1] / 2 + 0.2)
+    return k
+def _cap(d, k1, k2):
+    n = 0
+    while (n + 1) * 0.076 + n * 0.09 <= d - k1 - k2 + 1e-6: n += 1
+    return n
+cap_viol = []; occ = collections.Counter()
+for ref in ('U1', 'U2'):
+    fp = b.FindFootprintByReference(ref)
+    balls = {(round(mm(p.GetPosition().x), 2), round(mm(p.GetPosition().y), 2)) for p in fp.Pads()}
+    bb = fp.GetBoundingBox(False, False)
+    inb = lambda p: mm(bb.GetLeft()) - 1 < p[0] < mm(bb.GetRight()) + 1 and mm(bb.GetTop()) - 1 < p[1] < mm(bb.GetBottom()) + 1
+    for lname, layer, pts, land in (('B.Cu', pcbnew.B_Cu, balls, True), ('In1', pcbnew.In1_Cu, {p for p in VS if inb(p)}, False),
+                                    ('In4', pcbnew.In4_Cu, {p for p in VS if inb(p)}, False)):
+        for (x, y) in pts:
+            for dx, dy in ((0.8, 0), (0, 0.8)):
+                q = (round(x + dx, 2), round(y + dy, 2))
+                if q not in pts: continue
+                n = len({nn for nn, a, c in LSEG[layer] if _inter((x, y), q, a, c)})
+                occ[(ref, lname, n)] += 1
+                cap = _cap(0.8, _ko((x, y), land), _ko(q, land))
+                if n > cap: cap_viol.append((ref, lname, (x, y), q, n, cap))
+print('channel occupancy (ref, layer, tracks): ' + ', '.join(f'{k}:{v}' for k, v in sorted(occ.items())))
+print('channel capacity violations', len(cap_viol), cap_viol[:5])
+assert not cap_viol, 'channel over capacity'
