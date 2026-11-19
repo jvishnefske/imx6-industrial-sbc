@@ -1,0 +1,1331 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "b0e6c71f-4440-40f8-8a7b-d32c4fdf5db3")
+	(paper "A2")
+	(title_block
+		(title "[17] - MECH-SchDoc")
+		(date "27 03 2020")
+	)
+	(lib_symbols
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 5.08 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Mechanical:Fiducial"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "FID"
+				(at 0 5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Fiducial"
+				(at 0 3.175 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Fiducial Marker"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "fiducial marker"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "Fiducial*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Fiducial_0_1"
+				(circle
+					(center 0 0)
+					(radius 1.27)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Mechanical:MountingHole_Pad"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "H"
+				(at 0 6.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "MountingHole_Pad"
+				(at 0 4.445 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Mounting Hole with connection"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "mounting hole"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "MountingHole*Pad*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "MountingHole_Pad_0_1"
+				(circle
+					(center 0 1.27)
+					(radius 1.27)
+					(stroke
+						(width 1.27)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "MountingHole_Pad_1_1"
+				(pin input line
+					(at 0 -2.54 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:GND"
+			(power)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "power-flag"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "GND_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "MECHANICAL"
+		(exclude_from_sim no)
+		(at 287.02 54.61 0)
+		(effects
+			(font
+				(size 10.9728 10.9728)
+				(thickness 2.1946)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "456eb5e2-c37e-4f7d-83e4-7722fb77870c")
+	)
+	(text "MOUNTING HOLES"
+		(exclude_from_sim no)
+		(at 279.4 92.71 0)
+		(effects
+			(font
+				(size 5.4864 5.4864)
+				(thickness 1.0973)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "4e621190-cf85-43bc-b74a-32ea4eb07c2f")
+	)
+	(text "FIDUCIALS"
+		(exclude_from_sim no)
+		(at 426.72 92.71 0)
+		(effects
+			(font
+				(size 5.4864 5.4864)
+				(thickness 1.0973)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "5a82e176-9eed-40fd-a0d9-5ae9c9fefa6b")
+	)
+	(text "LICENCE"
+		(exclude_from_sim no)
+		(at 76.2 224.79 0)
+		(effects
+			(font
+				(size 5.4864 5.4864)
+				(thickness 1.0973)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "9b8e55cd-55a8-4510-9b94-c564c418a9bc")
+	)
+	(text "TESTPOINT"
+		(exclude_from_sim no)
+		(at 152.4 92.71 0)
+		(effects
+			(font
+				(size 5.4864 5.4864)
+				(thickness 1.0973)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "9e7d3144-a679-4774-a4b5-e0b66735ae96")
+	)
+	(text "ORIGINAL AUTHOR: FEDEVEL 2013  \nWEBSITE: http://www.iMX6Rex.com    \n****************  \nThis is a human-readable summary of the Legal Code (read full licence at:\nhttp://creativecommons.org/licenses/by-nc-nd/3.0/deed.en_GB).\nYou are free:  \n----------------  \nto copy, distribute, display, and perform the  work    \nUnder the following conditions:  \n----------------  \nAttribution  You must give the original author credit.  \nNon-Commercial  You may not use this work for commercial purposes.  \nNo Derivative Works  You may not alter, transform, or build upon this work.\nWith the understanding that:  \n----------------  \nWaiver  Any of the above conditions can be waived if you get permission from the copyright holder.\nPublic Domain  Where the work or any of its elements is in the public domain under applicable law, that status is in no way affected by the licence.    \nOther Rights  In no way are any of the following rights affected by the licence:  \n- Your fair dealing or fair use rights, or other applicable copyright exceptions and limitations;  \n- The author's moral rights;  \n- Rights other persons may have either in the work itself or in how the work is used, such as publicity or privacy rights.    \n\nNotice  For any reuse or distribution, you must make clear to others the licence terms of this work."
+		(exclude_from_sim no)
+		(at 76.2 340.36 0)
+		(effects
+			(font
+				(size 3 3)
+			)
+			(justify left bottom)
+		)
+		(uuid "b2ec81ae-be7b-48e6-943d-46dc8d88ea48")
+	)
+	(text "Mounting holes 5mm pad 2.2mm drill"
+		(exclude_from_sim no)
+		(at 261.62 130.81 0)
+		(effects
+			(font
+				(size 1.0668 1.0668)
+			)
+			(justify left bottom)
+		)
+		(uuid "bc8e15cc-66a6-428f-9d0e-977ca0759b58")
+	)
+	(text "BOARD MOUNTING HOLES - ONE IN EACH CORNER"
+		(exclude_from_sim no)
+		(at 248.92 134.62 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "dc5a3256-64d0-48d8-b89a-295ec5143255")
+	)
+	(junction
+		(at 276.86 118.11)
+		(diameter 1.016)
+		(color 0 0 0 0)
+		(uuid "01f8f701-74d4-49ac-b459-c31862e57344")
+	)
+	(junction
+		(at 271.78 118.11)
+		(diameter 1.016)
+		(color 0 0 0 0)
+		(uuid "788caa81-33b1-44d8-ac24-2d7a34269b4f")
+	)
+	(junction
+		(at 281.94 118.11)
+		(diameter 1.016)
+		(color 0 0 0 0)
+		(uuid "b6e9d885-1d81-43c0-aa97-d996c120f5a8")
+	)
+	(wire
+		(pts
+			(xy 281.94 118.11) (xy 281.94 115.57)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "0742ffec-f5cd-447e-8246-295bda85bee2")
+	)
+	(wire
+		(pts
+			(xy 149.86 113.03) (xy 149.86 114.3)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "1acfb14c-a038-4ab2-8c4a-fe6a1850202b")
+	)
+	(wire
+		(pts
+			(xy 271.78 118.11) (xy 261.62 118.11)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "2745c1c1-d12f-42d7-9b30-91a3b9429c94")
+	)
+	(wire
+		(pts
+			(xy 276.86 118.11) (xy 276.86 120.65)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "34d748cb-1ef7-4290-8d3b-ec7742af05e8")
+	)
+	(wire
+		(pts
+			(xy 292.1 118.11) (xy 281.94 118.11)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "418b3dd0-7ae8-43ee-b616-93fcdbd25c8e")
+	)
+	(wire
+		(pts
+			(xy 292.1 115.57) (xy 292.1 118.11)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "49dd4f99-9547-431c-bf2c-58451e61bcac")
+	)
+	(wire
+		(pts
+			(xy 261.62 118.11) (xy 261.62 115.57)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "599301ec-1479-4de3-a6a8-ad4fcb694400")
+	)
+	(wire
+		(pts
+			(xy 276.86 118.11) (xy 271.78 118.11)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "5a62f845-1252-446b-b870-edd5b47ff57c")
+	)
+	(wire
+		(pts
+			(xy 271.78 118.11) (xy 271.78 115.57)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "a3b5fa81-8a49-4160-8970-b4f02d5c524a")
+	)
+	(wire
+		(pts
+			(xy 281.94 118.11) (xy 276.86 118.11)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "b9d36db1-cb51-42f4-a41f-2b4d5d63d6a0")
+	)
+	(symbol
+		(lib_id "Mechanical:Fiducial")
+		(at 452.12 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1736b39f-2527-473c-8c51-f84a46f8ddb2")
+		(property "Reference" "FID2"
+			(at 454.66 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 454.66 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "rex:Fiducial_40mil_diameter_Mask_52mil"
+			(at 452.12 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 452.12 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 452.12 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project ""
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/2cc53835-1d95-4876-b8e3-4ebcc256844d"
+					(reference "FID2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 149.86 113.03 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "20b696f9-a413-4788-8a3d-d5ccb31f6619")
+		(property "Reference" "TP10"
+			(at 147.32 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 152.4 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "rex:TestPoint_25mil"
+			(at 154.94 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 154.94 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 149.86 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5ff5d5fc-4832-4c0e-90ec-ecf05190db51")
+		)
+		(instances
+			(project ""
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/2cc53835-1d95-4876-b8e3-4ebcc256844d"
+					(reference "TP10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 292.1 113.03 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "263c3629-1ac5-4f0a-b614-bd3e4ce0bef5")
+		(property "Reference" "MH4"
+			(at 290.83 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole_Pad"
+			(at 295.91 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_Pad"
+			(at 292.1 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 292.1 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 292.1 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "44f5ffaf-a548-431b-9467-0a00961685a8")
+		)
+		(instances
+			(project ""
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/2cc53835-1d95-4876-b8e3-4ebcc256844d"
+					(reference "MH4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 276.86 120.65 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "35b78bbe-e5d9-4b02-b94f-decbdca30599")
+		(property "Reference" "#PWR0122"
+			(at 276.86 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 276.86 124.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 276.86 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 276.86 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 276.86 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "80f0e57f-7693-46b5-86d1-e5eaf6a14291")
+		)
+		(instances
+			(project ""
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/2cc53835-1d95-4876-b8e3-4ebcc256844d"
+					(reference "#PWR0122")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 281.94 113.03 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6a5e2ce8-351a-47e4-8fc1-b780fd7c4dab")
+		(property "Reference" "MH3"
+			(at 280.67 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole_Pad"
+			(at 285.75 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_Pad"
+			(at 281.94 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 281.94 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 281.94 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dde6d1e5-f279-4216-b188-438c99b020b6")
+		)
+		(instances
+			(project ""
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/2cc53835-1d95-4876-b8e3-4ebcc256844d"
+					(reference "MH3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 261.62 113.03 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6e51d140-c0d3-404f-8f76-443c27cef0ca")
+		(property "Reference" "MH1"
+			(at 260.35 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole_Pad"
+			(at 265.43 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_Pad"
+			(at 261.62 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 261.62 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 261.62 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "863f9b01-9cd4-4f32-ab64-1887072c86a5")
+		)
+		(instances
+			(project ""
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/2cc53835-1d95-4876-b8e3-4ebcc256844d"
+					(reference "MH1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:Fiducial")
+		(at 452.12 114.3 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7390c9bf-2d03-4599-b188-9b65a1a09524")
+		(property "Reference" "FID4"
+			(at 454.66 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 454.66 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "rex:Fiducial_40mil_diameter_Mask_52mil"
+			(at 452.12 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 452.12 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 452.12 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project ""
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/2cc53835-1d95-4876-b8e3-4ebcc256844d"
+					(reference "FID4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:Fiducial")
+		(at 439.42 114.3 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "89ffc9f1-1171-4e12-9de3-b10ac173996b")
+		(property "Reference" "FID3"
+			(at 441.96 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 441.96 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "rex:Fiducial_40mil_diameter_Mask_52mil"
+			(at 439.42 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 439.42 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 439.42 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project ""
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/2cc53835-1d95-4876-b8e3-4ebcc256844d"
+					(reference "FID3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:Fiducial")
+		(at 439.42 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a2cf643c-41e2-47b5-889f-1d006e2af911")
+		(property "Reference" "FID1"
+			(at 441.96 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 441.96 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "rex:Fiducial_40mil_diameter_Mask_52mil"
+			(at 439.42 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 439.42 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 439.42 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project ""
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/2cc53835-1d95-4876-b8e3-4ebcc256844d"
+					(reference "FID1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 271.78 113.03 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b55365b1-9dd6-4d2e-9cfe-a8822fa3e59b")
+		(property "Reference" "MH2"
+			(at 270.51 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole_Pad"
+			(at 275.59 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_Pad"
+			(at 271.78 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 271.78 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 271.78 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "601a7e01-327b-49fa-9800-554c6f8e11de")
+		)
+		(instances
+			(project ""
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/2cc53835-1d95-4876-b8e3-4ebcc256844d"
+					(reference "MH2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 149.86 114.3 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e9001135-2b43-4f23-8bb1-ab214c0d689c")
+		(property "Reference" "#PWR0388"
+			(at 149.86 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 149.86 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 149.86 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 149.86 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "269d5705-1d0b-4769-ac39-fd80dd3c477e")
+		)
+		(instances
+			(project ""
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/2cc53835-1d95-4876-b8e3-4ebcc256844d"
+					(reference "#PWR0388")
+					(unit 1)
+				)
+			)
+		)
+	)
+)

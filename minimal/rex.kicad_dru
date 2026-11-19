@@ -1,0 +1,12 @@
+(version 1)
+# JLCPCB standard multilayer: through-hole vias only.
+# Blind, buried and micro vias are not offered on the standard process.
+(rule "JLC: through-hole vias only"
+  (condition "A.Type == 'Via' && A.Via_Type != 'Through'")
+  (constraint disallow via))
+
+# U1 escape (0.8 mm BGA, 0.35 mm NSMD lands, footprint rex:BGA-624_..._Pad0.35):
+#   0.8 - 0.35 = 0.45 mm = 2 x 0.09 track + 3 x 0.09 clearance -> two tracks per ball channel.
+#   The 0.09 mm clearance lives in the DRAM_* net classes (rex.kicad_pro), NOT here:
+#   in KiCad 10 with a project file, custom clearance/track_width rules do not override
+#   net-class values (verified with kicad-cli 10.0.8). Disallow rules like the one above still work.

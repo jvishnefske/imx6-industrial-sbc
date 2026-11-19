@@ -1,0 +1,873 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "374df68c-14cd-4a6f-8fd1-e97fb7118726")
+	(paper "A4")
+	(lib_symbols)
+	(sheet
+		(at 93.98 40.64)
+		(size 35.56 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(fill
+			(color 255 255 255 0.0000)
+		)
+		(uuid "00000000-0000-0000-0000-00005e7db854")
+		(property "Sheetname" "CONNECTORS"
+			(at 100.33 55.2445 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "[03] - CONNECTORS.kicad_sch"
+			(at 93.98 61.4685 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 170.18 74.93)
+		(size 35.56 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.001)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(fill
+			(color 255 255 255 0.0000)
+		)
+		(uuid "1476e0d6-78e4-452a-aee8-a9762d336270")
+		(property "Sheetname" "CPU - UNUSED"
+			(at 176.53 89.5341 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "[12] - CPU - UNUSED-SchDoc.kicad_sch"
+			(at 170.18 89.4089 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726"
+					(page "15")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 132.08 109.22)
+		(size 35.56 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.001)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(fill
+			(color 255 255 255 0.0000)
+		)
+		(uuid "1bdc971a-df72-476a-a3a2-33a5607b801c")
+		(property "Sheetname" "POWER SEQUENCING"
+			(at 138.43 123.8241 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "[18] - POWER SEQUENCING-SchDoc.kicad_sch"
+			(at 132.08 122.4289 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726"
+					(page "13")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 93.98 74.93)
+		(size 35.56 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.001)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(fill
+			(color 255 255 255 0.0000)
+		)
+		(uuid "2637e4b9-4089-46e9-98ec-73d39261c60b")
+		(property "Sheetname" "CPU - JTAG, CONTROL"
+			(at 100.33 89.5341 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "[10] - CPU - JTAG, CONTROL-SchDoc.kicad_sch"
+			(at 93.98 89.4089 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 93.98 109.22)
+		(size 35.56 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.001)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(fill
+			(color 255 255 255 0.0000)
+		)
+		(uuid "2cc53835-1d95-4876-b8e3-4ebcc256844d")
+		(property "Sheetname" "MECH"
+			(at 100.33 123.8241 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "[17] - MECH-SchDoc.kicad_sch"
+			(at 93.98 122.4289 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726"
+					(page "10")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 208.28 74.93)
+		(size 35.56 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.001)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(fill
+			(color 255 255 255 0.0000)
+		)
+		(uuid "3fa318df-d681-43b1-a67c-b41a78e79c51")
+		(property "Sheetname" "ETHERNET_PHY"
+			(at 214.63 89.5341 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "[13] - ETHERNET PHY-SchDoc.kicad_sch"
+			(at 208.28 89.4089 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726"
+					(page "18")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 54.61 40.64)
+		(size 35.56 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.001)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(fill
+			(color 255 255 255 0.0000)
+		)
+		(uuid "51f37720-f299-449c-a1c5-6421f2463239")
+		(property "Sheetname" "BLOCK DIAGRAM"
+			(at 64.77 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "[02] - BLOCK DIAGRAM-SchDoc.kicad_sch"
+			(at 54.61 53.8489 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 15.24 40.64)
+		(size 35.56 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.001)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(fill
+			(color 255 255 255 0.0000)
+		)
+		(uuid "5336db15-af48-4171-b0db-4d37fe10f044")
+		(property "Sheetname" "COVER PAGE"
+			(at 21.59 55.2441 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "[01] - COVER PAGE-SchDoc.kicad_sch"
+			(at 15.24 53.8489 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 15.24 74.93)
+		(size 35.56 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.001)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(fill
+			(color 255 255 255 0.0000)
+		)
+		(uuid "53adb98f-9d8c-49c0-800c-5440e41d4833")
+		(property "Sheetname" "CPU - SPI, I2C, SD, MMC"
+			(at 21.59 89.5341 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "[08] - CPU - SPI, I2C, SD, MMC-SchDoc.kicad_sch"
+			(at 15.24 89.4089 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 132.08 74.93)
+		(size 35.56 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.001)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(fill
+			(color 255 255 255 0.0000)
+		)
+		(uuid "694b4555-edb9-47cf-9cac-d13fbd479eb6")
+		(property "Sheetname" "CPU-POWER"
+			(at 138.43 89.5341 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "[11] - CPU - POWER-SchDoc.kicad_sch"
+			(at 132.08 89.4089 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726"
+					(page "12")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 247.65 40.64)
+		(size 35.56 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.001)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(fill
+			(color 255 255 255 0.0000)
+		)
+		(uuid "6e91bc87-847d-42cc-b618-d1e8483e9f58")
+		(property "Sheetname" "CPU - USB, ETHERNET"
+			(at 254 55.2441 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "[07] - CPU - USB, ETHERNET-SchDoc.kicad_sch"
+			(at 247.65 55.1189 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726"
+					(page "19")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 208.28 40.64)
+		(size 35.56 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.001)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(fill
+			(color 255 255 255 0.0000)
+		)
+		(uuid "9972d3e4-ac9f-4334-9bf5-d918cae83bcc")
+		(property "Sheetname" "CPU-HDMI, LVDS"
+			(at 214.63 55.2441 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "[06] - CPU - HDMI, LVDS-SchDoc.kicad_sch"
+			(at 208.28 55.1189 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726"
+					(page "17")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 170.18 40.64)
+		(size 35.56 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.001)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(fill
+			(color 255 255 255 0.0000)
+		)
+		(uuid "ae5de89b-008f-4db3-968f-5147a988e14a")
+		(property "Sheetname" "CPU-PCIE, SATA"
+			(at 176.53 55.2441 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "[05] - CPU - PCIE, SATA-SchDoc.kicad_sch"
+			(at 170.18 55.1189 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726"
+					(page "14")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 132.08 40.64)
+		(size 35.56 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.001)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(fill
+			(color 255 255 255 0.0000)
+		)
+		(uuid "b493355e-8d93-48c9-8f46-b51805a9921b")
+		(property "Sheetname" "CPU-DDR3, DDR3 MEM"
+			(at 138.43 55.2441 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "[04] - CPU - DDR3, DDR3 MEM-SchDoc.kicad_sch"
+			(at 132.08 55.1189 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726"
+					(page "11")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 54.61 109.22)
+		(size 35.56 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.001)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(fill
+			(color 255 255 255 0.0000)
+		)
+		(uuid "c7195354-9f57-4693-8a61-ae7b5804d14e")
+		(property "Sheetname" "PWR 2V5, 1V5-SchDoc"
+			(at 60.96 123.8241 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "[16] - PWR 2V5, 1V5-SchDoc.kicad_sch"
+			(at 54.61 123.6989 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 54.61 74.93)
+		(size 35.56 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.001)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(fill
+			(color 255 255 255 0.0000)
+		)
+		(uuid "de97a279-f3cf-4fed-b979-80364415c428")
+		(property "Sheetname" "CPU - UART, AUDIO"
+			(at 60.96 89.5341 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "[09] - CPU - UART, AUDIO-SchDoc.kicad_sch"
+			(at 54.61 89.4089 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 247.65 74.93)
+		(size 35.56 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.001)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(fill
+			(color 255 255 255 0.0000)
+		)
+		(uuid "e38b5c1c-caf4-47a8-bac1-7b6b10e01b7b")
+		(property "Sheetname" "SPI FLASH, LEDS"
+			(at 254 89.5341 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "[14] - SPI FLASH, LEDS-SchDoc.kicad_sch"
+			(at 247.65 89.4089 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726"
+					(page "20")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 15.24 109.22)
+		(size 35.56 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.001)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(fill
+			(color 255 255 255 0.0000)
+		)
+		(uuid "e39be7e0-a263-4942-a322-1b19f1f7db29")
+		(property "Sheetname" "PWR 3V3, 1V375"
+			(at 21.59 123.8241 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "[15] - PWR 3V3, 1V375-SchDoc.kicad_sch"
+			(at 15.24 123.6989 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 170.18 109.22)
+		(size 35.56 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.001)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(fill
+			(color 255 255 255 0.0000)
+		)
+		(uuid "f9f2d366-009f-4378-9794-ad9d55e7e186")
+		(property "Sheetname" "DOC REVISION HISTORY"
+			(at 176.53 123.8241 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "[19] - DOC REVISION HISTORY-SchDoc.kicad_sch"
+			(at 170.18 122.4289 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726"
+					(page "16")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 368.3 40.64)
+		(size 35.56 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "b0a1c0de-0020-4a6e-9d10-000000000020")
+		(property "Sheetname" "IO"
+			(at 368.3 39.9284 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "[20] - IO.kicad_sch"
+			(at 368.3 71.7046 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726"
+					(page "21")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

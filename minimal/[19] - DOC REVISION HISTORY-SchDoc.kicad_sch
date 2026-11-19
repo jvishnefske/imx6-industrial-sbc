@@ -1,0 +1,232 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "f9acee7a-d9f2-4442-a4bf-25598610e669")
+	(paper "A3")
+	(title_block
+		(title "[19] - DOC REVISION HISTORY-SchDoc")
+		(date "27 03 2020")
+	)
+	(lib_symbols)
+	(text "22-AUG-2013"
+		(exclude_from_sim no)
+		(at 25.4 114.1222 0)
+		(effects
+			(font
+				(size 3.048 3.048)
+			)
+			(justify left bottom)
+		)
+		(uuid "1466072a-810e-4efd-a6a7-22264ef847db")
+	)
+	(text "23-AUG-2013"
+		(exclude_from_sim no)
+		(at 25.4 136.9822 0)
+		(effects
+			(font
+				(size 3.048 3.048)
+			)
+			(justify left bottom)
+		)
+		(uuid "221fd4b0-0024-4f79-868e-5f3af830cbbd")
+	)
+	(text "21-AUG-2013"
+		(exclude_from_sim no)
+		(at 25.4 91.2622 0)
+		(effects
+			(font
+				(size 3.048 3.048)
+			)
+			(justify left bottom)
+		)
+		(uuid "26a4a6ea-6b61-4446-817e-99249ba54b43")
+	)
+	(text "19-AUG-2013"
+		(exclude_from_sim no)
+		(at 25.4 68.4022 0)
+		(effects
+			(font
+				(size 3.048 3.048)
+			)
+			(justify left bottom)
+		)
+		(uuid "29ce6d8c-ac2d-4d22-994e-ab2f233ea3a0")
+	)
+	(text "On connector J1 added BOOT_MODE signal to select boot source."
+		(exclude_from_sim no)
+		(at 68.58 149.6822 0)
+		(effects
+			(font
+				(size 3.048 3.048)
+				(thickness 0.6096)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "325701e8-6b8a-4dfe-b6a5-b266cc4ee531")
+	)
+	(text "Translated to KiCad format"
+		(exclude_from_sim no)
+		(at 68.58 162.56 0)
+		(effects
+			(font
+				(size 3.048 3.048)
+				(thickness 0.6096)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "4b6f95af-d137-4e65-bd66-a053f40af472")
+	)
+	(text "Added resistor from CPU_XTALO to GND"
+		(exclude_from_sim no)
+		(at 68.58 91.2622 0)
+		(effects
+			(font
+				(size 3.048 3.048)
+				(thickness 0.6096)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "4e90adb0-3497-4b8c-9f31-24f8bdb20854")
+	)
+	(text "DOC: REVISION HISTORY"
+		(exclude_from_sim no)
+		(at 139.7 40.64 0)
+		(effects
+			(font
+				(size 7.3152 7.3152)
+				(thickness 1.463)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "50503ec8-9a45-415a-a19a-5f9e5c03c2d7")
+	)
+	(text "Added resistor to connect SLEEP pin of TPS62175DQCT to +3V0_ALWAYS."
+		(exclude_from_sim no)
+		(at 68.58 136.9822 0)
+		(effects
+			(font
+				(size 3.048 3.048)
+				(thickness 0.6096)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "515df6e7-1cf2-41a4-a05b-863b7da65e30")
+	)
+	(text "27-AUG-2013"
+		(exclude_from_sim no)
+		(at 25.4 149.6822 0)
+		(effects
+			(font
+				(size 3.048 3.048)
+			)
+			(justify left bottom)
+		)
+		(uuid "51bcc702-cdf2-4770-bd8a-9918f08c90ed")
+	)
+	(text "Added additional capacitors to +2V5 and +1V1_VDDSOC_CAP"
+		(exclude_from_sim no)
+		(at 68.58 78.5622 0)
+		(effects
+			(font
+				(size 3.048 3.048)
+				(thickness 0.6096)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "589377d1-ab80-4a79-9f96-2526482af7cf")
+	)
+	(text "01-AUG-2013"
+		(exclude_from_sim no)
+		(at 25.4 55.7022 0)
+		(effects
+			(font
+				(size 3.048 3.048)
+			)
+			(justify left bottom)
+		)
+		(uuid "58f4827f-3fb1-45c0-b952-54421c5288cd")
+	)
+	(text "08-SEP-2020"
+		(exclude_from_sim no)
+		(at 25.4 162.56 0)
+		(effects
+			(font
+				(size 3.048 3.048)
+			)
+			(justify left bottom)
+		)
+		(uuid "62bb2561-2bcb-4a15-a31e-8c50ae0dfade")
+	)
+	(text "Always powered voltage change level to 3V0 - supply voltage +3V0_ALWAYS"
+		(exclude_from_sim no)
+		(at 68.58 114.1222 0)
+		(effects
+			(font
+				(size 3.048 3.048)
+				(thickness 0.6096)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "b79612e8-7a33-4e3d-a24e-59d9ed1c7c70")
+	)
+	(text "Signals for SPI FLASH has been moved to CSPI3"
+		(exclude_from_sim no)
+		(at 68.58 68.4022 0)
+		(effects
+			(font
+				(size 3.048 3.048)
+				(thickness 0.6096)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "c5b56afd-0efe-4361-934a-1e6bc60f793c")
+	)
+	(text "Added bead to connect together +1V2_ETH and +1V375 (Only for testing purpose)."
+		(exclude_from_sim no)
+		(at 68.58 124.2822 0)
+		(effects
+			(font
+				(size 3.048 3.048)
+				(thickness 0.6096)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "d3a8c2f4-7a29-49c5-9570-530e67e49652")
+	)
+	(text "Some HDMI and Ethernet signals swapped on J1"
+		(exclude_from_sim no)
+		(at 68.58 55.7022 0)
+		(effects
+			(font
+				(size 3.048 3.048)
+				(thickness 0.6096)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "ebfc4223-58a7-498f-b638-9b95374dc694")
+	)
+	(text "I2C3_SDA and I2C3_SCL has been moved to another CPU pins"
+		(exclude_from_sim no)
+		(at 68.58 101.4222 0)
+		(effects
+			(font
+				(size 3.048 3.048)
+				(thickness 0.6096)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "f6a82d23-9c14-4fef-baf7-299beb5c9acd")
+	)
+)

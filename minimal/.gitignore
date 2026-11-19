@@ -1,0 +1,5 @@
+fp-info-cache
+*-backups/
+_autosave-*
+*.lck
+\#auto_saved_files\#
