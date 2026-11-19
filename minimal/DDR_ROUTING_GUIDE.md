@@ -1,25 +1,26 @@
 # DDR3 routing guide (U1 i.MX6 ↔ U2 DDR3 x16)
 
-**State of `rex.kicad_pcb`:** placement final for DDR; via sites cleared; power/GND balls on via-in-pad (VIP); 21 U1 inner-row signal VIPs and the CLK/RESET VIPs placed; pin swaps applied. 34 of 50 DDR nets routed by the SAT pass below (vertical/45 only); route the rest by hand using this plan. DRC: 0 errors, 0 schematic-parity issues.
+**State of `rex.kicad_pcb`:** placement final for DDR; via sites cleared; power/GND balls on via-in-pad (VIP); 21 U1 inner-row signal VIPs and the CLK/RESET VIPs placed; pin swaps applied. 40 of 50 DDR nets routed by the SAT pass below (vertical/45 only); route the rest by hand using this plan. DRC: 0 errors, 0 schematic-parity issues.
 
-## SAT routing pass v5 (2026-11-19): 34 of 50 nets routed, vertical/45-degree only
-Re-solved with `tools/sat/gen5.py` + `solve5.py` (CP-SAT) under the user's direction rules: every segment is vertical or
-45 degrees (no horizontal anywhere, including B.Cu escapes), strictly monotone from U1 to U2 (no backtracking, also inside
-the U2 field), <=2 vias per net, one inner layer, B.Cu escapes <=3 mm, lateral excursion <=2 mm, F.Cu unused.
-0.076 mm tracks are used inside the BGA fields only (JLC 3-mil BGA fan-out: note on the order). 0 DRC errors, schematic
-parity clean, `check5.py` 0 violations. **Not length-tuned yet.** The earlier 37-net route (commit 6234f4c) broke these
-rules on 18 nets (12 horizontal segments, 14 backtracks) and was replaced.
+## SAT routing pass v6 (2026-11-19): 40 of 50 nets routed, vertical/45-degree only
+`tools/sat/gen6.py` + `solve5.py` (CP-SAT), real JLC rules, same direction rules as v5: every segment vertical or 45 deg,
+strictly monotone U1 -> U2, <=2 vias per net, one inner layer, F.Cu unused, lateral excursion <=2 mm. New in v6:
+- B.Cu escapes thread between the edge-row lands in two fixed slots per channel (+-0.09 mm at 0.09 width between plain
+  lands, +-0.083 mm at 0.076 width next to a VIP), to slotted via rows outside the BGA edges.
+- B.Cu escape limit: total <=3 mm OR <=1.5 mm outside the ball field.
+- Inner-layer lines at +-0.083 mm so two 0.076 tracks fit between 0.35/0.15 VIPs.
+0 DRC errors, schematic parity clean, `check5.py` 0 violations incl. the channel-capacity assertion; KiCad connectivity
+confirms all 40 nets U1->U2. 0.076 mm tracks inside BGA fields only (JLC 3-mil fan-out: note on the order).
+**Not length-tuned yet.** Solver bound proves no 41-net solution exists in this option set.
 
-- **Routed (34):** lane 0 complete (11/11 incl. DQS0 pair); lane 1 9/11 (missing D12, D14; DQS1 pair routed);
-  A/C 14/28 incl. CLK1 pair. Lanes use both inner layers with equal via counts.
-- **Left (16):** A0 A2 A3 A4 A5 A7 A10 A14 CS0_B RAS_B WE_B SDBA0 SDODT0 RESET_B, D12 D14.
-  The solve is optimal for its option set: every unrouted net is blocked by at least one routed net (A1 alone blocks
-  8 west A/C nets at the U2 north field), so trading nets cannot raise the count. Per-net blockers: `tools/sat/diag5.py`.
-- **Capacity study (model A: 2 tracks between lands, 3 between vias):** 41/50 (both lanes complete). That solution never
-  needs 3 tracks between vias; it uses 2 orthogonally between 0.35/0.15 vias (buildable now with 0.076/0.09) and 2 on
-  diagonals. Its extra 7 nets come from its looser virtual clearances (0.076 copper, 0.15 hole, 0.26/0.10 vias, 0.152
-  gap pitch), not from 3-track channels.
-- Lengths: `tools/sat/lenrep.py` (layer-aware). Tune in the U1-U2 gap (y 112-119.6), not inside the BGA fields.
+- **Routed (40):** lane 0 11/11, lane 1 11/11 (both complete, DQS0/DQS1 pairs), A/C 18/28 incl. CLK1 pair.
+- **Left (10):** A0 A1 A2 A3 A4 A7 SDBA2 SDODT0 WE_B RESET_B (west A/C to U2 south rows, plus RESET).
+  Blockers (`tools/sat/diag5.py`): A1/A4 by A6/A8/A11 (+A14 order); A2 by A5/A8/A11/A14; A7 by A8/A14;
+  A0 by A10/A13/CAS_B; A3 by CAS_B/CS0_B/RAS_B/SDBA0; WE_B by CS0_B/SDBA0; SDODT0 by CAS_B/SDBA0/SDBA1;
+  SDBA2 by A15; RESET_B crosses A9/A12/A15/SDCKE0.
+- Two-track channels are available (2,348 conflict-free opposite-slot pairs in 13 U1 channels) but the optimum uses
+  only one (In1, U1 vias (97.6,107.2)-(98.4,107.2): A10 + SDBA1); B.Cu channels carry <=1.
+- Lengths: `tools/sat/lenrep.py`. Tune in the U1-U2 gap (y 112-119.6), not inside the BGA fields.
 
 ## Rules that already hold
 - Through-hole vias only (`rex.kicad_dru`). VIPs are 0.35/0.15 mm, filled and capped (order note: POFV).
