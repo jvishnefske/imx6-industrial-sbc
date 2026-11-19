@@ -3,3 +3,5 @@ fp-info-cache
 _autosave-*
 *.lck
 \#auto_saved_files\#
+.history/
+__pycache__/
