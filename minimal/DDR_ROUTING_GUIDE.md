@@ -1,6 +1,25 @@
 # DDR3 routing guide (U1 i.MX6 ↔ U2 DDR3 x16)
 
-**State of `rex.kicad_pcb`:** placement final for DDR; via sites cleared; power/GND balls on via-in-pad (VIP); 21 U1 inner-row signal VIPs and the CLK/RESET VIPs placed; pin swaps applied. 40 of 50 DDR nets routed by the SAT pass below (vertical/45 only); route the rest by hand using this plan. DRC: 0 errors, 0 schematic-parity issues.
+**State of `rex.kicad_pcb`:** placement final for DDR; via sites cleared; power/GND balls on via-in-pad (VIP); 21 U1 inner-row signal VIPs and the CLK/RESET VIPs placed; pin swaps applied. 41 of 50 DDR nets routed by the SAT pass v7 below (vertical/45 only); route the rest by hand using this plan. DRC: 0 errors, 0 schematic-parity issues.
+
+## SAT routing pass v7 (2026-11-19): 41 of 50 nets routed — third-layer options for address/command
+Two variants were solved on top of v6 (`tools/sat/gen7.py`, `solve7.py`, `solve7v.py`, `gapgeo7.py`, `build7.py`,
+`check7.py`, `pipe7.sh`); the 40 v6 nets were pinned routed (lexicographic objective).
+- **Variant F (F.Cu for A/C/CTL, never data/DQS/CLK; In1 reference rule: no In1 track within 0.3 mm under any F.Cu
+  DDR segment):** 40 nets — proven, no net gained. Only A1/A2/A4/A7 have compatible F.Cu ends (a vertical run at
+  x≈97 between R10 and C138); SDBA2, WE_B, A0, SDODT0, A3 have no legal F.Cu U2 end (top side over U2 is decaps), and
+  RESET_B's F.Cu ends don't meet. With the rule soft: 41 (A6 to F.Cu frees SDBA2) but A6's F.Cu gap leg is not
+  realisable around the top-side parts, so 0 buildable gain. **No F.Cu is used on the board.**
+- **Variant V (no F.Cu; up to 4 vias for the 10 remaining nets; layer swap I1<->I4 at a mid-gap via):** solver 42
+  (43 ruled out). Realised: **A1** (I4 -> via (96.645, 115.8) -> I1) and **A4** (I1 -> via (101.145, 115.8) -> I4),
+  each 3 vias incl. its VIP; **CS0_B (routed in v6) could not be re-realised** around the two swap legs in any of
+  11 swap-placement variants, so the installed board has 41: lane 0 11/11, lane 1 11/11, A/C 19/28.
+- Installed: v7 variant V. DRC 0 errors, 0 parity issues; `check7.py` 0 violations (per-net via budget, vertical/45,
+  monotone, channel capacity); KiCad connectivity 41 nets U1->U2.
+- **Via-count exceptions (SI):** A1 and A4 have 3 vias (others ≤2) — match their delay against CLK1 with the extra
+  via (~0.1 mm-equivalent each); both stay on inner stripline (In1/In4), so no velocity correction is needed.
+- **Left (9):** A0 A2 A3 A7 CS0_B RESET_B SDBA2 SDODT0 WE_B. CS0_B is the cheapest to hand-route (it routed in v6;
+  its v6 path is now crossed by A4's lower leg on In4).
 
 ## SAT routing pass v6 (2026-11-19): 40 of 50 nets routed, vertical/45-degree only
 `tools/sat/gen6.py` + `solve5.py` (CP-SAT), real JLC rules, same direction rules as v5: every segment vertical or 45 deg,
