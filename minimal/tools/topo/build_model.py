@@ -17,20 +17,24 @@ from collections import defaultdict
 
 GEO, NETS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 G = json.load(open(GEO)); N = json.load(open(NETS))
-EXTRA = json.load(open(sys.argv[4])) if len(sys.argv) > 4 else []
+EXTRA = json.load(open(sys.argv[4])) if len(sys.argv) > 4 and sys.argv[4] != '-' else []
+MOVE = '--move' in sys.argv     # allow via sites blocked only by movable top-side passives (cost: move the part)
 
 LAYERS = ['B', 'I1', 'I4']
 XMIN, XMAX = 93.5, 112.5
 CL, HC = 0.09, 0.20                     # copper clearance (DRAM net class), hole-to-copper clearance
 SITE_D, SITE_DR = 0.35, 0.15            # new via = filled/capped VIP size
 R_SITE = max(SITE_D / 2 + CL, SITE_DR / 2 + HC)          # 0.275 keep-out of a used via site
-CELL = 0.6                              # max width of one gap cell
+W_GAPTRK = float(__import__('os').environ.get('W_GAPTRK', '0.09'))   # track width between the chips (>=0.1 for the build)
+CELL = float(__import__('os').environ.get('CELL', '0.6'))    # max width of one gap cell
+REACH_PT = float(__import__('os').environ.get('REACH_PT', '0.19'))   # 45-deg reach slack at a ball/via (track may end off-centre)
+REACH_GAP = float(__import__('os').environ.get('REACH_GAP', '0.08')) # 45-deg reach slack between two gap cells
 B_LO, B_HI = 112.2, 120.2               # B.Cu allowed only for y <= B_LO (U1 side) or y >= B_HI (U2 side)
 U1_FIELD_END, U2_FIELD_START = 112.2, 120.2
 
 def track_ws(y):
     """(width, space) used for capacity on a cut line: 3-mil fan-out tracks inside the BGA areas."""
-    return (0.076, 0.09) if (y <= U1_FIELD_END or y >= U2_FIELD_START) else (0.09, 0.09)
+    return (0.076, 0.09) if (y <= U1_FIELD_END or y >= U2_FIELD_START) else (W_GAPTRK, 0.09)
 
 def cap(width, y):
     w, s = track_ws(y)
@@ -65,24 +69,45 @@ def pt_rect(px, py, p):
     dx = max(abs(px - p['x']) - p['w'] / 2, 0); dy = max(abs(py - p['y']) - p['h'] / 2, 0)
     return math.hypot(dx, dy)
 
-def site_ok(x, y, own_ball=None, net=None):
-    """legal position for a new 0.35/0.15 through via"""
+import re as _re
+MOVABLE = _re.compile(r'^(C|R)\d+$')         # small top-side passives that may be relocated to free a via site
+# F.Cu tracks belong to the part whose pad one of their ends touches (they move with the part)
+def _in_pad(x, y, p): return abs(x - p['x']) <= p['w'] / 2 + 1e-3 and abs(y - p['y']) <= p['h'] / 2 + 1e-3
+ftrk_ref = []
+for t in ftrk:
+    refs = {p['ref'] for p in fpads if p['net'] == t['net'] and (_in_pad(t['x1'], t['y1'], p) or _in_pad(t['x2'], t['y2'], p))}
+    ftrk_ref.append(sorted(refs))
+
+def site_check(x, y, own_ball=None, net=None):
+    """legal position for a new 0.35/0.15 through via.
+    returns (ok, movers): ok=True with movers=[] if free; ok=True with movers=[refs] if only movable top-side
+    passives (and their own F.Cu stubs) block it; ok=False if fixed copper blocks it."""
     r = SITE_D / 2
+    if not (XMIN + 0.5 < x < XMAX - 0.5): return False, None
     for (i, lays, cx, cy, R) in discs:
         if own_ball is not None and abs(cx - own_ball[0]) < 1e-3 and abs(cy - own_ball[1]) < 1e-3: continue
         d = math.hypot(x - cx, y - cy)
         is_ball = (lays == ['B'])
         need = (r + (R - CL) + CL) if is_ball else max(r + (R - CL), 0.5)   # pad-pad clearance / via spacing
-        if d < need - 1e-6: return False
+        if d < need - 1e-6: return False, None
     for (i, l, x1, y1, x2, y2, R) in segs:
-        if pt_seg(x, y, x1, y1, x2, y2) < r + R - 1e-6: return False
+        if pt_seg(x, y, x1, y1, x2, y2) < r + R - 1e-6: return False, None
+    movers = set()
     for p in fpads:
         if net is not None and p['net'] == net: continue          # own-net copper may touch the via
-        if pt_rect(x, y, p) < r + CL - 1e-6: return False
-    for t in ftrk:
+        if pt_rect(x, y, p) < r + CL - 1e-6:
+            if MOVABLE.match(p['ref']): movers.add(p['ref'])
+            else: return False, None
+    for t, refs in zip(ftrk, ftrk_ref):
         if net is not None and t['net'] == net: continue
-        if pt_seg(x, y, t['x1'], t['y1'], t['x2'], t['y2']) < r + t['w'] / 2 + CL - 1e-6: return False
-    return XMIN + 0.5 < x < XMAX - 0.5
+        if pt_seg(x, y, t['x1'], t['y1'], t['x2'], t['y2']) < r + t['w'] / 2 + CL - 1e-6:
+            if refs and all(MOVABLE.match(q) for q in refs): movers |= set(refs)
+            else: return False, None
+    return True, sorted(movers)
+
+def site_ok(x, y, own_ball=None, net=None):
+    ok, mv = site_check(x, y, own_ball, net)
+    return ok and not mv
 
 # ---------------- terminals and candidate end balls (DQ swaps) ----------------
 LANE = {0: ['DRAM_D%d' % i for i in range(8)], 1: ['DRAM_D%d' % i for i in range(8, 16)]}
@@ -129,8 +154,9 @@ start_pt, end_pts = {}, defaultdict(dict)     # end_pts[net][ball] = point id (b
 ball_pt = {}
 for n, info in N.items():
     b, x, y, _ = info['U1']
-    vip = site_ok(x, y, own_ball=(x, y), net=n)
-    start_pt[n] = add_point(x, y, 'u1ball', [n], ['B'] + (['I1', 'I4'] if vip else []), vipable=vip, own=b)
+    ok, mv = site_check(x, y, own_ball=(x, y), net=n) if MOVE else (site_ok(x, y, own_ball=(x, y), net=n), [])
+    start_pt[n] = add_point(x, y, 'u1ball', [n], ['B'] + (['I1', 'I4'] if ok else []), vipable=ok, own=b)
+    points[start_pt[n]]['move'] = mv or []
 all_end_balls = set()
 for n in N:
     for sw in (False, True):
@@ -138,8 +164,9 @@ for n in N:
 u2net = {p['num']: p['net'] for p in G['pads'] if p['ref'] == 'U2'}
 for b in sorted(all_end_balls):
     x, y = u2pos[b]
-    vip = site_ok(x, y, own_ball=(x, y), net=u2net.get(b))
-    ball_pt[b] = add_point(x, y, 'u2ball', [], ['B'] + (['I1', 'I4'] if vip else []), vipable=vip, own=b)
+    ok, mv = site_check(x, y, own_ball=(x, y), net=u2net.get(b)) if MOVE else (site_ok(x, y, own_ball=(x, y), net=u2net.get(b)), [])
+    ball_pt[b] = add_point(x, y, 'u2ball', [], ['B'] + (['I1', 'I4'] if ok else []), vipable=ok, own=b)
+    points[ball_pt[b]]['move'] = mv or []
 for n in N:
     for sw in (False, True):
         for b in end_candidates(n, sw):
@@ -169,8 +196,9 @@ for e in EXTRA: cand.add((round(e[0], 4), round(e[1], 4)))
 nsite = 0
 for (x, y) in sorted(cand):
     if any(abs(x - p['x']) < 1e-3 and abs(y - p['y']) < 1e-3 for p in points): continue
-    if site_ok(x, y):
-        add_point(x, y, 'site', None, list(LAYERS)); nsite += 1
+    ok, mv = site_check(x, y) if MOVE else (site_ok(x, y), [])
+    if ok:
+        pid = add_point(x, y, 'site', None, list(LAYERS)); points[pid]['move'] = mv or []; nsite += 1
 
 # ---------------- cut lines ----------------
 ys = set()
@@ -277,8 +305,10 @@ model = dict(lines=lines, layers=LAYERS, gaps=gaps, points=points, walls=walls, 
              end={n: end_pts[n] for n in N}, lane_of=lane_of, lanes=LANE, bytes=bytes_,
              roles={n: role(n) for n in N}, nets=list(N), R_SITE=R_SITE,
              cand_end={n: {'noswap': end_candidates(n, False), 'swap': end_candidates(n, True)} for n in N},
-             params=dict(CL=CL, HC=HC, B_LO=B_LO, B_HI=B_HI, track=dict(field=(0.076, 0.09), gap=(0.09, 0.09))))
+             params=dict(reach_pt=REACH_PT, reach_gap=REACH_GAP, cell=CELL, CL=CL, HC=HC, B_LO=B_LO, B_HI=B_HI, track=dict(field=(0.076, 0.09), gap=(W_GAPTRK, 0.09))))
 json.dump(model, open(OUT, 'w'))
+print('move sites', sum(1 for p in points if p.get('move') and p['layers'] and p['kind']=='site'), 'move VIP balls', sum(1 for p in points if p.get('move') and p['kind']!='site' and p['vipable']),
+      'movers', sorted({r for p in points for r in (p.get('move') or []) if p['layers']}))
 print('lines', len(lines), 'gaps', len(gaps), 'points', len(points), 'sites', nsite, 'bad sites', bad_sites,
       'walls', len(walls), 'vipable U1', sum(points[start_pt[n]]['vipable'] for n in N),
       'vipable U2 balls', sum(points[ball_pt[b]]['vipable'] for b in ball_pt))

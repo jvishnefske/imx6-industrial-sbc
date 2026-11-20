@@ -24,7 +24,7 @@ for n, s in S['sol'].items():
     for i in range(len(pth) - 1):
         A, B = pth[i], pth[i + 1]; l = A['out_layer']; dy = L[B['k']] - L[A['k']]
         la, lb = rng(A), rng(B); dist = max(0, lb[0] - la[1], la[0] - lb[1])
-        slack = 0.19 if (A['kind'] not in ('gap', 'pass') or B['kind'] not in ('gap', 'pass')) else 0.08
+        slack = M['params'].get('reach_pt', 0.19) if (A['kind'] not in ('gap', 'pass') or B['kind'] not in ('gap', 'pass')) else M['params'].get('reach_gap', 0.08)
         if dist > dy + slack + 1e-6: err.append((n, 'reach', A['k'], round(dist, 3), round(dy, 3)))
         for st in (A, B):
             if st['kind'] in ('gap', 'pass') and st['l'] != l: err.append((n, 'layer mismatch', st['k']))

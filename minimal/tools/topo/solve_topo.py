@@ -15,8 +15,11 @@ from collections import defaultdict
 from ortools.sat.python import cp_model
 
 def build_and_solve(M, vias=2, lane='relaxed', swaps=False, fixed=None, tlimit=600, workers=16,
-                    phases=('route', 'vias', 'lateral'), margin=2.0, quiet=False, force_unrouted=False,
-                    disable=(), core=False, hint=None):
+                    phases=('route', 'n3', 'moves', 'vias', 'lateral'), margin=2.0, quiet=False, force_unrouted=False,
+                    disable=(), core=False, hint=None, netmax=None, fixmode='hard'):
+    """vias: global per-net via limit. netmax: {net: limit} overrides. A net using more than 2 vias sets t3[net];
+    the objective minimises those (3 vias only where required). Points with 'move': [refs] can only be used as
+    vias if those top-side parts are moved; MV[ref] is minimised after t3."""
     lines = M['lines']; NETS = M['nets']; P = M['points']; GAPS = M['gaps']
     LAY = M['layers']; INNER = [l for l in LAY if l != 'B']
     track = M['params']['track']
@@ -93,7 +96,7 @@ def build_and_solve(M, vias=2, lane='relaxed', swaps=False, fixed=None, tlimit=6
                     dist = max(0.0, B['lo'] - A['hi'], A['lo'] - B['hi'])
                     # 45-degree reach; a track only has to touch a pad (radius ~0.175), and gap centre ranges are
                     # conservative by about one track width
-                    slack = 0.19 if (A['kind'] not in ('gap', 'pass') or B['kind'] not in ('gap', 'pass')) else 0.08
+                    slack = M['params'].get('reach_pt', 0.19) if (A['kind'] not in ('gap', 'pass') or B['kind'] not in ('gap', 'pass')) else M['params'].get('reach_gap', 0.08)
                     if dist > dy + slack: continue
                     la = [A['l']] if A['kind'] in ('gap', 'pass') else A['layers']
                     lb = [B['l']] if B['kind'] in ('gap', 'pass') else B['layers']
@@ -157,8 +160,18 @@ def build_and_solve(M, vias=2, lane='relaxed', swaps=False, fixed=None, tlimit=6
     for key, vs in tuse.items():
         u = m.NewBoolVar(''); m.Add(sum(vs) == u); UT[key] = u
         if key[0] in U: m.Add(u + U[key[0]] <= 1)       # a via blocks the point on every layer
+    T3 = {}
     for n in NETS:
-        m.Add(sum(nvia[n]) <= vias)
+        lim = (netmax or {}).get(n, vias)
+        m.Add(sum(nvia[n]) <= lim)
+        t3 = m.NewBoolVar('t3_' + n); T3[n] = t3
+        m.Add(sum(nvia[n]) <= 2 + (lim - 2) * t3) if lim > 2 else m.Add(t3 == 0)
+    # parts that must be moved to free a via site / via-in-pad
+    MV = {}
+    for pid, u in U.items():
+        for ref in (P[pid].get('move') or []):
+            if ref not in MV: MV[ref] = m.NewBoolVar('mv_' + ref)
+            m.AddImplication(u, MV[ref])
     # sites closer than 0.5 mm cannot both be used
     plist = [p for p in P if p['id'] in U]
     for i, p in enumerate(plist):
@@ -313,8 +326,10 @@ def build_and_solve(M, vias=2, lane='relaxed', swaps=False, fixed=None, tlimit=6
     lateral = sum(v * c for n in NETS for (a, b, l, v, c) in T[n])
     res = dict(stats=dict(stats), phases=[])
     t0 = time.time()
-    objs = [('route', 10 * routed + groups, 'max'), ('vias', viasum, 'min'), ('lateral', lateral, 'min')]
-    if fixed: objs = [('route', 10 * routed + groups, 'max')]
+    n3 = sum(T3.values()); nmv = sum(MV.values()) if MV else 0
+    objs = [('route', 10 * routed + groups, 'max'), ('n3', n3, 'min'), ('moves', nmv, 'min'),
+            ('vias', viasum, 'min'), ('lateral', lateral, 'min')]
+    if fixed and fixmode == 'hard': objs = [('route', 10 * routed + groups, 'max')]
     status = None
     for name, expr, sense in objs:
         if name not in phases: continue
@@ -364,7 +379,9 @@ def build_and_solve(M, vias=2, lane='relaxed', swaps=False, fixed=None, tlimit=6
             if solver.Value(v): tl[(S[(n, a)]['k'])] = l
         for st in path: st['out_layer'] = tl.get(st['k'])
         sol[n] = dict(path=path, vias=sum(solver.Value(v) for v in nvia[n]))
-    res.update(status=solver.StatusName(status), routed=len(sol), sol=sol,
+    moved = sorted(r for r, v in MV.items() if solver.Value(v))
+    res.update(status=solver.StatusName(status), routed=len(sol), sol=sol, moved=moved,
+               n3=sum(1 for x in sol.values() if x['vias'] > 2),
                swap=(solver.Value(SW) if swaps else 0),
                lanes={ln: solver.Value(c) for ln, c in lane_ok.items()}, time=round(time.time() - t0, 1))
     return res
@@ -375,7 +392,7 @@ if __name__ == '__main__':
     ap.add_argument('--vias', type=int, default=2); ap.add_argument('--lane', default='relaxed')
     ap.add_argument('--swaps', type=int, default=0); ap.add_argument('--fix'); ap.add_argument('--time', type=float, default=600)
     ap.add_argument('--workers', type=int, default=16); ap.add_argument('--force-unrouted', action='store_true')
-    ap.add_argument('--phases', default='route,vias,lateral'); ap.add_argument('--hint')
+    ap.add_argument('--phases', default='route,n3,moves,vias,lateral'); ap.add_argument('--hint')
     a = ap.parse_args()
     M = json.load(open(a.model))
     fixed = json.load(open(a.fix)) if a.fix else None

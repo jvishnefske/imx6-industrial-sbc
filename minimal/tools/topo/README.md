@@ -39,3 +39,33 @@ Results (snapshot f4f61d9):
 | 3-via variant | **50/50** | 39 nets at 2 vias, 11 at 3 | |
 
 See `results/`.
+
+## Min-via pass and geometric realization (follow-up)
+
+New tools:
+- `build_model.py --move`: via sites blocked only by small top-side passives become usable, each tagged with the parts that must move.
+- `solve_topo.py`: lexicographic objective routed > nets with 3 vias > parts moved > vias > lateral. Optional per-net via limits. Reach slack, cell size and gap track width come from model params (`REACH_PT`, `REACH_GAP`, `CELL`, `W_GAPTRK`).
+- `lns_minvia.py`: LNS that keeps every net routed and removes 3-via nets, then straightens. It repairs the seed via the assumption core.
+- `hybrid_solve.py`: keeps an existing routed set fixed and solves only the rest.
+- `remap.py` / `remap_x.py`: carry a solution to another model, by geometry or by realized positions.
+- `realize.py`: positions via LP (order, pitch, ≤45° per line, pairs at 0.25 mm), then vertical/45° shapes with shapely clearance checks against fixed copper. Options:
+  - `--keep`: keep routed nets as obstacles;
+  - `--drop`: clean-subset rounds;
+  - `--dumpx`: write positions.
+- `swap_writeback.py`: U2 DQ swaps to sheet [04] labels.
+- `verify_board.sh`: full-project DRC + check8 + connectivity + channels + lengths.
+- `../sat/check8.py`: pad-snap connectivity, swap-aware U2 end, `REQ3` rule.
+
+Results on the f4f61d9 / 8330bfd board (`results/`):
+
+| Plan | Topology | Realized clean |
+|---|---|---|
+| Min-via, strict seed (`sol_minvia_strict50.json`) | **50/50, all exactly 2 vias, no parts moved, no swaps** | 12 nets |
+| Min-via, 3-via seed | 50/50 with 2 three-via nets | — |
+| Hybrid: committed 40 fixed + 10 new (`sol_hybrid50.json`) | 50/50, 4 three-via nets (A0, A3 + existing A1, A4) | 40, none of the 10 new |
+
+Why realization fails:
+- **Loose reach.** The model checks 45° reach between cells with 0.08–0.19 mm slack, not between exact positions. The solved orders then force lateral moves steeper than 45° (≈20 mm total overrun on the strict plan).
+- **Diagonal pitch.** Diagonal bundles need √2 × pitch, which the model doesn't account for.
+- **Kept nets.** Their real copper doesn't sit where the model's cells assume.
+- **Tighter model too slow.** Exact reach (`REACH_GAP=0`, `REACH_PT=0.10`, `CELL=0.4`) accepts only 19 nets of the realized seed, and re-solving the rest at full size is too slow for the LNS.
