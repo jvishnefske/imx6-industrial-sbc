@@ -266,9 +266,18 @@ list below (`CONCESS=...`). Channel capacity: 0 violations. No F.Cu signal routi
 |---|---|---|
 | 0 | 2 | SDCKE0, SDODT0 (B.Cu only) |
 | 2 | 46 | All other nets, including RESET_B |
-| 4 | 1 | A1 |
+| 3 | 1 | A1 (4 when re-solved alone; 3 in the joint polish) |
 
 A4 and RESET_B dropped from 3 vias to 2.
+
+**Polish:** a full-objective re-solve of the 22 changed nets (1200 s, within 1.7% of the bound) gave:
+
+| Metric | Before | After |
+|---|---|---|
+| Bends | 987 (44.9 per net) | 377 (17.1 per net) |
+| Lateral travel | 261 mm | 182 mm |
+| Vias | 44 | 43 |
+| Longest A/C net | 29.23 mm | 28.04 mm |
 
 **Concessions** (nets in the re-solved set may use: B.Cu in the gap, ≤4 vias, relaxed escape, 5 mm lateral window):
 `A0 A1 A2 A3 A4 A5 A6 A7 A8 A9 A10 A11 A12 A13 A14 A15 SDBA0 SDBA1 SDBA2 SDCKE0 WE_B RESET_B`, plus the earlier
@@ -281,7 +290,7 @@ A4 and RESET_B dropped from 3 vias to 2.
 |---|---|---|
 | Lane 0 | 2/11 | 23.36 mm |
 | Lane 1 | 1/11 | 24.24 mm |
-| A/C vs CLK1 | 10/27 | 29.23 mm |
+| A/C vs CLK1 | 11/27 | 28.04 mm |
 
 | Pair | P/N skew |
 |---|---|
