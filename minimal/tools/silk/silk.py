@@ -165,11 +165,22 @@ def place_label(fp, s, prefer_right=False):
                               math.hypot(p[0] - cx, p[1] - cy)))
     if prefer_right:      # test points: label right of the point, centred, same gap everywhere
         cands = [(body[2] + g + w / 2, cy), (body[0] - g - w / 2, cy)] + cands
-    for x, y in cands:
-        r = (x - w / 2, y - h / 2, x + w / 2, y + h / 2)
-        if free(layer, r):
-            t.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y))); fp.Add(t); placed[layer].append(r)
-            report['labels'].append(f'{fp.GetReference()}:{s}'); return True
+    # ownership: a label must sit closer to its own part than to any other part on that side,
+    # so e.g. 'RS485' can't read as the label of a neighbouring IC (falls back if impossible)
+    others = [rect(g.GetBoundingBox(False, False)) for g in b.GetFootprints()
+              if g.GetReference() != fp.GetReference() and g.IsFlipped() == fp.IsFlipped()]
+    def rdist(r1, r2):
+        dx = max(r2[0] - r1[2], r1[0] - r2[2], 0); dy = max(r2[1] - r1[3], r1[1] - r2[3], 0)
+        return math.hypot(dx, dy)
+    def owned(r):
+        d0 = rdist(r, body)
+        return all(rdist(r, o) > d0 + 0.2 for o in others if rdist(r, o) < d0 + 3)
+    for pass_ in (0, 1):
+        for x, y in cands:
+            r = (x - w / 2, y - h / 2, x + w / 2, y + h / 2)
+            if free(layer, r) and (pass_ == 1 or owned(r)):
+                t.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y))); fp.Add(t); placed[layer].append(r)
+                report['labels'].append(f'{fp.GetReference()}:{s}' + ('' if pass_ == 0 else '(not-owned)')); return True
     report['unplaced'].append(f'{fp.GetReference()}:{s}'); return False
 
 for fp in sorted(b.GetFootprints(), key=lambda f: f.GetReference()):
