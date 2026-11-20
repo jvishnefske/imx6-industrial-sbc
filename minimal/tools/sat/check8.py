@@ -149,6 +149,24 @@ for n, info in NETS.items():
 for r in sorted(rows): print(*r)
 print('routed nets', len(rows), 'violating', bad)
 print('F.Cu use (mm):', {k.replace('DRAM_', ''): round(v, 2) for k, v in fcu_mm.items()}, ' reference-rule violations', refviol)
+# B.Cu-over-In4 reference report: B.Cu DDR runs between the BGA fields (gap y window) are referenced to the In4 GND
+# fill; length of B.Cu (sampled every 0.1 mm) with another net's In4 track centreline within 0.3 mm.
+# Report only (unavoidable crossings exist); env REFB_STRICT=<mm> turns a per-net total above <mm> into a violation.
+GAP_LO, GAP_HI = float(os.environ.get('GAP_LO', '110.0')), float(os.environ.get('GAP_HI', '121.0'))
+I4ALL = [(s_[1], s_[2], s_[3], s_[4], m) for m, ss in tr.items() for s_ in ss if s_[0] == 'I4']
+refb = {}
+for n, ss in tr.items():
+    tot = 0.0
+    for s_ in ss:
+        if s_[0] != 'B': continue
+        L = math.hypot(s_[3] - s_[1], s_[4] - s_[2]); k = max(1, int(L / 0.1))
+        for j in range(k):
+            x = s_[1] + (s_[3] - s_[1]) * (j + 0.5) / k; y = s_[2] + (s_[4] - s_[2]) * (j + 0.5) / k
+            if not (GAP_LO < y < GAP_HI): continue
+            if any(_ps(x, y, q[0], q[1], q[2], q[3]) < 0.3 for q in I4ALL if q[4] != n): tot += L / k
+    if tot > 0.05: refb[n.replace('DRAM_', '')] = round(tot, 2)
+_strict = float(os.environ.get('REFB_STRICT', '0') or 0)
+print('B.Cu-over-In4 (mm, gap):', refb, ' strict violations', sum(1 for v in refb.values() if _strict and v > _strict))
 
 # ---- channel capacity assertion: no orthogonal neighbour channel under U1/U2 carries more tracks than fit ----
 # capacity from geometry: n tracks of the narrowest allowed width (0.076) with 0.09 gaps must fit between the two
