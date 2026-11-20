@@ -302,3 +302,45 @@ A4 and RESET_B dropped from 3 vias to 2.
 - SDCKE0 and SDODT0 run on B.Cu through the gap, referenced to In4 fill: keep In4 traffic out from under them.
 - A1's 4 vias and the 0-via B.Cu nets have different delay from the 2-via stripline nets; match on delay when
   tuning.
+
+## SI cleanup and length tuning (rule-compliant meanders)
+
+**SI cleanup:**
+- **In3 +3V3 plane:** it had no via into it, so KiCad kept every fragment, including 18 slivers of 0.154 mm²
+  between DDR vias. A filled via-in-pad in L1 pad 1 (+3V3, outside the +1V5_DDR region) connects the plane, and
+  the default island removal drops the slivers. isolated_copper went from 19 to 0.
+- **SDCKE0/SDODT0 on B.Cu:** they can't leave B.Cu. With the other 48 nets fixed, inner-only (even with ≤4 vias)
+  and B.Cu with any In4 keep-out (`REF_KEEP_B` = 0.2 or 0.3 mm) are both proven infeasible: the run has to cross
+  the In4 bundles. Four GND stitching vias were added next to the runs.
+- **B.Cu-over-In4 report:** check8 now prints B.Cu length (in the gap) with another net's In4 track within 0.3 mm,
+  per net: SDCKE0 11.2 mm, SDODT0 11.1, A5 9.9, WE_B 9.8, A10 8.9, SDBA1 8.3, A13 4.7, others < 1.
+  `REFB_STRICT=<mm>` turns a per-net total above that into a violation.
+- **In4 lens splits:** these are two nets passing on opposite sides of a gap GND via. Straightening them changes
+  topology (move the via or re-solve), so they're left as is.
+
+**Tuning:** `tools/bus/tune.py` replaces vertical In1/In4 runs in the gap (y 109.8–121.2) with 45° sawtooth trains.
+- **Shape:** amplitude 0.25 mm, ≥0.2 mm to other nets, exact clearance check, with a shrink/shift fallback.
+- **Gain:** a sawtooth adds (√2−1) = 0.414 mm per mm of vertical run used, so **a vertical/45°, monotone route can
+  never exceed √2 × its vertical span**. With unlimited room, that caps the passes at LANE0 8/11, LANE1 10/11 and
+  A/C 24/27, because the strobes and clock are shorter than the longest nets can be matched to.
+- **Targets:** per group, T = max(P, N) of the strobe/clock pair (delay-equivalent: B/F copper × 0.84), so only the
+  shorter pair member grows. P/N is matched on physical length.
+
+| Group | Before | After | Worst skew |
+|---|---|---|---|
+| Lane 0 (±25 mil) | 2/11 | 4/11 | +279 mil (+49 ps): D2–D7 and DQM0 are 94–254 mil too long |
+| Lane 1 (±25 mil) | 1/11 | 5/11 | +168 mil (+30 ps): D14 +143, D9 +54 |
+| A/C (±100 mil vs CLK1) | 11/27 | 11/27 | +329 mil (+58 ps): 16 nets are longer than CLK1 can reach |
+| DQS0 P/N | 26.1 mil | **0.0** | |
+| DQS1 P/N | 61.5 mil | **0.0** | |
+| CLK1 P/N | 25.0 mil | 25.0 (4.4 ps) | CLK1_N is boxed in by RAS_B and CLK1_P on In1; no room even at 0.12 mm spacing |
+
+ps figures use 6.92 ps/mm (inner-layer stripline). Still too short after tuning (mm): D13 1.80, SDCKE0 1.72,
+A6 1.63, A10 1.58, D15 1.28, A8 1.24, A11 1.07, SDODT0 0.86, A13 0.67, CLK1_N 0.63.
+
+**To meet spec, one of these is needed:**
+1. Allow horizontal legs inside meander boxes only. These are still monotone (no backtracking) and add about 1.7 mm
+   per mm of run, which removes the √2 cap.
+2. Re-route the long outliers shorter (LANE0 D2–D7 and DQM0; A/C CS0_B, A3, WE_B, SDBA0) with a min-max-length
+   objective.
+3. Lengthen DQS0, CLK1 and DQS1 outside the gap.
