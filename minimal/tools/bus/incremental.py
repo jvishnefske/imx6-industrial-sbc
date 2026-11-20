@@ -14,6 +14,7 @@ ap.add_argument('--local', type=int, default=0, help='pin accepted nets farther 
 ap.add_argument('--allow3', default='')
 ap.add_argument('--midvia', action='store_true')
 ap.add_argument('--extra', default='')
+ap.add_argument('--workers', default='20', help='CP-SAT workers per step solve')
 a = ap.parse_args()
 here = os.path.dirname(os.path.abspath(__file__))
 PY = os.path.join(here, '..', 'sat', 'py_sat.sh')
@@ -59,7 +60,7 @@ for k, g in enumerate(groups):
     out = os.path.join(a.outdir, f'step{k:02d}.json')
     T = json.load(open(a.lat))['term']
     def attempt(margin, base_pad, tlim):
-        cmd = [PY, os.path.join(here, 'solve_lat.py'), a.lat, out, '--time', str(tlim), '--feas', '--nets', ','.join(trial), '--allow3', a.allow3] + (['--midvia'] if a.midvia else [])
+        cmd = [PY, os.path.join(here, 'solve_lat.py'), a.lat, out, '--time', str(tlim), '--feas', '--workers', a.workers, '--nets', ','.join(trial), '--allow3', a.allow3] + (['--midvia'] if a.midvia else [])
         cmd += ['--hint', merged_hint(cur, os.path.join(a.outdir, 'hint.json'))]
         if cur and margin is not None:
             win = lambda n: (min(T[n]['i1'], T[n]['i2']) - base_pad, max(T[n]['i1'], T[n]['i2']) + base_pad)

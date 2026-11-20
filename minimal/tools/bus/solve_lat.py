@@ -27,6 +27,9 @@ ap.add_argument('--workers', type=int, default=20)
 ap.add_argument('--nets')
 ap.add_argument('--allow3', default='', help='nets (short or full names) allowed a 3rd via; all others <= 2')
 ap.add_argument('--midvia', action='store_true', help='allow layer swaps in a mid-gap via row (3-via nets)')
+ap.add_argument('--gapB', default='', help='concession: nets allowed on B.Cu in the gap bands (needs BAND_LAYERS=B,.. lattice)')
+ap.add_argument('--relax-escape', default='', help='concession: nets exempt from the B.Cu escape-length rule')
+ap.add_argument('--maxvia', default='', help='concession: NET:K,... per-net via limit (overrides allow3)')
 a = ap.parse_args()
 L = json.load(open(a.lat))
 X0, Y0, ST, NX = L['X0'], L['Y0'], L['STEP'], L['NX']
@@ -35,6 +38,8 @@ LAY = ['B', 'I1', 'I4']
 seg = {k: set(v) for k, v in L['seg'].items()}
 via = {k: set(v) for k, v in L['via'].items()}
 band = {k: set(v) for k, v in L['band'].items()}
+BANDB = {k for k in L['band'] if k.startswith('B,')}
+HASB = bool(BANDB)
 term = L['term']; fixed_vip = {k: [tuple(p) for p in v] for k, v in L['fixed_vip'].items()}
 
 # global node rows
@@ -57,6 +62,10 @@ def via_zone(y):
 
 nets = sorted(term) if not a.nets else a.nets.split(',')
 A3 = set(t for t in a.allow3.split(',') if t)
+_full = lambda t: t if t.startswith('DRAM_') else 'DRAM_' + t
+GB = {_full(t) for t in a.gapB.split(',') if t}
+RX = {_full(t) for t in a.relax_escape.split(',') if t}
+MV = {_full(t.split(':')[0]): int(t.split(':')[1]) for t in a.maxvia.split(',') if t}
 ok = lambda c, n: c is None or c <= {n}
 
 m = cp_model.CpModel()
@@ -87,7 +96,8 @@ for n in nets:
         LB[n, j], LI[n, j] = lb, li
         lo, hi = dom[n, j]
         if is_band[j]:
-            m.Add(lb[0] == 0)
+            if n not in GB:
+                m.Add(lb[0] == 0)
             dx = m.NewIntVar(-5, 5, ''); m.Add(dx == X[n, j + 1] - X[n, j])
             dneg, dzero, dpos = (m.NewBoolVar('') for _ in range(3)); m.AddExactlyOne([dneg, dzero, dpos])
             m.Add(dx <= -1).OnlyEnforceIf(dneg); m.Add(dx == 0).OnlyEnforceIf(dzero); m.Add(dx >= 1).OnlyEnforceIf(dpos)
@@ -102,8 +112,8 @@ for n in nets:
             ENDDIR[n, j] = (eneg, ez, epos)
             cin = m.NewBoolVar(''); m.Add(cin >= dneg + dpos - full); CORNER[n, j] = cin
             k = band_k[j]
-            bad = [(l, i, d) for l in (1, 2) for i in range(lo, hi + 1) for d in range(-5, 6)
-                   if not ok(band.get(f'{LAY[l]},{k},{i},{d}'), n)]
+            bad = [(l, i, d) for l in ((0, 1, 2) if n in GB else (1, 2)) for i in range(lo, hi + 1) for d in range(-5, 6)
+                   if not ok(band.get(f'{LAY[l]},{k},{i},{d}', None if (l > 0 or HASB) else {'*'}), n)]
             if bad:
                 m.AddForbiddenAssignments([li, X[n, j], dx], bad)
         else:
@@ -160,12 +170,12 @@ for n in nets:
         tot[e].append(term_)
         if (e == 1 and ys[j] >= 109.775 - 1e-6) or (e == 2 and ys[j + 1] <= yent + 1e-6):
             out_[e].append(term_)
-    for e in (1, 2):
+    for e in ((1, 2) if n not in RX else ()):
         c = m.NewBoolVar('')
         m.Add(sum(tot[e]) <= 300).OnlyEnforceIf(c)
         m.Add(sum(out_[e]) <= 150).OnlyEnforceIf(c.Not())
     nv = m.NewIntVar(0, 8, ''); m.Add(nv == sum(vl)); nvia[n] = nv
-    m.Add(nv <= (3 if (n in A3 or n.replace('DRAM_', '') in A3) else 2))
+    m.Add(nv <= MV.get(n, 3 if (n in A3 or n.replace('DRAM_', '') in A3) else 2))
 print('per-net built', round(time.time() - t0, 1), 's', file=sys.stderr, flush=True)
 
 TV = {0: 4, 1: 4, 2: 3, 3: 2}

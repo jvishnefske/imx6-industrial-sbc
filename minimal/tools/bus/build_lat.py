@@ -7,7 +7,7 @@ usage: kpy_geo.sh build_lat.py board_in.kicad_pcb lat.json sol.json board_out.ki
   sol.json nets[n] either has lattice nodes {j1,j2,x,layer,vias} (solve_lat) or explicit
   {segs:[[layer,[x,y],[x,y]],...], vias:[[x,y],...]} (geomopt).
 """
-import sys, json, math
+import sys, json, math, os
 import pcbnew
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 from features import merge_collinear
@@ -57,11 +57,15 @@ def main(bin_, latp, solp, bout, keep_other=False):
     for n, v in L['fixed_vip'].items():
         for i, r in v:
             fixed_xy.add((round(L['X0'] + L['STEP'] * i, 3), round(L['Y0'] + L['STEP'] * r, 3)))
+    RIP = set(sol['nets']) | {x if x.startswith('DRAM_') else 'DRAM_' + x
+                              for x in os.environ.get('RIP_NETS', '').split(',') if x}
     rm = []
     for t in b.GetTracks():
         n = t.GetNetname()
         if not isddr(n):
             continue
+        if keep_other and n.split('/')[-1] not in RIP:
+            continue                                  # --keep-other: only nets in the solution (+ RIP_NETS) are ripped
         if t.GetClass() == 'PCB_VIA':
             xy = (round(pcbnew.ToMM(t.GetPosition().x), 3), round(pcbnew.ToMM(t.GetPosition().y), 3))
             if xy in fixed_xy:

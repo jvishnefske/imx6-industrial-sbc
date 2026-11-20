@@ -31,6 +31,10 @@ for t in b.GetTracks():
 import os
 SWAP = {'DRAM_' + t for t in os.environ.get('REQ3', os.environ.get('SWAP', '')).split(',') if t}
 MAXV_SWAP = int(os.environ.get('MAXV_SWAP', '3'))
+# CONCESS (env, comma short names): nets routed with the "go for 50" concessions -- <=4 vias, B.Cu hop in the gap
+# (counted as escape), relaxed escape-length rule, lateral excursion <= 5 mm.  Direction, monotonicity, layer and
+# connectivity rules still apply.
+CONC = {'DRAM_' + t for t in os.environ.get('CONCESS', '').split(',') if t}
 U2B = {}
 for fp_ in b.GetFootprints():
     if fp_.GetReference() == 'U2':
@@ -38,8 +42,17 @@ for fp_ in b.GetFootprints():
             nn_ = p_.GetNetname().split('/')[-1]
             if nn_ in NETS: U2B[nn_] = (mm(p_.GetPosition().x), mm(p_.GetPosition().y))
 DATA = ('DRAM_D', 'DRAM_DQM', 'DRAM_DQS', 'DRAM_CLK')
+TPADS = collections.defaultdict(list)          # top-side resistor pads per DDR net: (x, y, half-w, half-h)
+for fp_ in b.GetFootprints():
+    if fp_.GetReference().startswith('R') and not fp_.IsFlipped():
+        for p_ in fp_.Pads():
+            bb = p_.GetBoundingBox()
+            TPADS[p_.GetNetname().split('/')[-1]].append((mm(p_.GetPosition().x), mm(p_.GetPosition().y),
+                                                         mm(bb.GetWidth()) / 2 + 1e-3, mm(bb.GetHeight()) / 2 + 1e-3))
 I1ALL = [(mm(t.GetStart().x), mm(t.GetStart().y), mm(t.GetEnd().x), mm(t.GetEnd().y)) for t in b.GetTracks()
          if t.GetClass() == 'PCB_TRACK' and t.GetLayer() == pcbnew.In1_Cu]
+I1NET = [(mm(t.GetStart().x), mm(t.GetStart().y), mm(t.GetEnd().x), mm(t.GetEnd().y), t.GetNetname().split('/')[-1])
+         for t in b.GetTracks() if t.GetClass() == 'PCB_TRACK' and t.GetLayer() == pcbnew.In1_Cu]
 def _ps(px, py, ax, ay, bx, by):
     dx, dy = bx - ax, by - ay; L2 = dx * dx + dy * dy
     t = 0.0 if L2 == 0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / L2))
@@ -55,7 +68,19 @@ for n, info in NETS.items():
     if n not in tr: continue
     segs = tr[n]; vias = vi[n]
     errs = []
-    if len(vias) > (MAXV_SWAP if n in SWAP else 2): errs.append(f'{len(vias)} vias' + ('' if n in SWAP else ' (3 not marked required)'))
+    if len(vias) > (4 if n in CONC else MAXV_SWAP if n in SWAP else 2): errs.append(f'{len(vias)} vias' + ('' if n in SWAP or n in CONC else ' (3 not marked required)'))
+    # terminator stubs: short F.Cu pad-to-via connections to a top-side resistor of the same net are component
+    # connections, not routing.  They are exempt from the no-F.Cu rule but keep the In1 reference rule.
+    def _is_stub(s_):
+        if s_[0] != 'F' or math.dist(s_[1:3], s_[3:5]) > 0.6: return False
+        ends = (s_[1:3], s_[3:5])
+        on_pad = any(any(abs(e[0] - px) <= hw and abs(e[1] - py) <= hh for e in ends) for px, py, hw, hh in TPADS.get(n, []))
+        on_via = any(any(math.dist(e, v) < 0.13 for e in ends) for v in vias)
+        return on_pad and on_via
+    stubs = [s_ for s_ in segs if _is_stub(s_)]
+    for s_ in stubs:
+        if any(_ss(s_[1:5], q[:4]) < 0.3 - 1e-6 for q in I1NET if q[4] != n): errs.append('terminator stub over other-net In1 track (<0.3 mm)'); refviol += 1; break
+    segs = [s_ for s_ in segs if s_ not in stubs]
     lays = {s[0] for s in segs}
     if 'F' in lays:
         if n.startswith(DATA): errs.append('F.Cu used by data/strobe/clock net')
@@ -64,7 +89,8 @@ for n, info in NETS.items():
             fcu_mm[n] = fcu_mm.get(n, 0) + math.dist(s_[1:3], s_[3:5])
             if any(_ss(s_[1:5], q) < 0.3 - 1e-6 for q in I1ALL): errs.append('F.Cu over In1 track (<0.3 mm)'); refviol += 1; break
     inner = lays & {'I1', 'I4', 'F'}
-    if len(inner) != 1 and not (n in SWAP and len(inner) == 2 and 'F' not in inner): errs.append(f'routing layers {sorted(inner)}')
+    if len(inner) != 1 and not ((n in SWAP or n in CONC) and len(inner) == 2 and 'F' not in inner) and not (n in CONC and len(inner) == 0):
+        errs.append(f'routing layers {sorted(inner)}')
     # B.Cu length per end (U1 end: y<116, U2 end: y>116)
     b1 = sum(math.dist(s[1:3], s[3:5]) for s in segs if s[0] == 'B' and max(s[2], s[4]) < 116)
     b2 = sum(math.dist(s[1:3], s[3:5]) for s in segs if s[0] == 'B' and min(s[2], s[4]) > 116)
@@ -78,7 +104,7 @@ for n, info in NETS.items():
     yent = (122.2 if U2B.get(n, (0, info['U2'][2]))[1] < 125.0 else 127.0) - 0.175
     o1 = sum(_clip(s, 109.775, 116) for s in segs if s[0] == 'B' and max(s[2], s[4]) < 116)
     o2 = sum(_clip(s, 116, yent) for s in segs if s[0] == 'B' and min(s[2], s[4]) > 116)
-    if (b1 > 3.0 + 1e-6 and o1 > 1.5 + 1e-6) or (b2 > 3.0 + 1e-6 and o2 > 1.5 + 1e-6):
+    if n not in CONC and ((b1 > 3.0 + 1e-6 and o1 > 1.5 + 1e-6) or (b2 > 3.0 + 1e-6 and o2 > 1.5 + 1e-6)):
         errs.append(f'B.Cu escape {b1:.2f}/{b2:.2f} (outside field {o1:.2f}/{o2:.2f})')
     # direction rule: every segment vertical or 45 deg, never horizontal
     for s_ in segs:
@@ -117,8 +143,8 @@ for n, info in NETS.items():
         back = max([ys[i] - ys[i + 1] for i in range(len(ys) - 1)] + [0])
         if back > 0.01: errs.append(f'backtrack {back:.2f} mm')
         lat = max(p[0] for p in path) - max(start[0], goal[0]), min(start[0], goal[0]) - min(p[0] for p in path)
-        if max(lat) > 2.05: errs.append(f'lateral excursion {max(lat):.2f}')
-    rows.append((n.replace('DRAM_', ''), len(vias), sorted(inner), round(b1, 2), round(b2, 2), errs))
+        if max(lat) > (5.05 if n in CONC else 2.05): errs.append(f'lateral excursion {max(lat):.2f}')
+    rows.append((n.replace('DRAM_', '') + ('*' if n in CONC else ''), len(vias), sorted(inner), round(b1, 2), round(b2, 2), errs))
     bad += bool(errs)
 for r in sorted(rows): print(*r)
 print('routed nets', len(rows), 'violating', bad)

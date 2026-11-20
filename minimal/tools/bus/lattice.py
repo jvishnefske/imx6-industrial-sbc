@@ -9,7 +9,7 @@ usage: kpy_geo.sh lattice.py brd.json nets.json out.json
   brd.json  : dump of the board (pads, vias, tracks) from dumpboard.py
   nets.json : U1/U2 ball terminals per DDR net (minimal/tools/sat/data/nets.json)
 """
-import json, sys, math, collections
+import json, sys, math, collections, os
 import numpy as np
 import shapely
 from shapely import STRtree
@@ -29,6 +29,14 @@ GAP_Y0, GAP_Y1, BAND = 111.2, 121.2, 0.5    # coarse gap bands (fine 0.1 rows on
 def width_at(y0, y1):
     lo, hi = min(y0, y1), max(y0, y1)
     return W_FIELD if (hi <= U1_FIELD_END + 1e-9 or lo >= U2_FIELD_START - 1e-9) else W_GAP
+
+
+# FREE_NETS (env, comma, short names): only these DDR nets are rerouted; all other DDR copper stays as fixed copper.
+FREE = {t if t.startswith('DRAM_') else 'DRAM_' + t for t in os.environ.get('FREE_NETS', '').split(',') if t} or None
+
+
+def isfree(n):
+    return FREE is None or n.split('/')[-1] in FREE
 
 
 def isddr(n):
@@ -75,7 +83,7 @@ def main(brd_p, nets_p, out_p):
         if p.get('drill', 0) > 0:
             holes.append((shapely.Point(p['x'], p['y']).buffer(p['drill'] / 2), short(net)))
     for v in brd['vias']:
-        if isddr(v['net']) and (v['net'], v['x'], v['y']) not in keep_ids:
+        if isddr(v['net']) and isfree(v['net']) and (v['net'], v['x'], v['y']) not in keep_ids:
             continue                                  # DDR signal vias are rerouted
         g = shapely.Point(v['x'], v['y']).buffer(v['d'] / 2, quad_segs=16)
         for l in cop:
@@ -85,7 +93,7 @@ def main(brd_p, nets_p, out_p):
         l = LMAP.get(t['l'])
         if l is None:
             continue
-        if isddr(t['net']) and l != 'F':
+        if isddr(t['net']) and l != 'F' and isfree(t['net']):
             continue                                  # rerouted
         g = shapely.LineString([(t['x1'], t['y1']), (t['x2'], t['y2'])]).buffer(t['w'] / 2, quad_segs=8)
         add_cu(l, g, t['net'])
@@ -165,7 +173,7 @@ def main(brd_p, nets_p, out_p):
     # (|dX| <= 5 lattice units), layer I1/I4 only, width 0.1.  Table: allowed (layer, k, Xs, dX).
     band = {}
     nb = int(round((GAP_Y1 - GAP_Y0) / BAND))
-    for l in ('I1', 'I4'):
+    for l in [x for x in os.environ.get('BAND_LAYERS', 'I1,I4').split(',') if x]:   # BAND_LAYERS=B,I1,I4 enables B.Cu in the gap
         tree, tnets = trees[l]
         geoms, keys = [], []
         for k in range(nb):
