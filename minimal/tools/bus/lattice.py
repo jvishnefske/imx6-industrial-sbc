@@ -97,6 +97,10 @@ def main(brd_p, nets_p, out_p):
             continue                                  # rerouted
         g = shapely.LineString([(t['x1'], t['y1']), (t['x2'], t['y2'])]).buffer(t['w'] / 2, quad_segs=8)
         add_cu(l, g, t['net'])
+        # REF_KEEP (env, mm): In1 tracks of other nets stay this far from DDR F.Cu terminator stubs (reference rule)
+        if l == 'F' and isddr(t['net']) and float(os.environ.get('REF_KEEP', '0')) > 0:
+            add_cu('I1', shapely.LineString([(t['x1'], t['y1']), (t['x2'], t['y2'])]).buffer(
+                float(os.environ['REF_KEEP']) - CLR, quad_segs=8), t['net'])
 
     # buffered obstacle trees
     trees = {}

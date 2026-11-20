@@ -19,10 +19,12 @@ def solve(S, out):
     cmd = [PY, os.path.join(here, 'solve_lat.py'), a.lat, out, '--nets', ','.join(BASE + S), '--gapB', L, '--midvia',
            '--maxvia', ','.join(f'{n}:4' for n in S), '--relax-escape', L, '--win', a.win, '--hint', a.hint,
            '--feas', '--time', a.time, '--workers', a.workers]
-    if os.path.exists(out): os.remove(out)
+    tmp = out + '.try'; cmd[3] = tmp                  # never clobber the last accepted solution
+    if os.path.exists(tmp): os.remove(tmp)
     r = subprocess.run(cmd, capture_output=True, text=True)
     st = [l for l in r.stderr.splitlines() if l.startswith('status')]
-    return os.path.exists(out), (st[-1] if st else '?')
+    if os.path.exists(tmp): os.replace(tmp, out); return True, (st[-1] if st else '?')
+    return False, (st[-1] if st else '?')
 random.seed(1)
 orders = [nets] + [random.sample(nets, len(nets)) for _ in range(a.orders - 1)]
 best = []
