@@ -864,6 +864,48 @@
 			)
 		)
 	)
+	(sheet
+		(at 368.3 81.28)
+		(size 35.56 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "b0a1c0de-0021-4a6e-9d10-000000000021")
+		(property "Sheetname" "PERIPHERALS"
+			(at 368.3 80.5684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "[21] - PERIPHERALS.kicad_sch"
+			(at 368.3 112.3446 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726"
+					(page "22")
+				)
+			)
+		)
+	)
 	(sheet_instances
 		(path "/"
 			(page "1")

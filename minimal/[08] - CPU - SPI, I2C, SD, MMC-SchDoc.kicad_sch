@@ -36610,10 +36610,7 @@
 		(at 193.04 262.89)
 		(uuid "2aa4aacb-19e1-4f37-b53b-4c9b208c21a7")
 	)
-	(no_connect
-		(at 193.04 270.51)
-		(uuid "5806dd2e-482f-4d62-9ed2-5eb5c675ee93")
-	)
+	
 	(no_connect
 		(at 152.4 166.37)
 		(uuid "bc40e829-c8e3-4bba-9f08-f497ac743f3c")
@@ -44380,10 +44377,7 @@
 		(at 425.45 189.23)
 		(uuid "fa4ac5ce-3b90-4eb4-a4d0-959457325234")
 	)
-	(no_connect
-		(at 425.45 194.31)
-		(uuid "f9a3d9ba-a828-44f2-99f3-306143bd5d58")
-	)
+	
 	(no_connect
 		(at 193.04 278.13)
 		(uuid "82a139bd-709e-434b-80c3-41b397e36c66")
@@ -44407,5 +44401,47 @@
 	(no_connect
 		(at 193.04 303.53)
 		(uuid "3345438a-12ce-4856-9949-792e7a4e912f")
+	)
+	(global_label "I2C3_SDA"
+		(shape bidirectional)
+		(at 425.45 194.31 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "bab13544-3a96-4a35-b0ca-7c29cef5e3f9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 425.45 194.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "MOT_DRVOFF"
+		(shape bidirectional)
+		(at 193.04 270.51 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9942f37e-4b4d-4832-b890-8865d9bcd8aa")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 193.04 270.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 )

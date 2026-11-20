@@ -24808,7 +24808,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005e7d9dca")
 		(property "Reference" "R47"
 			(at 361.95 251.46 0)
@@ -24885,7 +24885,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005e7d9dcb")
 		(property "Reference" "R46"
 			(at 344.17 251.46 0)
