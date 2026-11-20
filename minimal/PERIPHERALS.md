@@ -31,7 +31,13 @@
   - RX_CTL = 0 (normal: R228).
   - LED1_0 = 1 (switch starts forwarding), LED1_1 = 1 (in-band management off).
   - LED2_0 = 1 (in-band status on), LED2_1 = 1 (port 3 at 100M). These come from the internal pull-ups with the LEDs to VDDIO. Software sets port 3 to 1000M.
-- **Port 3 RGMII:** fixed 1 Gb/s link to the i.MX6 FEC. The KSZ9893 has no 125 MHz output, so ENET_REF_CLK is unused. Clock the RGMII TXC from the internal ENET PLL by setting IOMUXC_GPR1[21].
+- **Port 3 RGMII:** fixed 1 Gb/s link to the i.MX6 FEC. The KSZ9893 has no 125 MHz output.
+- **RGMII reference clock, two options:**
+  - **Default (internal):** the i.MX6 ENET PLL drives the RGMII TX clock. Set IOMUXC_GPR1[21] (ENET_CLK_SEL) = 1. Y4, R255 and C288 stay unfitted. In the device tree, use the `enet_ref` clock from the ANATOP PLL, as on i.MX6 boards without a PHY clock output.
+  - **External (option, DNP):** fit Y4 (Epson SG-8018CG, C390515, programmed 125 MHz, 2.5 V CMOS), C288 (100 nF) and R255 (22R). Y4 then drives the ENET_REF_CLK pad (U1 ball V22, NVCC_ENET 2.5 V), the same pad the original OpenRex fed from the PHY's 125 MHz output.
+  - Set GPR1[21] = 0 so the clock is taken from the pad. In the device tree, describe it as a fixed 125 MHz clock feeding `&fec` (`clocks`/`clock-names` "enet_out" removed, "ptp"/"enet_clk_ref" from the fixed clock).
+  - Use this option if TX jitter at 1 Gb/s is a problem.
+  - **Ball choice:** V22 (ENET_REF_CLK), not GPIO_16. GPIO_16 is the RMII/loop-back alternative. V22 was free; it isn't a boot strap pin.
 - **RGMII delays:** apply in the switch's port-3 XMII control registers (`rx-internal-delay-ps` / `tx-internal-delay-ps` in DT), not on the PCB.
 - **Power:** 1.2 V core is AVDDL 190 mA + DVDDL 250 mA = 440 mA, from U9 MIC33050 (600 mA). AVDDH is 3.3 V (140 mA), VDDIO 2.5 V.
 - **Magnetics:** discrete HX5008NLT with separate centre taps, each on its own 0.1 µF (DS §7.2), then 75 Ω Bob-Smith + 1 nF/2 kV to chassis, and FB9 chassis-to-GND.
@@ -46,10 +52,12 @@ Device tree sketch:
 &fec { phy-mode = "rgmii"; fixed-link { speed = <1000>; full-duplex; }; };
 ```
 
-## DRV8718S-Q1 (U19) and breakout J11 (2×20, 1.27 mm)
+## DRV8718S-Q1 (U19) and breakout J11 (2×18, 1.27 mm, C27985218)
+- **Control** stays on board, to the i.MX6 only: ECSPI1 SCLK/MOSI/MISO/SS0, PWM1–4 → IN1–4, nSLEEP, DRVOFF/nFLT, BRAKE. None of these go to J11.
 - **Supplies:** PVDD/VM = MOT_VM from +VIN through R251 (0R; remove it to feed VM from J11). DRAIN sense is tied to VM through R252 (0R). DVDD and AREF are 3.3 V.
 - **Default states:** nSLEEP is pulled low (asleep at reset) and DRVOFF is pulled high (drivers off at reset).
-- **J11 pinout:**
+- **SO1/SO2** (current-sense amplifier outputs) are no-connect: the i.MX6 has no ADC.
+- **J11** carries only the external power-stage (motor side) connections:
 
 | Pins | Signal |
 |---|---|
@@ -67,13 +75,10 @@ Device tree sketch:
 | 25 | GND |
 | 26–28 | GH7/SH7/GL7 |
 | 29–31 | GH8/SH8/GL8 |
-| 32–35 | SP1/SN1/SP2/SN2 |
-| 36, 37 | SO1/SO2 (the i.MX6 has no ADC; route to an external ADC) |
-| 38 | GND |
-| 39 | +3V3 |
-| 40 | GND |
+| 32 | GND |
+| 33–36 | SP1/SN1/SP2/SN2 (shunt sense, on the power stage) |
 
-- **External FET board:** VM rating ≤ 37 V. The board holds 16 N-FETs plus shunts.
+- **External FET board:** VM rating ≤ 37 V. It holds 16 N-FETs plus the shunts.
 
 ## RS485 (U20 SP3485)
 - **Linux:** `&uart3 { linux,rs485-enabled-at-boot-time; rs485-rts-active-high; }`.
@@ -82,6 +87,28 @@ Device tree sketch:
 
 ## Verify before fab
 - RJ45 LED polarity: pins 9/11 are assumed to be the anodes.
-- J6/J8 footprint: derived from the Amphenol RJHSE538X; check against the BOOMELE drawing.
+- J6/J8 footprint: checked against the BOOMELE drawing (2026-11-20). Posts are 12.7 mm apart, LED pins span 13.72/9.14 mm, depth is 15.75 mm, pin rows sit 5.4/4.32/4.81 mm from the front, and the jack is tab-up. The drawing doesn't number the pins, so pin 1 follows the tab-up convention.
 - DRV8718 RVJ exposed-pad size: the footprint uses a 5.6 mm EP; check against TI MPQF275C.
 - KSZ9893RNXI stock: only 22 at LCSC.
+- 125 MHz option Y4 (SG-8018CG X1G0055910055, C390515): order it programmed for 125.000 MHz; the part is programmable.
+
+## Placement (2026-11-20, pass 2)
+- **Bottom side = U1 and U2 only.** They are hand-assembled; JLCPCB SMT is top-only. Everything else is on top. `tools/periph/check_bottom.py` enforces this and runs inside `tools/topo/verify_board.sh`.
+- **North (front) edge, west to east:**
+  - J5 USB host
+  - J4 USB-C 12 V PD + OTG
+  - J6 ETH1
+  - J8 ETH2
+
+  The USB/PD cluster (U14–U18, L6 and their passives) was moved west as a rigid group, 29.56 mm.
+- **RJ45:**
+  - **Rotation:** rot 0. The footprint's opening is its −y side (front face 5.4 mm ahead of the posts, per the BOOMELE drawing), so it faces outward, with the front face flush with Edge.Cuts.
+  - **Pin 1:** tab-up jack. Pin 1 is on the right, looking into the opening, which is the west end on this board.
+  - **MDI pairs:** pins 1/2, 3/6, 4/5 and 7/8 run A, B, C, D west to east on both jack and magnetics. The only crossing is the standard 3/6 split around pair C.
+- **USB-C:** rot 180. The opening is the footprint's +y side, flush with the edge.
+- **Magnetics T1/T2:** directly behind the jacks, line side facing the jacks. They are packed east because the i.MX6 clock and strap parts (R15, R30, R54, R61, R62, Y1…) occupy x < 114.7.
+- **U8 and U9:** U8 (KSZ9893) sits behind the magnetics, with every passive on top around it. U9 (1.2 V) is adjacent. RGMII from U8 to the U1 balls is about 45 mm; match lengths within the RGMII group.
+- **Moved to edges:**
+  - microSD J7: west edge, slot facing outward (rot 90).
+  - BOOT switch SW1 and the PWR/USR LEDs: west edge, north of the Qwiic connector.
+- **125 MHz option:** Y4/R255/C288 sit top-side west of U1, near ball V22.
