@@ -29,12 +29,14 @@ ap.add_argument('--allow3', default='', help='nets (short or full names) allowed
 ap.add_argument('--midvia', action='store_true', help='allow layer swaps in a mid-gap via row (3-via nets)')
 ap.add_argument('--gapB', default='', help='concession: nets allowed on B.Cu in the gap bands (needs BAND_LAYERS=B,.. lattice)')
 ap.add_argument('--relax-escape', default='', help='concession: nets exempt from the B.Cu escape-length rule')
+ap.add_argument('--gapF', default='', help='concession: A/C nets allowed on F.Cu (needs FCU=1 lattice)')
 ap.add_argument('--maxvia', default='', help='concession: NET:K,... per-net via limit (overrides allow3)')
 a = ap.parse_args()
 L = json.load(open(a.lat))
 X0, Y0, ST, NX = L['X0'], L['Y0'], L['STEP'], L['NX']
 G0, G1, BAND = L['GAP_Y0'], L['GAP_Y1'], L['BAND']
-LAY = ['B', 'I1', 'I4']
+LAY = L.get('layers', ['B', 'I1', 'I4']); NL = len(LAY); FI = LAY.index('F') if 'F' in LAY else None
+BANDL = set(L.get('band_layers', ['I1', 'I4'] + (['B'] if any(k.startswith('B,') for k in L['band']) else [])))
 seg = {k: set(v) for k, v in L['seg'].items()}
 via = {k: set(v) for k, v in L['via'].items()}
 band = {k: set(v) for k, v in L['band'].items()}
@@ -65,6 +67,7 @@ A3 = set(t for t in a.allow3.split(',') if t)
 _full = lambda t: t if t.startswith('DRAM_') else 'DRAM_' + t
 GB = {_full(t) for t in a.gapB.split(',') if t}
 RX = {_full(t) for t in a.relax_escape.split(',') if t}
+GF = {_full(t) for t in a.gapF.split(',') if t}
 MV = {_full(t.split(':')[0]): int(t.split(':')[1]) for t in a.maxvia.split(',') if t}
 ok = lambda c, n: c is None or c <= {n}
 
@@ -91,8 +94,10 @@ for n in nets:
         X[n, j] = m.NewIntVar(lo, hi, '')
     m.Add(X[n, j1] == i1); m.Add(X[n, j2] == i2)
     for j in range(j1, j2):
-        lb = [m.NewBoolVar('') for _ in range(3)]; m.AddExactlyOne(lb)
-        li = m.NewIntVar(0, 2, ''); m.Add(li == lb[1] + 2 * lb[2])
+        lb = [m.NewBoolVar('') for _ in range(NL)]; m.AddExactlyOne(lb)
+        li = m.NewIntVar(0, NL - 1, ''); m.Add(li == sum(k * lb[k] for k in range(1, NL)))
+        if FI is not None and n not in GF:
+            m.Add(lb[FI] == 0)
         LB[n, j], LI[n, j] = lb, li
         lo, hi = dom[n, j]
         if is_band[j]:
@@ -112,8 +117,12 @@ for n in nets:
             ENDDIR[n, j] = (eneg, ez, epos)
             cin = m.NewBoolVar(''); m.Add(cin >= dneg + dpos - full); CORNER[n, j] = cin
             k = band_k[j]
-            bad = [(l, i, d) for l in ((0, 1, 2) if n in GB else (1, 2)) for i in range(lo, hi + 1) for d in range(-5, 6)
-                   if not ok(band.get(f'{LAY[l]},{k},{i},{d}', None if (l > 0 or HASB) else {'*'}), n)]
+            allowl = [1, 2] + ([0] if n in GB else []) + ([FI] if (FI is not None and n in GF) else [])
+            for l in range(NL):
+                if l not in allowl:
+                    m.Add(lb[l] == 0)
+            bad = [(l, i, d) for l in allowl for i in range(lo, hi + 1) for d in range(-5, 6)
+                   if not ok(band.get(f'{LAY[l]},{k},{i},{d}', None if LAY[l] in BANDL else {'*'}), n)]
             if bad:
                 m.AddForbiddenAssignments([li, X[n, j], dx], bad)
         else:
@@ -122,8 +131,8 @@ for n in nets:
             DIR[n, j] = tuple(db); DB[n, j] = db
             dv = m.NewIntVar(-1, 1, ''); m.Add(dv == db[2] - db[0]); DX[n, j] = dv
             r = fine_r[j]
-            bad = [(l, i, d) for l in range(3) for i in range(lo, hi + 1) for d in (-1, 0, 1)
-                   if not ok(seg.get(f'{LAY[l]},{r},{i},{d}'), n)]
+            bad = [(l, i, d) for l in range(NL) for i in range(lo, hi + 1) for d in (-1, 0, 1)
+                   if not (l == FI and n not in GF) and not ok(seg.get(f'{LAY[l]},{r},{i},{d}'), n)]
             if bad:
                 m.AddForbiddenAssignments([li, X[n, j], dv], bad)
     # vias
@@ -131,11 +140,11 @@ for n in nets:
     for j in range(j1 + 1, j2):
         pa, pb = LB[n, j - 1], LB[n, j]
         if is_band[j - 1] and is_band[j] or not via_zone(ys[j]):
-            for l in range(3):
+            for l in range(NL):
                 m.Add(pa[l] == pb[l])
             continue
         v = m.NewBoolVar(''); VB[n, j] = v
-        for l in range(3):
+        for l in range(NL):
             m.Add(v >= pa[l] - pb[l])
         lo, hi = dom[n, j]; r = fine_r[j]
         good = [i for i in range(lo, hi + 1) if ok(via.get(f'{r},{i}'), n)]
@@ -202,7 +211,7 @@ for ai in range(len(nets)):
             if j < jh and not (lo1 > hi2 + 3 or lo2 > hi1 + 3):
                 same = m.NewBoolVar('')
                 prods = []
-                for l in range(3):
+                for l in range(NL):
                     p = m.NewBoolVar('')
                     m.AddBoolAnd([LB[n, j][l], LB[q, j][l]]).OnlyEnforceIf(p)
                     m.AddBoolOr([LB[n, j][l].Not(), LB[q, j][l].Not(), p])
@@ -216,6 +225,17 @@ for ai in range(len(nets)):
                 for di in (0, 2):
                     m.Add(X[q, j] - X[n, j] >= 3).OnlyEnforceIf([same, lt, DIR[n, j][di], DIR[q, j][di]])
                     m.Add(X[n, j] - X[q, j] >= 3).OnlyEnforceIf([same, lt.Not(), DIR[n, j][di], DIR[q, j][di]])
+            if FI is not None and j < jh and (n in GF or q in GF):
+                for (u, w, sg) in ((n, q, 1), (q, n, -1)):
+                    if u not in GF:
+                        continue
+                    ul = lt if sg == 1 else lt.Not()
+                    fb = m.NewBoolVar('')
+                    m.AddBoolAnd([LB[u, j][FI], LB[w, j][1]]).OnlyEnforceIf(fb)
+                    m.AddBoolOr([LB[u, j][FI].Not(), LB[w, j][1].Not(), fb])
+                    for jj in (j, j + 1):
+                        m.Add(X[w, jj] - X[u, jj] >= 4).OnlyEnforceIf([fb, ul])
+                        m.Add(X[u, jj] - X[w, jj] >= 4).OnlyEnforceIf([fb, ul.Not()])
             for (u, w, sg) in ((n, q, 1), (q, n, -1)):
                 v = VB.get((u, j))
                 if v is None:
@@ -246,7 +266,7 @@ for P, N in PAIRS:
     for j in range(jl, jh):
         if not (G0 - 1e-6 <= ys[j] and ys[j + 1] <= G1 + 1e-6):
             continue                      # coupled across the gap; uncoupled breakout inside the fields (vias)
-        for l in range(3):
+        for l in range(NL):
             m.Add(LB[P, j][l] == LB[N, j][l])
         for jj in (j, j + 1):
             d = m.NewIntVar(-3, 3, ''); m.Add(d == X[P, jj] - X[N, jj])

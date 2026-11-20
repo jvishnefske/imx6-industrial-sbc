@@ -16,7 +16,8 @@ from shapely import STRtree
 
 X0, Y0, STEP = 94.0, 104.8, 0.1
 NX, NR = 171, 239                     # x 94.0..111.0, y 104.8..128.6
-LAYERS = ['B', 'I1', 'I4']            # routable layers (F.Cu never)
+LAYERS = ['B', 'I1', 'I4'] + (['F'] if os.environ.get('FCU') else [])   # F.Cu only as the FCU concession
+F_REF = 0.3                           # F.Cu centreline >= 0.3 mm from any In1 track centreline (reference rule)
 LMAP = {'L1_TOP_SIG': 'F', 'L2_SIG_GNDFILL': 'I1', 'L5_SIG_GNDFILL': 'I4', 'L6_BOT_SIG': 'B',
         'F.Cu': 'F', 'In1.Cu': 'I1', 'In4.Cu': 'I4', 'B.Cu': 'B'}
 CLR, HOLE_CLR, H2H = 0.09, 0.2, 0.1
@@ -111,6 +112,12 @@ def main(brd_p, nets_p, out_p):
     htree = STRtree(hole_buf); hnets = [n for g, n in holes]
     hole_raw = STRtree([g for g, n in holes])
 
+    # F.Cu route-only keep-outs: In1 track centrelines (reference rule) and top-side courtyards
+    fref = [shapely.LineString([(t['x1'], t['y1']), (t['x2'], t['y2'])]).buffer(F_REF - 1e-6, quad_segs=8)
+            for t in brd['tracks'] if LMAP.get(t['l']) == 'I1' and not (isddr(t['net']) and isfree(t['net']))]
+    for c in brd.get('crtyd_F', []):
+        fref.append(shapely.Polygon(c))
+    freft = STRtree(fref) if fref else None
     xs = X0 + STEP * np.arange(NX); ys = Y0 + STEP * np.arange(NR)
     seg = {}            # key "l,r,i,D" -> sorted conflict nets ('*' = foreign fixed copper)
     nfree = 0
@@ -134,6 +141,11 @@ def main(brd_p, nets_p, out_p):
         a, b = htree.query(geoms, predicate='intersects')
         for ai, bi in zip(a, b):
             conf[ai].add(hnets[bi])
+        if l == 'F' and freft is not None:
+            cl = np.array([shapely.LineString([(xs[i], ys[r]), (xs[i + D], ys[r + 1])]) for (r, i, D) in keys], dtype=object)
+            a, b = freft.query(cl, predicate='intersects')
+            for ai in a:
+                conf[ai].add('*')
         for k, (r, i, D) in enumerate(keys):
             c = conf.get(k)
             if c:
@@ -179,7 +191,7 @@ def main(brd_p, nets_p, out_p):
     nb = int(round((GAP_Y1 - GAP_Y0) / BAND))
     for l in [x for x in os.environ.get('BAND_LAYERS', 'I1,I4').split(',') if x]:   # BAND_LAYERS=B,I1,I4 enables B.Cu in the gap
         tree, tnets = trees[l]
-        geoms, keys = [], []
+        geoms, keys, cls = [], [], []
         for k in range(nb):
             ya = GAP_Y0 + BAND * k; yb = ya + BAND
             for i in range(NX):
@@ -192,13 +204,17 @@ def main(brd_p, nets_p, out_p):
                     if dX == 0:
                         pts = [(xa, ya), (xa, yb)]
                     geoms.append(shapely.LineString(pts).buffer(W_GAP / 2, quad_segs=6))
-                    keys.append((k, i, dX))
+                    keys.append((k, i, dX)); cls.append(shapely.LineString(pts))
         geoms = np.array(geoms, dtype=object)
         conf = collections.defaultdict(set)
         for tr, nn in ((tree, tnets), (htree, hnets)):
             a, b = tr.query(geoms, predicate='intersects')
             for ai, bi in zip(a, b):
                 conf[ai].add(nn[bi])
+        if l == 'F' and freft is not None:
+            a, b = freft.query(np.array(cls, dtype=object), predicate='intersects')
+            for ai in a:
+                conf[ai].add('*')
         for q, (k, i, dX) in enumerate(keys):
             if conf.get(q):
                 band[f'{l},{k},{i},{dX}'] = sorted(conf[q])
@@ -213,7 +229,8 @@ def main(brd_p, nets_p, out_p):
     for v in keep_ddr_vias:
         n = short(v['net'])
         fixed_vip.setdefault(n, []).append([int(round((v['x'] - X0) / STEP)), int(round((v['y'] - Y0) / STEP))])
-    json.dump(dict(X0=X0, Y0=Y0, STEP=STEP, NX=NX, NR=NR, layers=LAYERS, U1_FIELD_END=U1_FIELD_END,
+    json.dump(dict(X0=X0, Y0=Y0, STEP=STEP, NX=NX, NR=NR, layers=LAYERS,
+                   band_layers=[x for x in os.environ.get('BAND_LAYERS', 'I1,I4').split(',') if x], U1_FIELD_END=U1_FIELD_END,
                    U2_FIELD_START=U2_FIELD_START, GAP_Y0=GAP_Y0, GAP_Y1=GAP_Y1, BAND=BAND, band=band, seg=seg, via=vconf, term=term, fixed_vip=fixed_vip),
               open(out_p, 'w'))
     print('fixed DDR VIPs', fixed_vip, file=sys.stderr)

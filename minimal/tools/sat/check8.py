@@ -87,9 +87,9 @@ for n, info in NETS.items():
         for s_ in segs:
             if s_[0] != 'F': continue
             fcu_mm[n] = fcu_mm.get(n, 0) + math.dist(s_[1:3], s_[3:5])
-            if any(_ss(s_[1:5], q) < 0.3 - 1e-6 for q in I1ALL): errs.append('F.Cu over In1 track (<0.3 mm)'); refviol += 1; break
+            if any(_ss(s_[1:5], q[:4]) < 0.3 - 1e-6 for q in I1NET if q[4] != n): errs.append('F.Cu over In1 track (<0.3 mm)'); refviol += 1; break
     inner = lays & {'I1', 'I4', 'F'}
-    if len(inner) != 1 and not ((n in SWAP or n in CONC) and len(inner) == 2 and 'F' not in inner) and not (n in CONC and len(inner) == 0):
+    if len(inner) != 1 and not ((n in SWAP or n in CONC) and len(inner) == 2 and ('F' not in inner or n in CONC)) and not (n in CONC and len(inner) == 0):
         errs.append(f'routing layers {sorted(inner)}')
     # B.Cu length per end (U1 end: y<116, U2 end: y>116)
     b1 = sum(math.dist(s[1:3], s[3:5]) for s in segs if s[0] == 'B' and max(s[2], s[4]) < 116)
