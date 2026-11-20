@@ -3371,7 +3371,7 @@
 		(fp_text user "USB"
 			(at 7.32 -1.36 0)
 			(layer "F.SilkS")
-			(uuid "61c91064-f097-40a2-9ff2-19ae13faa7f3")
+			(uuid "d07fa208-c54c-464f-8297-fb580273545b")
 			(effects
 				(font
 					(size 1 1)
@@ -3791,7 +3791,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "32507a16-6335-43f7-a261-a141bafc6743")
+			(uuid "0494c018-7136-44d1-976e-ac7497e27e2d")
 		)
 		(fp_line
 			(start -1.65 1.62)
@@ -7686,7 +7686,7 @@
 		(fp_text user "1V5"
 			(at 0 2.448953 0)
 			(layer "F.SilkS")
-			(uuid "a7e0fcda-74ac-42f4-813b-d69701f865a9")
+			(uuid "25ff5423-ac7c-44ef-a17a-dc6f7b834c1b")
 			(effects
 				(font
 					(size 1 1)
@@ -10537,7 +10537,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "69511044-bf39-4fe7-ae27-10901ce59878")
+			(uuid "5ffbeeef-b2f9-43a2-be9d-1d46f45b5f63")
 		)
 		(fp_line
 			(start -2.05 -1.5)
@@ -13092,7 +13092,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "ecf4fa6b-f664-47fc-abed-963ed9b1f5fb")
+			(uuid "c5208c2f-fb08-46a1-a302-1a476af1fa08")
 		)
 		(fp_line
 			(start -1.63 -1.38)
@@ -14617,7 +14617,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "4236a9d4-95ce-498c-91e2-223426e7c728")
+			(uuid "784ec82e-8071-44d8-9a4c-cfd2cdf3f04a")
 		)
 		(fp_line
 			(start -3.7 -2.46)
@@ -15188,7 +15188,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "4452b23a-2c04-41d0-bd05-c77649b37228")
+			(uuid "a5aeee92-44ee-4238-ae2c-fa13e7180d2c")
 		)
 		(fp_line
 			(start -2.275 -2.175)
@@ -16278,7 +16278,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "5b1054ad-e029-4886-a203-27c8d2874ae2")
+			(uuid "a1abaeeb-3ca5-49ad-bcf3-36ec99f13020")
 		)
 		(fp_line
 			(start -3.13 -2.13)
@@ -17217,7 +17217,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "894132eb-9099-43d9-ac61-d64ca157df98")
+			(uuid "16455471-440b-413f-887a-50dbb6b7d97d")
 		)
 		(fp_line
 			(start 3.73 2.55)
@@ -18374,7 +18374,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "6d361839-2f29-4825-bbb5-5d8d55e53267")
+			(uuid "554730e8-d018-4280-af3e-fa59ae5e5931")
 		)
 		(fp_line
 			(start -3.5 -1.75)
@@ -19651,7 +19651,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "e91c1190-f6c4-4914-b002-f3cf208590af")
+			(uuid "6fe2e98a-eb61-4962-8740-3e1444e6cc1c")
 		)
 		(fp_line
 			(start -3.13 -2.13)
@@ -22019,7 +22019,7 @@
 		(fp_text user "1V2"
 			(at 2.448952 0 0)
 			(layer "F.SilkS")
-			(uuid "11545c82-8cef-41bd-88b6-9d6b453b7f04")
+			(uuid "a69e5e67-5464-4b93-b951-7131795b23d3")
 			(effects
 				(font
 					(size 1 1)
@@ -22845,7 +22845,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "3a6bb8d7-47cc-491e-8f1f-0d8919863f7b")
+			(uuid "34fcfc72-ed33-4ffc-82fb-05f048576473")
 		)
 		(fp_rect
 			(start -1.48 -0.73)
@@ -22911,7 +22911,7 @@
 		(fp_text user "USR"
 			(at -2.5225 -2.73 0)
 			(layer "F.SilkS")
-			(uuid "c2474375-4173-4e0a-820d-ce8627411778")
+			(uuid "1db5182a-7e46-487e-b916-9731fdfdc485")
 			(effects
 				(font
 					(size 1 1)
@@ -23746,7 +23746,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "c979d5ad-f650-4529-900d-0abebaee1034")
+			(uuid "750b3544-f296-4540-b917-41076515670a")
 		)
 		(fp_line
 			(start 3.7 2.46)
@@ -26036,7 +26036,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "54496bef-9f32-4726-a240-3862a2641f6d")
+			(uuid "639d89dc-1f2b-4643-8bb2-75232d74e04e")
 		)
 		(fp_line
 			(start 1.65 -1.62)
@@ -26590,7 +26590,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "a5e1271b-83e5-4cab-a275-1333042d78bb")
+			(uuid "33c372e5-8236-4458-917e-47b06e18effe")
 		)
 		(fp_line
 			(start 1.65 1.62)
@@ -29556,7 +29556,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "e8b1bd39-26e8-4769-8248-e609d9c26aef")
+			(uuid "3e73b487-b238-4241-990e-aa1f307f0cb9")
 		)
 		(fp_line
 			(start 3.3 2.41)
@@ -31454,7 +31454,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "51f6eaa1-868c-4858-9d76-a547a6e6c3f0")
+			(uuid "fb7c2bac-6fe4-40f0-8053-64d7c5a36f78")
 		)
 		(fp_line
 			(start -1.05 1.7)
@@ -33111,7 +33111,7 @@
 		(fp_text user "ETH"
 			(at 11.057142 -0.27 0)
 			(layer "F.SilkS")
-			(uuid "fc8f399a-536c-406a-96f0-06578071d47d")
+			(uuid "e28bebc6-240a-4c34-98c2-dd01a4f855c7")
 			(effects
 				(font
 					(size 1 1)
@@ -34792,7 +34792,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "1726a8a7-fcf6-4d82-9206-75600b821938")
+			(uuid "43e011ea-7b1e-4dc6-89ad-dae6344e8a0b")
 		)
 		(fp_line
 			(start 3.78 2.48)
@@ -35504,7 +35504,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "7767a337-3b12-43d5-9691-187419ad2970")
+			(uuid "8b7012db-80db-461c-9c89-6e3593b842e1")
 		)
 		(fp_line
 			(start 1.65 -1.62)
@@ -38445,7 +38445,7 @@
 		(fp_text user "JTAG"
 			(at 0 3.523249 0)
 			(layer "F.SilkS")
-			(uuid "542182af-ea77-46b9-a096-8aee180ab9d4")
+			(uuid "61a13684-3dc4-4047-8c65-fa94c5ad2f62")
 			(effects
 				(font
 					(size 1 1)
@@ -39561,7 +39561,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "1c7444c3-1156-410f-aee1-a69761be60c1")
+			(uuid "7edfa820-3a14-4101-84e7-ff772d0bc8fb")
 		)
 		(fp_line
 			(start -2.05 -1.5)
@@ -41699,7 +41699,7 @@
 		(fp_text user "GND"
 			(at 2.591809 0 0)
 			(layer "F.SilkS")
-			(uuid "09249b6f-5200-454c-b757-dc3be6b9c982")
+			(uuid "0c7f70f1-f3c1-4331-8c5b-e633c2222e4f")
 			(effects
 				(font
 					(size 1 1)
@@ -42018,7 +42018,7 @@
 		(fp_text user "SD"
 			(at 0 7.77325 0)
 			(layer "F.SilkS")
-			(uuid "6b9e6cf1-7e24-4ea4-b830-2c3b9e3a670b")
+			(uuid "30b06c0c-45bd-4170-af23-6ffc67ff6169")
 			(effects
 				(font
 					(size 1 1)
@@ -42613,7 +42613,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "206a786c-c1a7-4ef5-8823-14504a737ed1")
+			(uuid "b7ab587c-9794-4980-b44b-626b2cc4feb2")
 		)
 		(fp_line
 			(start -1.6 -0.95)
@@ -43461,7 +43461,7 @@
 		(fp_text user "1V375"
 			(at 3.401334 4.4 0)
 			(layer "F.SilkS")
-			(uuid "20fe3df2-ebde-4d93-800d-b3cbb3b8a531")
+			(uuid "86d9c77e-8769-4f4a-ba4a-33188a04f4cf")
 			(effects
 				(font
 					(size 1 1)
@@ -46134,7 +46134,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "e7befbb2-8754-42b5-b846-e3d0e8421cdf")
+			(uuid "3c79f410-a3e3-4701-9600-3670c94c0836")
 		)
 		(fp_line
 			(start 1.05 -1.7)
@@ -48674,7 +48674,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "37e49417-22f6-449c-90d7-23b6e7aa3d2c")
+			(uuid "b5f72d0e-ad21-40c6-a8bb-66a4b563cbc5")
 		)
 		(fp_line
 			(start -3.13 4.1)
@@ -49494,7 +49494,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "54dbf4c2-2352-4e4b-9e7c-a3b2fc935fe8")
+			(uuid "e52dc2b2-2500-4c66-945e-00ce5c84bdfa")
 		)
 		(fp_line
 			(start -3.78 -2.48)
@@ -50231,7 +50231,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "af03b9e0-01fd-48f6-ae0e-d6c05978cddf")
+			(uuid "88ef9a29-51ad-451d-8995-4493f4ff827f")
 		)
 		(fp_line
 			(start -1.05 1.7)
@@ -52371,7 +52371,7 @@
 		(fp_text user "2V5"
 			(at -2.448952 0 0)
 			(layer "F.SilkS")
-			(uuid "c7f05d8f-7cea-4829-9c43-fba5c32a0999")
+			(uuid "2930552d-3c62-449e-8d46-8f40aa00d507")
 			(effects
 				(font
 					(size 1 1)
@@ -54867,7 +54867,7 @@
 		(fp_text user "3V3"
 			(at 0 -2.448952 0)
 			(layer "F.SilkS")
-			(uuid "d27b8911-2f9e-488e-bd5d-45a440790895")
+			(uuid "e78c43d8-3110-4ca4-8ee3-38b440de82a2")
 			(effects
 				(font
 					(size 1 1)
@@ -54993,7 +54993,7 @@
 		(fp_text user "3V0"
 			(at 0 -1.79125 0)
 			(layer "F.SilkS")
-			(uuid "49a884c3-9ca4-486e-b6e0-ecfef7378a2c")
+			(uuid "064ba040-8f02-4775-a486-da9aa21615d0")
 			(effects
 				(font
 					(size 1 1)
@@ -62461,7 +62461,7 @@
 		(fp_text user "BOOT"
 			(at 0 4.02325 0)
 			(layer "F.SilkS")
-			(uuid "cad7c772-ae83-4bab-965a-4cc070408c09")
+			(uuid "f9380f5c-84b2-42a4-ad99-55a6e768d97e")
 			(effects
 				(font
 					(size 1 1)
@@ -64743,7 +64743,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "3b3c6621-dce0-4b6f-8a12-64addcfde93e")
+			(uuid "1ac91bbd-2450-4920-a093-50672b7c95f2")
 		)
 		(fp_rect
 			(start -1.48 -0.73)
@@ -64809,7 +64809,7 @@
 		(fp_text user "PWR"
 			(at -2.522499 -1.95325 0)
 			(layer "F.SilkS")
-			(uuid "2871b511-f4e2-4298-935c-26abe9d87e18")
+			(uuid "5432cfd8-5686-4cf7-8f99-e67aa49633a9")
 			(effects
 				(font
 					(size 1 1)
@@ -70129,7 +70129,7 @@
 		(fp_text user "12V"
 			(at 7.200953 -0.96 0)
 			(layer "F.SilkS")
-			(uuid "19360771-61a0-4562-bd11-137f2e48fbf7")
+			(uuid "31b9e17d-0f55-498e-ae75-a24e148cde54")
 			(effects
 				(font
 					(size 1 1)
@@ -72597,7 +72597,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "9657cc42-f9a2-48b8-a911-5ce0aa950657")
+			(uuid "87aebf06-acb2-413d-b143-889d4eba2e8e")
 		)
 		(fp_line
 			(start 1.65 -1.62)
@@ -72892,7 +72892,7 @@
 			)
 			(fill yes)
 			(layer "F.SilkS")
-			(uuid "44d9fa75-359b-4795-8c23-addd44f819c9")
+			(uuid "5b3ee23f-b1e7-44bb-9397-07c204985b68")
 		)
 		(fp_line
 			(start 2.05 1.5)
@@ -74997,7 +74997,7 @@
 			)
 			(fill yes)
 			(layer "B.SilkS")
-			(uuid "b6af4c4b-833e-4c6f-b225-f0c64225b336")
+			(uuid "2912685b-4878-427c-8392-126e33d0c07a")
 		)
 		(fp_rect
 			(start -11.5 11.5)
@@ -80143,7 +80143,7 @@
 			)
 			(fill yes)
 			(layer "B.SilkS")
-			(uuid "81fed777-1269-4b1f-944b-8d3b9391679a")
+			(uuid "8c89eb65-e8f7-46dc-b23f-632fe4444954")
 		)
 		(fp_line
 			(start 6.4 -10.75)
@@ -81009,7 +81009,7 @@
 	(gr_text "i.MX6 minimal · rev A"
 		(at 100 146.20175 0)
 		(layer "B.SilkS")
-		(uuid "a710c4dd-2f87-4f7b-bc57-e7b6a1f17c87")
+		(uuid "21b93bd3-70d6-470a-bcd2-fc9748469494")
 		(effects
 			(font
 				(size 1 1)
@@ -83415,13 +83415,45 @@
 		(net "/CPU-DDR3, DDR3 MEM/DRAM_RESET_B")
 		(uuid "25d88175-6f04-473a-a4a4-399ba8a54a5b")
 	)
-	(via
-		(at 105.6 105.6)
-		(size 0.35)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(net "/CPU-DDR3, DDR3 MEM/DRAM_RESET_B")
-		(uuid "73255d0d-3d01-4733-9836-b16180d467d4")
+	(segment
+		(start 101 120.85)
+		(end 101.5 121.35)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "/CPU-DDR3, DDR3 MEM/DRAM0_ZQ")
+		(uuid "6e48a3b1-5a20-45c9-9afc-743e54526726")
+	)
+	(segment
+		(start 101.5 121.35)
+		(end 101.5 121.55)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "/CPU-DDR3, DDR3 MEM/DRAM0_ZQ")
+		(uuid "72cbda30-0841-4b19-a4b2-11162fff875e")
+	)
+	(segment
+		(start 101 122.05)
+		(end 101 123)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "/CPU-DDR3, DDR3 MEM/DRAM0_ZQ")
+		(uuid "9b5731d1-43ef-45ab-9f57-8039c555c8e1")
+	)
+	(segment
+		(start 101.5 121.55)
+		(end 101 122.05)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "/CPU-DDR3, DDR3 MEM/DRAM0_ZQ")
+		(uuid "9ea11b41-4c4f-4865-93ab-139381997b9d")
+	)
+	(segment
+		(start 101 119.51)
+		(end 101 120.85)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "/CPU-DDR3, DDR3 MEM/DRAM0_ZQ")
+		(uuid "ce969a51-9d27-47a8-99c4-2a87808d0fec")
 	)
 	(via
 		(at 101 123)
@@ -84032,14 +84064,6 @@
 		(uuid "f4809517-45e6-4f9e-8de4-f08d096eb594")
 	)
 	(via
-		(at 99.2 106.4)
-		(size 0.35)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(net "/CPU-DDR3, DDR3 MEM/DRAM_A2")
-		(uuid "3505f7e6-da9f-4f81-b41b-fed9d6920f1f")
-	)
-	(via
 		(at 101.083 121.4)
 		(size 0.35)
 		(drill 0.15)
@@ -84440,14 +84464,6 @@
 		(uuid "cc452353-ef90-44f5-a6e4-4042314dcf7e")
 	)
 	(via
-		(at 100.8 107.2)
-		(size 0.35)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(net "/CPU-DDR3, DDR3 MEM/DRAM_SDBA2")
-		(uuid "10e49e46-6379-4d99-ac4e-0d8c721672b8")
-	)
-	(via
 		(at 95.883 120.6)
 		(size 0.35)
 		(drill 0.15)
@@ -84766,14 +84782,6 @@
 		(layer "In1.Cu")
 		(net "/CPU-DDR3, DDR3 MEM/DRAM_RAS_B")
 		(uuid "f9ae9ffb-71de-49fc-bef2-2ce74509609e")
-	)
-	(via
-		(at 97.6 107.2)
-		(size 0.35)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(net "/CPU-DDR3, DDR3 MEM/DRAM_WE_B")
-		(uuid "0a40cee1-47aa-409b-9746-b79628ef651c")
 	)
 	(via
 		(at 109.917 110.2)
@@ -87416,22 +87424,6 @@
 		(uuid "f574fe3a-d99c-4db4-8bb5-914829f18e66")
 	)
 	(via
-		(at 100 105.6)
-		(size 0.35)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(net "/CPU-DDR3, DDR3 MEM/DRAM_A7")
-		(uuid "c9643528-4396-436b-bf6c-a94c2841a831")
-	)
-	(via
-		(at 99.2 105.6)
-		(size 0.35)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(net "/CPU-DDR3, DDR3 MEM/DRAM_A3")
-		(uuid "7f40a4f1-e848-47d3-8fa5-a61ac2eb0a05")
-	)
-	(via
 		(at 98.4 105.6)
 		(size 0.35)
 		(drill 0.15)
@@ -87534,14 +87526,6 @@
 		(layer "In1.Cu")
 		(net "/CPU-DDR3, DDR3 MEM/DRAM_SDBA1")
 		(uuid "fb3bd377-282e-464b-bc99-2d16728b2ae0")
-	)
-	(via
-		(at 97.6 105.6)
-		(size 0.35)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(net "/CPU-DDR3, DDR3 MEM/DRAM_CS0_B")
-		(uuid "dd1a76b2-396f-473f-ae68-ec601ce892ef")
 	)
 	(zone
 		(net "GND")

@@ -166,3 +166,38 @@ Prints routed U1→U2 length per net (track + via barrels), skew vs reference an
 | Net | U1 ball | U1 escape | U2 ball | U2 side | U2 entry | Long run |
 |---|---|---|---|---|---|---|
 | RESET_B | Y6 | VIP (placed) | T2 | south | VIP (placed, R3/R7 stub) | In4 (async) |
+## Hybrid bus router pass (tools/bus, 2026-11-20)
+
+**Board state:** the committed 41-net v7 DDR route is kept. The exact-lattice result didn't beat it (40 nets, see
+below). Board changes in this pass:
+- Removed the 7 dangling placeholder VIPs of unrouted nets: RESET_B (U1 side), A2, A3, A7, CS0_B, SDBA2, WE_B.
+  The RESET_B terminator VIP at U2 T2 is kept.
+- Routed ZQ: R4 pad 2 → U2 L8 VIP on F.Cu, 0.1 mm, vertical/45°, jogging east around the A10 via.
+- DRC with parity: 0 errors.
+
+**Exact model results.** Lattice tables are exact against fixed copper, net-to-net rules are exact on the lattice,
+and every result was built and DRC-checked.
+
+| Run | Result |
+|---|---|
+| Incremental, west→east south-row order | 40/50 nets, all ≤2 vias after polish, DRC 0 errors, check8 clean |
+| Same with LP geometry (step classes kept) | lane max 20.49 / 21.51 mm, A/C max 24.52 mm; lateral 140 → 139 mm; bends 302 → 300 |
+| Bus regularisation of the gap (busroute) | parallelism 14% → 67%, but bends/net 8.0 → 10.5 and group max +0.25 mm, so not used |
+| Joint solve, 50 nets, ≤2 vias, lanes pinned (E1) | INFEASIBLE (proved, 1233 s) |
+| Joint solve, 49 nets without RESET (E1b) | INFEASIBLE (proved, 1068 s) |
+| Joint solve, blocked nets allowed 3 vias + mid-gap swap row (E2) | UNKNOWN after 1500 s |
+| Most-constrained-first order (E6) | the 9 previously blocked nets all fit; then A9, A7, A5, SDBA2 and CLK1 blocked (stopped at 32) |
+
+**What E1/E1b prove:** with the data-lane routing pinned as polished, there is no assignment under these rules
+that routes all address/command nets:
+- vertical/45° only and monotone
+- ≤2 vias per net
+- B.Cu escape ≤3 mm, or ≤1.5 mm outside the field
+- lateral excursion ≤2 mm
+- 0.2 mm lattice pitch and the exact via keep-outs
+
+The binding corridor is U2's west north field (x 97–102.6 mm, y 121.2–123.8). It's the only way to the south-row
+balls (rows 1–3). Its inner-layer channels between the power VIPs hold one track each. That's fewer channels than
+the 14 south-row A/C nets plus RESET need, once the north-row nets' entries and the CLK pair are placed. Greedy order
+decides which nets lose. Routing all 50 needs either a 3rd via for some west A/C nets (a mid-gap layer swap), or
+freeing channels in the U2 west north field (e.g. sharing VSS/VDD VIPs).
