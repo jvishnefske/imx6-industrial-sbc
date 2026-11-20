@@ -1,0 +1,167 @@
+{
+ "DRAM_D8": {
+  "kind": "capacity",
+  "gaps": [
+   {
+    "y": 109.6,
+    "layer": "B",
+    "x": [
+     106.665,
+     106.935
+    ],
+    "cap": 2,
+    "nets": [
+     "DRAM_D2",
+     "DRAM_D8",
+     "DRAM_RESET_B"
+    ]
+   },
+   {
+    "y": 110.0,
+    "layer": "B",
+    "x": [
+     106.0408,
+     106.628
+    ],
+    "cap": 4,
+    "nets": [
+     "DRAM_D15",
+     "DRAM_D2",
+     "DRAM_D8",
+     "DRAM_D9",
+     "DRAM_RESET_B"
+    ]
+   },
+   {
+    "y": 113.2,
+    "layer": "I4",
+    "x": [
+     105.5519,
+     106.1309
+    ],
+    "cap": 3,
+    "nets": [
+     "DRAM_D12",
+     "DRAM_D7",
+     "DRAM_D8",
+     "DRAM_DQS1_N"
+    ]
+   },
+   {
+    "y": 115.6,
+    "layer": "I4",
+    "x": [
+     105.375,
+     105.9688
+    ],
+    "cap": 3,
+    "nets": [
+     "DRAM_D12",
+     "DRAM_D7",
+     "DRAM_D8",
+     "DRAM_DQS1_N"
+    ]
+   },
+   {
+    "y": 115.8,
+    "layer": "I4",
+    "x": [
+     105.3284,
+     105.9261
+    ],
+    "cap": 3,
+    "nets": [
+     "DRAM_D12",
+     "DRAM_D7",
+     "DRAM_D8",
+     "DRAM_DQS1_N"
+    ]
+   },
+   {
+    "y": 116.0,
+    "layer": "I4",
+    "x": [
+     104.8,
+     105.2
+    ],
+    "cap": 2,
+    "nets": [
+     "DRAM_D8",
+     "DRAM_DQS1_N",
+     "DRAM_DQS1_P"
+    ]
+   },
+   {
+    "y": 116.4,
+    "layer": "I4",
+    "x": [
+     104.3,
+     104.9
+    ],
+    "cap": 3,
+    "nets": [
+     "DRAM_D12",
+     "DRAM_D8",
+     "DRAM_DQS1_N",
+     "DRAM_DQS1_P"
+    ]
+   },
+   {
+    "y": 119.2,
+    "layer": "I4",
+    "x": [
+     104.4,
+     104.8
+    ],
+    "cap": 2,
+    "nets": [
+     "DRAM_D12",
+     "DRAM_D8",
+     "DRAM_DQS1_N"
+    ]
+   },
+   {
+    "y": 120.2,
+    "layer": "I4",
+    "x": [
+     104.6,
+     105.0
+    ],
+    "cap": 2,
+    "nets": [
+     "DRAM_D12",
+     "DRAM_D8",
+     "DRAM_DQS1_N"
+    ]
+   },
+   {
+    "y": 120.6,
+    "layer": "I4",
+    "x": [
+     104.6,
+     105.0
+    ],
+    "cap": 2,
+    "nets": [
+     "DRAM_D12",
+     "DRAM_D8",
+     "DRAM_DQS1_N"
+    ]
+   },
+   {
+    "y": 121.8,
+    "layer": "I4",
+    "x": [
+     104.6,
+     105.0
+    ],
+    "cap": 2,
+    "nets": [
+     "DRAM_D12",
+     "DRAM_D8",
+     "DRAM_DQS1_N"
+    ]
+   }
+  ]
+ }
+}
