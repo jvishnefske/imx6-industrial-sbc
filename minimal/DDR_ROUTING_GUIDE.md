@@ -240,3 +240,56 @@ fill, so keep In4 traffic out from under them when tuning. Nothing is length-tun
 Tools: `bus/lattice.py` (`FREE_NETS`, `BAND_LAYERS`, `REF_KEEP`), `bus/solve_lat.py` (`--gapB`, `--relax-escape`,
 `--maxvia`), `bus/addnets.py` (greedy concession router), `bus/blockset.py` (minimal blocking set),
 `bus/fieldmod.py` (power-via sharing), `sat/check8.py` (`CONCESS` env).
+
+## 50/50 routed (A7, SDBA2 added; 2026-11-20)
+
+All 50 DDR nets are routed U1→U2. DRC with schematic parity: 0 errors. check8: 0 violations, with the concession
+list below (`CONCESS=...`). Channel capacity: 0 violations. No F.Cu signal routing.
+
+**How:**
+- **Blockers:** A7 and SDBA2 were blocked only by address/command copper. Each routes alone in about 2 s once
+  all 26 A/C nets are free; the data lanes are not involved.
+- **Search:**
+  - A joint re-solve of all 26 A/C nets was UNKNOWN after 1500 s.
+  - These subsets were all proven INFEASIBLE: A7 with its 12-net blocking set; the 14-net set (blocking set + A7 +
+    SDBA2); and that 14-net set plus each 4-net neighbour group.
+  - **Feasible (1167 s):** the 14-net set + {A10, A12, A15, A0} + {A1, A3, A4, A5}, with the data lanes, CLK1,
+    CAS/RAS/CS0/ODT0 fixed.
+- **F.Cu:** added to the lattice (`FCU=1`) and solver (`--gapF`) as a concession. It requires a 0.3 mm In1
+  centreline keep-out and F-side courtyards. It routed nothing extra, because In1 is dense across the gap. The
+  F.Cu A1 leg from the joint solve broke the In1 reference rule; A1 was re-solved without F.Cu (4 vias, proven
+  minimal: 2 and 3 are infeasible).
+
+**Vias per net:**
+
+| Vias | Count | Nets |
+|---|---|---|
+| 0 | 2 | SDCKE0, SDODT0 (B.Cu only) |
+| 2 | 46 | All other nets, including RESET_B |
+| 4 | 1 | A1 |
+
+A4 and RESET_B dropped from 3 vias to 2.
+
+**Concessions** (nets in the re-solved set may use: B.Cu in the gap, ≤4 vias, relaxed escape, 5 mm lateral window):
+`A0 A1 A2 A3 A4 A5 A6 A7 A8 A9 A10 A11 A12 A13 A14 A15 SDBA0 SDBA1 SDBA2 SDCKE0 WE_B RESET_B`, plus the earlier
+`CS0_B` (lateral 2.1 mm), `RAS_B` (escape) and `SDODT0` (B.Cu, 0 vias). check8 flags exactly these when run without
+`CONCESS`.
+
+**Lengths** (untuned; all tuning is still to do):
+
+| Group | Pass | Longest |
+|---|---|---|
+| Lane 0 | 2/11 | 23.36 mm |
+| Lane 1 | 1/11 | 24.24 mm |
+| A/C vs CLK1 | 10/27 | 29.23 mm |
+
+| Pair | P/N skew |
+|---|---|
+| DQS0 | 26 mil |
+| DQS1 | 62 mil |
+| CLK1 | 25 mil |
+
+**SI notes:**
+- SDCKE0 and SDODT0 run on B.Cu through the gap, referenced to In4 fill: keep In4 traffic out from under them.
+- A1's 4 vias and the 0-via B.Cu nets have different delay from the 2-via stripline nets; match on delay when
+  tuning.
