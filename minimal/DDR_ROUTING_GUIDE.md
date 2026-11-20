@@ -201,3 +201,42 @@ balls (rows 1–3). Its inner-layer channels between the power VIPs hold one tra
 the 14 south-row A/C nets plus RESET need, once the north-row nets' entries and the CLK pair are placed. Greedy order
 decides which nets lose. Routing all 50 needs either a 3rd via for some west A/C nets (a mid-gap layer swap), or
 freeing channels in the U2 west north field (e.g. sharing VSS/VDD VIPs).
+
+## "Go for 50" concession pass (48/50 routed)
+
+Board: 48 of 50 DDR nets routed U1->U2, DRC 0 errors. Unrouted: **A7, SDBA2**.
+RAS_B no longer runs between CLK1_P/N: the CLK1 pair was re-routed coupled, and the CLK1_N terminator
+stub now has no other-net In1 track within 0.3 mm. Other copper is unchanged from the 41-net route.
+
+Concession used per net (hard rules kept: through vias, vertical/45 deg, monotone, no swaps, pairs coupled):
+
+| Net | Vias | Concession |
+|---|---|---|
+| SDODT0 | 0 | all-B.Cu route (11.4 mm B.Cu through the gap; escape/lateral relaxed) |
+| SDCKE0 | 0 | all-B.Cu route (10 mm B.Cu through the gap) |
+| RESET_B | 3 | 3 vias (In1->In4 swap) |
+| A0 | 2 | relaxed escape (6.1 mm B.Cu from U1), lateral 2.4 mm |
+| A2 | 2 | relaxed escape (6.6 mm B.Cu into U2), lateral 3.6 mm |
+| A3 | 2 | relaxed escape (5.4 / 7.4 mm), lateral 4.8 mm |
+| RAS_B | 2 | relaxed escape (3.2 / 5.7 mm) |
+| SDBA0 | 2 | relaxed escape at U2 (3.7 mm) |
+| CS0_B | 2 | lateral 2.1 mm |
+| A1, A4 | 3 | 3 vias (from the v7 route) |
+| others | <=2 | none |
+
+**Why A7 and SDBA2 are still open:** A7's minimal blocking set is 12 nets (A11, A13, A14, A2, A6, A8, A9, RESET_B,
+SDBA0, SDBA1, SDCKE0, WE_B). Freeing A7 with them, or with V1 via sharing, is infeasible against the rest of the
+fixed copper. Freeing all 28 A/C nets with every concession (data lanes fixed) gave UNKNOWN after 25 min, so 50 is
+neither found nor proven impossible. The next levers are F.Cu hops for A/C (concession 5, not yet in the solver),
+or freeing a data lane.
+
+**Field via sharing (U2 west-north field):** V1 (T9/N9 straps), V2 (K8/J8 straps), V3 (both) and V4 (+ VREF/ZQ
+relocation) were all DRC clean, but each gained at most 1 net in the strict 2-via incremental solve
+(baseline 39, V1 40, V2 40, V3 38, V4 38). None is installed.
+
+**Open SI items:** the B.Cu gap runs (SDODT0, SDCKE0, and the long escapes of A0/A2/A3) are referenced to the In4
+fill, so keep In4 traffic out from under them when tuning. Nothing is length-tuned (longest 28.0 mm).
+
+Tools: `bus/lattice.py` (`FREE_NETS`, `BAND_LAYERS`, `REF_KEEP`), `bus/solve_lat.py` (`--gapB`, `--relax-escape`,
+`--maxvia`), `bus/addnets.py` (greedy concession router), `bus/blockset.py` (minimal blocking set),
+`bus/fieldmod.py` (power-via sharing), `sat/check8.py` (`CONCESS` env).
