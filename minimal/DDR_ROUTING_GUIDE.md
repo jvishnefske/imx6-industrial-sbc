@@ -344,3 +344,20 @@ A6 1.63, A10 1.58, D15 1.28, A8 1.24, A11 1.07, SDODT0 0.86, A13 0.67, CLK1_N 0.
 2. Re-route the long outliers shorter (LANE0 D2–D7 and DQM0; A/C CS0_B, A3, WE_B, SDBA0) with a min-max-length
    objective.
 3. Lengthen DQS0, CLK1 and DQS1 outside the gap.
+
+## Decision: current skew accepted (2026-11-20)
+Length tuning stops at the state of commit 907335e. The vertical/45°-only, no-backtracking rule caps how much a net can grow (√2 × vertical run), and the owner chose to accept the remaining skew rather than relax the rule or re-route outliers.
+
+| Group | Pass | Worst skew |
+|---|---|---|
+| Lane 0 (±25 mil vs DQS0) | 4/11 | +279 mil / ~49 ps |
+| Lane 1 (±25 mil vs DQS1) | 5/11 | +168 mil / ~30 ps |
+| A/C (±100 mil vs CLK1) | 11/27 | +329 mil / ~58 ps |
+| DQS0 / DQS1 / CLK1 P/N | — | 0 / 0 / 25 mil (4.4 ps) |
+
+Bring-up requirements that follow from this:
+- Run the i.MX6 MMDC write leveling, read DQS gating and read/write delay calibration (NXP DDR stress test tool), and put the resulting values in the U-Boot DCD.
+- Start at DDR3-800 (400 MHz). Raise the clock only after the stress test passes with margin.
+- U2 is H5TC4G63AFR (512 MB, 15 row bits) at 1.5 V; see the MMDC row/size settings.
+
+If timing margin proves insufficient, the documented next steps are: horizontal-leg serpentines inside reserved tuning boxes, or a length-aware re-route of the long outliers (D2–D7, DQM0, D14, CS0_B, A3, WE_B).
