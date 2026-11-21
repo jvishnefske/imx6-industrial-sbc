@@ -1,5 +1,7 @@
 # iMX6 Rex module Kicad port
 
+**Branch `minimal-board`:** the active project is `minimal/rex.kicad_pro` (reduced board: i.MX6, one DDR3, KSZ9893 switch, peripherals; see `minimal/PERIPHERALS.md`). The original full OpenRex port that used to live in the repo root is on `master`.
+
 iMX6 Rex module KiCad port.
 Module official site is: https://www.imx6rex.com/
 
