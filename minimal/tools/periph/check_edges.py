@@ -13,6 +13,7 @@ TOL = (-0.6, 0.3)
 TABLE = {
     'USB_C_Receptacle_HRO_TYPE-C-31-M-12': ((0, 1), 'fab'),       # pads at -y, receptacle mouth at +y fab line
     'RJ45_BOOMELE_RJ45-B-1x1': ((0, -1), 'fab'),                    # plug opening at the -y fab line (y=-8)
+    'HR911130A': ((0, -1), 'fab'),                                  # HanRun MagJack: plug opening at -y fab line (y=-10.92)
     'JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal': ((0, 1), 2.575),   # contacts at rear (-y), mouth +y
     'TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal': ((0, 1), 4.5),  # wire entries at +y lip
     'microSD_HC_Molex_104031-0811': ((0, -1), 'crt'),               # card slot -y (fab card outline overhangs)
@@ -58,7 +59,7 @@ def survey(path):
         over = -dist[side]                                  # >0 overhang, <0 recessed
         facing = {(-1, 0): 'W', (1, 0): 'E', (0, -1): 'N', (0, 1): 'S'}.get((round(d[0]), round(d[1])), '%.2f,%.2f' % d)
         ok = dot > 0.999 and TOL[0] <= over <= TOL[1]
-        rows[f.GetReference()] = dict(fp=name.split('_')[0] + '_' + name.split('_')[1], pos=(px, py), rot=f.GetOrientationDegrees(),
+        rows[f.GetReference()] = dict(fp='_'.join(name.split('_')[:2]), pos=(px, py), rot=f.GetOrientationDegrees(),
                                       faces=facing, edge=side, over=over, ok=ok)
     return rows
 

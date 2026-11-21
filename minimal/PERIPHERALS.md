@@ -40,7 +40,10 @@
   - **Ball choice:** V22 (ENET_REF_CLK), not GPIO_16. GPIO_16 is the RMII/loop-back alternative. V22 was free; it isn't a boot strap pin.
 - **RGMII delays:** apply in the switch's port-3 XMII control registers (`rx-internal-delay-ps` / `tx-internal-delay-ps` in DT), not on the PCB.
 - **Power:** 1.2 V core is AVDDL 190 mA + DVDDL 250 mA = 440 mA, from U9 MIC33050 (600 mA). AVDDH is 3.3 V (140 mA), VDDIO 2.5 V.
-- **Magnetics:** discrete HX5008NLT with separate centre taps, each on its own 0.1 µF (DS §7.2), then 75 Ω Bob-Smith + 1 nF/2 kV to chassis, and FB9 chassis-to-GND.
+- **Magnetics (2026-11-21):** HanRun HR911130A MagJack per port (J6/J8, LCSC C54408), replacing the BOOMELE jack + HX5008NLT + Bob-Smith network. Inside the jack: 1CT:1CT transformer + common-mode choke per pair, 4×75 Ω + 1 nF/2 kV Bob-Smith (out on P10), 350 µH OCL, 2250 VDC isolation, IEEE 802.3ab.
+  - **Chip-side pins:** MDI0 P2/P3, MDI1 P4/P7, MDI2 P5/P6, MDI3 P8/P9; KSZ9893 TRXA–D go straight to them. P10 and the shield go to ETH_CHASSIS; FB9 stays chassis-to-GND.
+  - **Centre taps:** the four chip-side centre taps are joined inside the jack on P1, decoupled by one 100 nF (C268/C273, net P<n>_TCT). **Deviation:** KSZ9893 DS §7.2 prefers separate taps, each with its own cap; a common-CT MagJack is the usual compromise and costs some common-mode/EMI margin.
+  - **Removed:** T1, T2, R233–R236, R239–R242, C269–C272, C274–C277.
 
 Device tree sketch:
 ```
@@ -86,8 +89,8 @@ Device tree sketch:
 - **J10:** A, B, GND.
 
 ## Verify before fab
-- RJ45 LED polarity: pins 9/11 are assumed to be the anodes.
-- J6/J8 footprint: checked against the BOOMELE drawing (2026-11-20). Posts are 12.7 mm apart, LED pins span 13.72/9.14 mm, depth is 15.75 mm, pin rows sit 5.4/4.32/4.81 mm from the front, and the jack is tab-up. The drawing doesn't number the pins, so pin 1 follows the tab-up convention.
+- J6/J8 LEDs (HR911130A datasheet rev B): green 11 anode / 12 cathode, yellow 14 anode / 13 cathode; anodes via 220 Ω to 2.5 V, cathodes to SW_LEDx_0 / SW_LEDx_1.
+- J6/J8 footprint `rex:HR911130A`: checked against the HanRun drawing (rev B, component-side view, 2026-11-21). Posts Ø3.25 at ±5.715; shield Ø1.63 at ±7.745, 3.05 behind the posts; signal rows 6.35/8.89 behind, 2.54 pitch, rows offset 1.27, pin 1 rear right; LED Ø1.02 at ±4.085/±6.625, 4.90 ahead; front face 10.80 ahead of the posts (fab line −10.92 flush with the edge). Tab down. 0–70 °C.
 - DRV8718 RVJ exposed-pad size: the footprint uses a 5.6 mm EP; check against TI MPQF275C.
 - KSZ9893RNXI stock: only 22 at LCSC.
 - 125 MHz option Y4 (SG-8018CG X1G0055910055, C390515): order it programmed for 125.000 MHz; the part is programmable.
@@ -102,12 +105,12 @@ Device tree sketch:
 
   The USB/PD cluster (U14–U18, L6 and their passives) was moved west as a rigid group, 29.56 mm.
 - **RJ45:**
-  - **Rotation:** rot 0. The footprint's opening is its −y side (front face 5.4 mm ahead of the posts, per the BOOMELE drawing), so it faces outward, with the front face flush with Edge.Cuts.
-  - **Pin 1:** tab-up jack. Pin 1 is on the right, looking into the opening, which is the west end on this board.
-  - **MDI pairs:** pins 1/2, 3/6, 4/5 and 7/8 run A, B, C, D west to east on both jack and magnetics. The only crossing is the standard 3/6 split around pair C.
+  - **Rotation:** rot 0, J6 at x 115.40 and J8 at x 134.00, y 60.87. The opening is the footprint's −y side, front face flush with Edge.Cuts.
+  - **Pin 1:** rear row, east end (pin 1 is on the left looking into the opening).
+  - **MDI pairs:** chip-side pins sit in the two rear rows. MDI1 (P4/P7) straddles MDI2 (P5/P6), so one pair crossing happens between the jack and U8.
 - **USB-C:** rot 180. The opening is the footprint's +y side, flush with the edge.
-- **Magnetics T1/T2:** directly behind the jacks, line side facing the jacks. They are packed east because the i.MX6 clock and strap parts (R15, R30, R54, R61, R62, Y1…) occupy x < 114.7.
-- **U8 and U9:** U8 (KSZ9893) sits behind the magnetics, with every passive on top around it. U9 (1.2 V) is adjacent. RGMII from U8 to the U1 balls is about 45 mm; match lengths within the RGMII group.
+- **Switch cluster (2026-11-21):** with the transformers gone, the whole [13] cluster (U8, U9, Y3, passives) moved 14 mm north as a rigid group, U8 now at (135.75, 78.6). A/B by airwire length (no Ethernet routing yet; DRC identical across candidates): MDI 251 mm vs 440 mm with U8 left in place; RGMII +15 mm summed over its nets. The 125 MHz option (Y4/R255/C288) stays by the CPU. CT caps C268/C273 sit behind each jack's P1.
+- **U8 and U9:** every passive on top around U8; U9 (1.2 V) adjacent. RGMII from U8 to the U1 balls is about 45–50 mm; match lengths within the RGMII group.
 - **Moved to edges:**
   - microSD J7: west edge, slot facing outward (rot 90).
   - BOOT switch SW1 and the PWR/USR LEDs: west edge, north of the Qwiic connector.
