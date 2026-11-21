@@ -6790,6 +6790,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "8bb2cdc3-7439-4d3e-8f18-e892b0324bd6")
 		(property "Reference" "J3"

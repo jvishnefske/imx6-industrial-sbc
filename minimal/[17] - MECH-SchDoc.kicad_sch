@@ -754,6 +754,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "263c3629-1ac5-4f0a-b614-bd3e4ce0bef5")
 		(property "Reference" "MH4"
@@ -884,6 +885,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "6a5e2ce8-351a-47e4-8fc1-b780fd7c4dab")
 		(property "Reference" "MH3"
@@ -950,6 +952,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "6e51d140-c0d3-404f-8f76-443c27cef0ca")
 		(property "Reference" "MH1"
@@ -1205,6 +1208,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "b55365b1-9dd6-4d2e-9cfe-a8822fa3e59b")
 		(property "Reference" "MH2"
