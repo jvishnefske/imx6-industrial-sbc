@@ -2,8 +2,8 @@
 + 4 separate CT caps with one HanRun HR911130A (integrated 1CT:1CT magnetics, CMC, 4x75R + 1nF/2kV inside).
 Keeps refs J6/J8 (and their symbol UUIDs, so the board link survives), keeps one 100n CT cap per port on P1.
 usage: kpy.sh magjack.py   (edits minimal/[13] in place; idempotence guard: aborts if T1 is already gone)"""
-import sys, re
-sys.path.insert(0, '/tmp/claude-1000/-home-j-Documents-Kicad-imx6-openrex-kicad-port/3fa32403-c0e9-470d-bfa6-981546a0f0b6/scratchpad')
+import sys, re, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sch import parse_top, find, first, prop, unq, R, libpins, sym_pins
 from schlib import block_span, sym_pins_from_block, symbol_inst, label_txt, label_angle_for_pin, fnum
 
