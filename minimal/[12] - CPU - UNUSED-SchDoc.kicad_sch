@@ -14872,48 +14872,6 @@
 			)
 		)
 	)
-	(global_label "MOT_PWM3"
-		(shape bidirectional)
-		(at 170.18 107.95 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d5081f55-15b0-4be6-8d2c-e52dd274ea90")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 170.18 107.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "MOT_PWM4"
-		(shape bidirectional)
-		(at 170.18 115.57 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "9bb2ab3c-2010-4287-9193-c18cc2bc7c80")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 170.18 115.57 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "UART3_TXD"
 		(shape bidirectional)
 		(at 170.18 138.43 180)
@@ -14998,28 +14956,7 @@
 			)
 		)
 	)
-	(global_label "MOT_PWM1"
-		(shape bidirectional)
-		(at 170.18 308.61 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "6f438e9c-4615-45f8-a6d3-6bcae7309699")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 170.18 308.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "MOT_BRAKE"
+	(global_label "MOT_ALERT"
 		(shape bidirectional)
 		(at 452.12 179.07 0)
 		(fields_autoplaced yes)
@@ -15032,27 +14969,6 @@
 		(uuid "9c28f2d4-438a-4689-90c8-344128fa9df5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 452.12 179.07 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "MOT_PWM2"
-		(shape bidirectional)
-		(at 452.12 184.15 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "632610b0-ca1e-471f-b8d9-e027de977baf")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 452.12 184.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15165,5 +15081,21 @@
 				(hide yes)
 			)
 		)
+	)
+	(no_connect
+		(at 170.18 107.95)
+		(uuid "c97a95f3-46d6-4551-9bde-bfc405c84e9a")
+	)
+	(no_connect
+		(at 170.18 115.57)
+		(uuid "3c8f5b81-9d8c-41dd-9ae9-b9be2ca8d94e")
+	)
+	(no_connect
+		(at 170.18 308.61)
+		(uuid "78ed86df-0c6c-44fd-a783-01d92b1fe81b")
+	)
+	(no_connect
+		(at 452.12 184.15)
+		(uuid "777fd867-c6cb-4186-9fbe-e5555faf3302")
 	)
 )

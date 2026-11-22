@@ -55,43 +55,52 @@ Device tree sketch:
 &fec { phy-mode = "rgmii"; fixed-link { speed = <1000>; full-duplex; }; };
 ```
 
-## DRV8718S-Q1 (U19) and breakout J11 (2×18, 1.27 mm, C27985218)
-- **Control** stays on board, to the i.MX6 only: ECSPI1 SCLK/MOSI/MISO/SS0, PWM1–4 → IN1–4, nSLEEP, DRVOFF/nFLT, BRAKE. None of these go to J11.
-- **Supplies:** PVDD/VM = MOT_VM from +VIN through R251 (0R; remove it to feed VM from J11). DRAIN sense is tied to VM through R252 (0R). DVDD and AREF are 3.3 V.
-- **Default states:** nSLEEP is pulled low (asleep at reset) and DRVOFF is pulled high (drivers off at reset).
-- **SO1/SO2** (current-sense amplifier outputs) are no-connect: the i.MX6 has no ADC.
-- **J11** carries only the external power-stage (motor side) connections:
+## Motor driver U19 DRV8906-Q1 (6 integrated half-bridges) and J11 (Pico-Lock 6)
+- **Driver:** TI DRV8906-Q1 (DRV8906QPWPRQ1, HTSSOP-24 with exposed pad, LCSC C1858362).
+  - Six half-bridges with integrated FETs: 1 A RMS per output, OCP trip about 1.8 A typ (family data).
+  - VM 4.5–32 V. Here VM = 12 V from +VIN (USB-C PD) through the current shunt R251.
+  - It replaces the DRV8718S-Q1 gate driver and the external FET board.
+- **Control:** SPI on ECSPI1 (SCLK, MOSI→SDI, MISO←SDO, SS0→nSCS). The PWM is generated on-chip and programmed over SPI (8-bit duty), so the four former PWM pads (T2, T25, C20, B21) are no-connects.
+  - nSLEEP ← MOT_nSLEEP (10k pull-down R253: asleep at reset).
+  - nFAULT → MOT_nFAULT (open drain, 10k pull-up R254), i.MX6 R23; it was MOT_DRVOFF.
+  - VDD = 3.3 V with C278 100 nF and C286 1 µF next to pin 6.
+  - VM: C282 100 nF at pin 21, plus bulk C283/C284 10 µF and C285 100 µF.
+  - The exposed pad goes to GND through the footprint's thermal vias.
+- **Current sensing:** the DRV8906 has no analog current output (only OCP and open-load diagnostics over SPI), and the i.MX6 has no ADC. So U21 INA226 (LCSC C49851) measures the motor supply.
+  - Shunt R251 is 10 mΩ 2512 1 W (LCSC C1518135), between +VIN (Vin+) and MOT_VM (Vin−, Vbus): 81.92 mV full scale = 8.2 A, 2.5 µV/LSB = 0.25 mA.
+  - On I2C3 at address **0x41** (A1 = GND, A0 = VS), chosen to avoid the common 0x40 of Qwiic sensors.
+  - ALERT → MOT_ALERT, i.MX6 R24 (was MOT_BRAKE), 10k pull-up R256.
+- **J11:** Molex Pico-Lock 504050-0691 (1.5 mm, 6-way, positive lock, SMT side entry, 3 A per contact, LCSC C563981) on the south edge, recessed 0.35 mm so its mounting pads keep the 0.3 mm copper-to-edge clearance.
+  - **The pinout follows U19's perimeter order**, so the six outputs are nested parallel lanes on L1 with no crossings (generated and exact-checked by `tools/periph/motor_out6.py`).
+  - The lanes stand off one via column from the pin rows, leaving room for the enclosed pins (VDD, SPI, nSLEEP, nFAULT, VM) to drop to inner layers.
 
-| Pins | Signal |
-|---|---|
-| 1, 2 | VM |
-| 3 | DRAIN |
-| 4 | GND |
-| 5–7 | GH1/SH1/GL1 |
-| 8–10 | GH2/SH2/GL2 |
-| 11 | GND |
-| 12–14 | GH3/SH3/GL3 |
-| 15–17 | GH4/SH4/GL4 |
-| 18 | GND |
-| 19–21 | GH5/SH5/GL5 |
-| 22–24 | GH6/SH6/GL6 |
-| 25 | GND |
-| 26–28 | GH7/SH7/GL7 |
-| 29–31 | GH8/SH8/GL8 |
-| 32 | GND |
-| 33–36 | SP1/SN1/SP2/SN2 (shunt sense, on the power stage) |
+| J11 pin | Signal | U19 pin |
+|---|---|---|
+| 1 | OUT1 | 2 |
+| 2 | OUT5 | 3 |
+| 3 | OUT6 | 10 |
+| 4 | OUT4 | 11 |
+| 5 | OUT3 | 14 |
+| 6 | OUT2 | 23 |
+| MP | GND | — |
 
-- **External FET board:** VM rating ≤ 37 V. It holds 16 N-FETs plus the shunts.
+- **Pairing:** any two outputs form an H-bridge (or drive a load to VM/GND as half-bridges). Choose the pairs in firmware; the connector order is set by routing, not by function.
+- **Net classes** (rex.kicad_pro): MOTOR_OUT and MOTOR_VM are 0.4 mm / 0.15 mm, which leaves the 0.65 mm-pitch pins without neck-down.
+  - Runs were widened afterwards where clearance allowed (`widen.py`): outputs to 0.5–0.8 mm, VM to 0.6 mm.
+  - VM also has F.Cu pours along its route (`net_pour.py`).
+  - VM reaches U19 pins 16/21 through 2 vias on In1 under the driver.
+- **Flow (reproducible):** `motor_hbridge.py` (schematic, symbol, net classes) → `kopt.sync` (board update from netlist) → U19/J11 position → `motor_out6.py` → `kopt place` (passives) → `decap.py` → `kopt route` (VM) → `plane_vias.py` → `widen.py` → `net_pour.py` → `silk.py` → `kopt verify`.
 
 ## RS485 (U20 SP3485)
 - **Linux:** `&uart3 { linux,rs485-enabled-at-boot-time; rs485-rts-active-high; }`.
 - **Bus parts:** 680 Ω failsafe bias, SM712 TVS. 120 Ω termination R250 is DNP; fit it at the bus end.
-- **J10:** A, B, GND.
+- **J10:** A, B, GND. Moved to the east edge (x 145, facing E) to make room for the J11 FPC on the south edge.
 
 ## Verify before fab
 - J6/J8 LEDs (HR911130A datasheet rev B): green 11 anode / 12 cathode, yellow 14 anode / 13 cathode; anodes via 220 Ω to 2.5 V, cathodes to SW_LEDx_0 / SW_LEDx_1.
 - J6/J8 footprint `rex:HR911130A`: checked against the HanRun drawing (rev B, component-side view, 2026-11-21). Posts Ø3.25 at ±5.715; shield Ø1.63 at ±7.745, 3.05 behind the posts; signal rows 6.35/8.89 behind, 2.54 pitch, rows offset 1.27, pin 1 rear right; LED Ø1.02 at ±4.085/±6.625, 4.90 ahead; front face 10.80 ahead of the posts (fab line −10.92 flush with the edge). Tab down. 0–70 °C.
-- DRV8718 RVJ exposed-pad size: the footprint uses a 5.6 mm EP; check against TI MPQF275C.
+- DRV8906-Q1 PWP land pattern: the footprint is KiCad HTSSOP-24 EP3.4x7.8 Mask2.4x4.68 with thermal vias. Check the exposed-pad size and its GND connection against TI PPTD407 / the DRV89xx-Q1 datasheet before ordering.
+- VM current: the VM path is 0.6 mm tracks plus F.Cu pours and 2 In1 vias. Budget it for the maximum simultaneous bridge current (2–3 A is fine; more needs a wider pour or a second via pair).
 - KSZ9893RNXI stock: only 22 at LCSC.
 - 125 MHz option Y4 (SG-8018CG X1G0055910055, C390515): order it programmed for 125.000 MHz; the part is programmable.
 

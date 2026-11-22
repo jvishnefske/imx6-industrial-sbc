@@ -44423,7 +44423,7 @@
 			)
 		)
 	)
-	(global_label "MOT_DRVOFF"
+	(global_label "MOT_nFAULT"
 		(shape bidirectional)
 		(at 193.04 270.51 0)
 		(fields_autoplaced yes)

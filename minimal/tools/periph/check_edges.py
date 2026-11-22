@@ -17,6 +17,8 @@ TABLE = {
     'JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal': ((0, 1), 2.575),   # contacts at rear (-y), mouth +y
     'TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal': ((0, 1), 4.5),  # wire entries at +y lip
     'microSD_HC_Molex_104031-0811': ((0, -1), 'crt'),               # card slot -y (fab card outline overhangs)
+    'Hirose_FH12-36S-0.5SH_1x36-1MP_P0.50mm_Horizontal': ((0, 1), 3.4),  # (old J11 motor FPC)
+    'Molex_Pico-Lock_504050-0691_1x06-1MP_P1.50mm_Horizontal': ((0, 1), 'fab'),  # J11 motor outputs: plug enters at +y
 }
 
 def outline_extreme(f, layer, u):
