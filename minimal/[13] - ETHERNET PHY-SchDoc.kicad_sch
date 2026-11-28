@@ -7441,7 +7441,7 @@
 				)
 			)
 		)
-		(property "Value" "560p"
+		(property "Value" "1n"
 			(at 556.26 52.07 0)
 			(effects
 				(font
@@ -7476,7 +7476,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1539"
+		(property "LCSC" "C1523"
 			(at 553.72 50.8 0)
 			(effects
 				(font

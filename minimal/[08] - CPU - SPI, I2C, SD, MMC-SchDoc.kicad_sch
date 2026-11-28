@@ -44423,25 +44423,9 @@
 			)
 		)
 	)
-	(global_label "MOT_nFAULT"
-		(shape bidirectional)
-		(at 193.04 270.51 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "9942f37e-4b4d-4832-b890-8865d9bcd8aa")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 193.04 270.51 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+
+	(no_connect
+		(at 193.04 270.51)
+		(uuid "3e134be8-466d-4287-bd83-a707b29b02b7")
 	)
 )

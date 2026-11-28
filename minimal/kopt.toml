@@ -1,0 +1,80 @@
+# kopt configuration for the rex board (https://github.com/<you>/kopt). Board specifics live here, not in kopt.
+#   kopt verify . --gate drc,parity,netlist,edges,side,overlaps
+#   kopt route . --escape auto --align auto --skip-nets '.*DRAM_.*'
+#   kopt place . --explode 4 --write-outline
+
+[rules]
+dru_clearance = "netclass"      # KiCad 10: net-class clearance wins over custom clearance rules
+
+[[rules.region]]                # BGA fan-out inside the U1/U2 ball fields (+1 mm)
+name = "bga-fanout"
+footprints = "U1|U2"
+margin = 1.0
+width = 0.076                   # 3 mil: two tracks per 0.8 mm channel, so 3 signal rows escape on one layer
+via = [0.35, 0.15]              # board minimum via for the dogbones
+escape_rows = 3                 # signal rows (NC / GND / power balls not counted) routed out on the ball layer
+escape_layers = ["B.Cu", "In4.Cu"]   # U1/U2 are on the bottom: ball layer + one inner layer = 2-layer fan-out
+vip = true                      # via-in-pad fallback when all four pockets are blocked (filled VIPs, as on U1/U2)
+
+[rank]
+order = "unrouted,drc,vias,skew,bends,length,area"
+
+
+[edge_footprints]
+"USB_C_Receptacle_HRO_TYPE-C-31-M-12" = { mate = [0, 1], face = "fab" }
+"RJ45_BOOMELE_RJ45-B-1x1" = { mate = [0, -1], face = "fab" }
+"HR911130A" = { mate = [0, -1], face = "fab" }
+"JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal" = { mate = [0, 1], face = 2.575 }
+"TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal" = { mate = [0, 1], face = 4.5 }
+"microSD_HC_Molex_104031-0811" = { mate = [0, -1], face = "crt" }
+"Molex_Pico-Lock_504050-0691_1x06-1MP_P1.50mm_Horizontal" = { mate = [0, 1], face = "fab" }
+
+[side]
+rule = "top-only"
+bottom_allow = "U1|U2"
+
+[bus.ddr]
+nets = ".*DRAM_.*"
+exclude = ".*(VREF|ZQ).*"
+ends = ["U1", "U2"]
+layers = ["B.Cu", "In1.Cu", "In4.Cu"]
+gap_layers = ["In1.Cu", "In4.Cu"]
+keep_layers = ["F.Cu"]          # terminator stubs and the VIPs they land on stay
+step = 0.1
+band_steps = 5
+field_margin = [1.6, 1.0]        # U1 field to y 111.2, U2 field from y 121.2
+field_width = 0.076
+via_zones = [[109.85, 110.95], [121.45, 121.95], [124.35, 126.45]]
+max_vias = 2
+window = 2.0
+pair_max_dx = 3
+order = "solo"
+escape = { layer = "B.Cu", max_total = 3.0, max_outside = 1.5 }
+
+[bus.ddr.concessions]
+nets = ".*DRAM_(A\\d+|SDBA\\d|SDCKE0|WE_B|RESET_B|CS0_B|RAS_B|SDODT0)"
+max_vias = 4
+gap_layers = ["B.Cu"]
+window = 5.0
+relax_escape = true
+
+[length_groups.lane0]
+nets = ".*DRAM_(D[0-7]|DQM0|DQS0_[PN])"
+ref = ".*DRAM_DQS0_P"
+tol_mm = 0.635
+a = "U1"
+b = "U2"
+
+[length_groups.lane1]
+nets = ".*DRAM_(D([89]|1[0-5])|DQM1|DQS1_[PN])"
+ref = ".*DRAM_DQS1_P"
+tol_mm = 0.635
+a = "U1"
+b = "U2"
+
+[length_groups.addr_cmd]
+nets = ".*DRAM_(A\\d+|SDBA\\d|RAS_B|CAS_B|WE_B|CS0_B|SDCKE0|SDODT0|CLK1_[PN])"
+ref = ".*DRAM_CLK1_P"
+tol_mm = 2.54
+a = "U1"
+b = "U2"
