@@ -10,3 +10,140 @@
 #   The 0.09 mm clearance lives in the DRAM_* net classes (rex.kicad_pro), NOT here:
 #   in KiCad 10 with a project file, custom clearance/track_width rules do not override
 #   net-class values (verified with kicad-cli 10.0.8). Disallow rules like the one above still work.
+
+# =====================================================================================================
+# POWER RULES (2026-11-28)
+#
+# 1) Power nets are banned from L2 (In1.Cu, L2_SIG_GNDFILL) and L5 (In4.Cu, L5_SIG_GNDFILL).
+#    Tracks, arcs and zones of every power net are disallowed there; GND fill and signal routing stay
+#    allowed; through vias of power nets passing In1/In4 are allowed (JLC through-only) and pads are not
+#    affected. Power net set: '+*', '*/+*' (every rail incl. the i.MX6 LDO-cap and 0R-branch rails, VREFs),
+#    the buck switch nodes (*PHASE*, SW_3V0_SNVS, BUCK5_SW), the switched USB VBUS and the MIC33050 SW_EP.
+#    Power belongs on F.Cu / In3.Cu (L4_PWR) / B.Cu.
+#
+# 2) Minimum track width per power net from the MAXIMUM rated current of the converter feeding it.
+#    Formula IPC-2221 (Fig. 6-4 curve fit):  I = k * dT^0.44 * A^0.725,  A [mil^2] = W [mil] * t [mil]
+#      k = 0.048 outer (F.Cu, B.Cu), 0.024 inner;  dT = 10 C;  t = 0.0175 mm = 0.5 oz = 0.689 mil on EVERY
+#      copper layer (as declared in the board stackup, F.Cu .. B.Cu);  W = (I / (k*10^0.44))^(1/0.725) / 0.689 mil,
+#      rounded up to 0.01 mm, never below the board minimum 0.05 mm.
+#    Max currents (source):
+#      +VIN            5.0 A  USB PD maximum contract current (J4 USB-C + U14 CH224A 12 V sink, 5 A needs an
+#                             e-marked cable). The converters' worst-case draw is higher: (16.5+7.98+12.5+7.5+1.5
+#                             +10 W) / 0.85 / 11.4 V = 5.8 A, so the input source (5 A) is the binding limit.
+#      +3V3            5.0 A  U11 ISL6236A ch1 (Q3 SI4816BDY, L1 4.7 uH), schematic p15 note "+3.3V / max 5A".
+#      +1V375          5.8 A  U11 ISL6236A ch2 (Q4, L2 3.3 uH), schematic p15 note "+1.375V / max 5.8A".
+#      +2V5            5.0 A  U13 ISL6236A ch1 (Q6, L4), schematic p16 note "+2.5V / max 5A".
+#      +1V5_DDR        5.0 A  U13 ISL6236A ch2 (Q7, L5), schematic p16 note "+1.5V / max 5A".
+#      PHASE1_3V3 5.0 A, PHASE2_1V375 5.8 A, PHASE1_2V5 5.0 A, PHASE2_1V5 5.0 A: switch nodes carry the
+#                             inductor (= output) current of their channel.
+#      +5V_USB_VBUS, BUCK5_SW 2.0 A  U16 TPS54202 (2 A continuous, TI datasheet SLVSDE3).
+#      /IO/USB_HOST_VBUS 1.0 A  U17 AP2171W (1 A continuous power switch, Diodes Inc. datasheet).
+#      +1V375_VDDSOC_IN 2.5 A  FB2 "220R, 2.5A" (series element rating < 5.8 A source).
+#      +2V5_ETH_DVDDH, +3V3_ETH_AVDDH 2.0 A  FB6 / FB7 Murata BLM18KG101TN1D rated 2 A (< 5 A source).
+#      +1V2_ETH, +1V2_ETH_AVDDL, +1V2_ETH_DVDDL, SW_EP 0.6 A  U9 MIC33050 (600 mA, Microchip datasheet).
+#      +3V0_ALWAYS, SW_3V0_SNVS 0.5 A  U12 TPS62175 (500 mA, TI SLVSAT5), schematic note "max 500mA".
+#      +5V_LDO1/2, +5V_VCC1/2, +5V_PVCC1/2 0.1 A  ISL6236A internal LDO5 (100 mA).
+#    Not width-ruled (not fed at a converter rating): the i.MX6 internal-LDO outputs (VDDARM/VDDSOC/VDDPU/
+#    VDD_SNVS caps, VDDHIGH, VDDUSB, PLL_OUT), the 0R branch rails to single U1 supply groups (NVCC_*, HDMI_*,
+#    PCIE_*, SATA_*, LVDS_2V5), VREFs and +DDR_VREF (load-limited, mA). GND is not width-ruled: it is a solid
+#    plane on L3 (In2.Cu) plus fills on L2/L5; GND tracks are pad-to-via stubs.
+#
+#    Neck-down exemption: a track whose copper touches any footprint courtyard ('*') is exempt (pads of the
+#    BGA U1/U2, QFN U8/U11/U13, WSON U12, MLF U9, SOT/SOIC parts and passives are narrower than the rule).
+#    Power segments are split at the courtyard edge (offset = half the rule width + 0.05 mm), so the exempt
+#    neck reaches at most half the rule width + 0.05 mm beyond a courtyard; the rest of the run is checked.
+#
+#    Resulting minimum widths (outer / inner):
+#      5.8 A  6.79 / 17.66 mm    5.0 A  5.54 / 14.39 mm   2.5 A  2.13 / 5.54 mm
+#      2.0 A  1.57 / 4.07 mm     1.0 A  0.61 / 1.57 mm     0.6 A  0.30 / 0.78 mm     0.5 A  0.24 / 0.61 mm
+#      0.1 A  0.03 -> 0.05 (board minimum, no outer rule) / 0.07 mm
+#    If the outer layers are ordered as 1 oz (JLC 6-layer default; this stackup declares 0.5 oz) the outer
+#    widths halve roughly (5 A: 2.77 mm): change the stackup and regenerate these numbers together.
+# =====================================================================================================
+
+(rule "pwr_no_tracks_zones_L2"
+  (layer "In1.Cu")
+  (condition "A.NetName == '+*' || A.NetName == '*/+*' || A.NetName == '*PHASE*' || A.NetName == '*/SW_3V0_SNVS' || A.NetName == '/IO/BUCK5_SW' || A.NetName == '/IO/USB_HOST_VBUS' || A.NetName == '/ETHERNET_PHY/SW_EP'")
+  (constraint disallow track zone))
+
+(rule "pwr_no_tracks_zones_L5"
+  (layer "In4.Cu")
+  (condition "A.NetName == '+*' || A.NetName == '*/+*' || A.NetName == '*PHASE*' || A.NetName == '*/SW_3V0_SNVS' || A.NetName == '/IO/BUCK5_SW' || A.NetName == '/IO/USB_HOST_VBUS' || A.NetName == '/ETHERNET_PHY/SW_EP'")
+  (constraint disallow track zone))
+
+# --- 5.8 A
+(rule "pwr_5A8_outer"
+  (layer outer)
+  (condition "(A.NetName == '+1V375' || A.NetName == '/PWR 3V3, 1V375/PHASE2_1V375') && !A.intersectsCourtyard('*')")
+  (constraint track_width (min 6.79mm)))
+(rule "pwr_5A8_inner"
+  (layer inner)
+  (condition "(A.NetName == '+1V375' || A.NetName == '/PWR 3V3, 1V375/PHASE2_1V375') && !A.intersectsCourtyard('*')")
+  (constraint track_width (min 17.66mm)))
+
+# --- 5.0 A
+(rule "pwr_5A0_outer"
+  (layer outer)
+  (condition "(A.NetName == '+VIN' || A.NetName == '+3V3' || A.NetName == '+2V5' || A.NetName == '+1V5_DDR' || A.NetName == '/PWR 3V3, 1V375/PHASE1_3V3' || A.NetName == '/PWR 2V5, 1V5-SchDoc/PHASE1_2V5' || A.NetName == '/PWR 2V5, 1V5-SchDoc/PHASE2_1V5') && !A.intersectsCourtyard('*')")
+  (constraint track_width (min 5.54mm)))
+(rule "pwr_5A0_inner"
+  (layer inner)
+  (condition "(A.NetName == '+VIN' || A.NetName == '+3V3' || A.NetName == '+2V5' || A.NetName == '+1V5_DDR' || A.NetName == '/PWR 3V3, 1V375/PHASE1_3V3' || A.NetName == '/PWR 2V5, 1V5-SchDoc/PHASE1_2V5' || A.NetName == '/PWR 2V5, 1V5-SchDoc/PHASE2_1V5') && !A.intersectsCourtyard('*')")
+  (constraint track_width (min 14.39mm)))
+
+# --- 2.5 A
+(rule "pwr_2A5_outer"
+  (layer outer)
+  (condition "(A.NetName == '/CPU-POWER/+1V375_VDDSOC_IN') && !A.intersectsCourtyard('*')")
+  (constraint track_width (min 2.13mm)))
+(rule "pwr_2A5_inner"
+  (layer inner)
+  (condition "(A.NetName == '/CPU-POWER/+1V375_VDDSOC_IN') && !A.intersectsCourtyard('*')")
+  (constraint track_width (min 5.54mm)))
+
+# --- 2.0 A
+(rule "pwr_2A0_outer"
+  (layer outer)
+  (condition "(A.NetName == '+5V_USB_VBUS' || A.NetName == '/IO/BUCK5_SW' || A.NetName == '+2V5_ETH_DVDDH' || A.NetName == '+3V3_ETH_AVDDH') && !A.intersectsCourtyard('*')")
+  (constraint track_width (min 1.57mm)))
+(rule "pwr_2A0_inner"
+  (layer inner)
+  (condition "(A.NetName == '+5V_USB_VBUS' || A.NetName == '/IO/BUCK5_SW' || A.NetName == '+2V5_ETH_DVDDH' || A.NetName == '+3V3_ETH_AVDDH') && !A.intersectsCourtyard('*')")
+  (constraint track_width (min 4.07mm)))
+
+# --- 1.0 A
+(rule "pwr_1A0_outer"
+  (layer outer)
+  (condition "(A.NetName == '/IO/USB_HOST_VBUS') && !A.intersectsCourtyard('*')")
+  (constraint track_width (min 0.61mm)))
+(rule "pwr_1A0_inner"
+  (layer inner)
+  (condition "(A.NetName == '/IO/USB_HOST_VBUS') && !A.intersectsCourtyard('*')")
+  (constraint track_width (min 1.57mm)))
+
+# --- 0.6 A
+(rule "pwr_0A6_outer"
+  (layer outer)
+  (condition "(A.NetName == '+1V2_ETH' || A.NetName == '+1V2_ETH_AVDDL' || A.NetName == '+1V2_ETH_DVDDL' || A.NetName == '/ETHERNET_PHY/SW_EP') && !A.intersectsCourtyard('*')")
+  (constraint track_width (min 0.30mm)))
+(rule "pwr_0A6_inner"
+  (layer inner)
+  (condition "(A.NetName == '+1V2_ETH' || A.NetName == '+1V2_ETH_AVDDL' || A.NetName == '+1V2_ETH_DVDDL' || A.NetName == '/ETHERNET_PHY/SW_EP') && !A.intersectsCourtyard('*')")
+  (constraint track_width (min 0.78mm)))
+
+# --- 0.5 A
+(rule "pwr_0A5_outer"
+  (layer outer)
+  (condition "(A.NetName == '+3V0_ALWAYS' || A.NetName == '/PWR 3V3, 1V375/SW_3V0_SNVS') && !A.intersectsCourtyard('*')")
+  (constraint track_width (min 0.24mm)))
+(rule "pwr_0A5_inner"
+  (layer inner)
+  (condition "(A.NetName == '+3V0_ALWAYS' || A.NetName == '/PWR 3V3, 1V375/SW_3V0_SNVS') && !A.intersectsCourtyard('*')")
+  (constraint track_width (min 0.61mm)))
+
+# --- 0.1 A
+(rule "pwr_0A1_inner"
+  (layer inner)
+  (condition "(A.NetName == '+5V_LDO1' || A.NetName == '+5V_LDO2' || A.NetName == '+5V_VCC1' || A.NetName == '+5V_VCC2' || A.NetName == '+5V_PVCC1' || A.NetName == '+5V_PVCC2') && !A.intersectsCourtyard('*')")
+  (constraint track_width (min 0.07mm)))
+
