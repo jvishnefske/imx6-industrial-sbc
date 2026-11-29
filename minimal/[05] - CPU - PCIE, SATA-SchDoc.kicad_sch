@@ -26008,6 +26008,27 @@
 		)
 		(uuid "fcf27e39-9c85-43bc-ad60-b271ac30e868")
 	)
+	(global_label "HVIN5_N"
+		(shape bidirectional)
+		(at 251.46 143.51 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9579d7cd-9689-4147-aa6c-93dff0796a94")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 251.46 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 106.68 124.46 0)
@@ -26471,7 +26492,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005e7d9e27")
 		(property "Reference" "C78"
 			(at 66.04 86.106 0)
@@ -32261,9 +32282,5 @@
 	(no_connect
 		(at 251.46 135.89)
 		(uuid "92705315-6518-4a3d-82c4-2f2bc310d577")
-	)
-	(no_connect
-		(at 251.46 143.51)
-		(uuid "074c9d0a-308b-42ce-b36d-461a076bd56b")
 	)
 )

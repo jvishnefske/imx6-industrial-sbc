@@ -17444,13 +17444,33 @@
 	)
 	(wire
 		(pts
-			(xy 386.08 181.61) (xy 386.08 184.15)
+			(xy 386.08 181.61) (xy 389.89 181.61)
 		)
 		(stroke
 			(width 0)
-			(type solid)
+			(type default)
 		)
-		(uuid "2e959767-1ed9-4201-be07-8abb9dd9692e")
+		(uuid "400f547b-3335-44d0-8a4b-3fb2eb77d74a")
+	)
+	(wire
+		(pts
+			(xy 397.51 181.61) (xy 397.51 184.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4bf71a6f-2456-42de-83d5-295853ee5236")
+	)
+	(wire
+		(pts
+			(xy 397.51 184.15) (xy 386.08 184.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10a35696-9bd6-4970-94dc-2e8e5e4d0e29")
 	)
 	(wire
 		(pts
@@ -23763,6 +23783,93 @@
 		(uuid "d2016cdf-f8d9-4d10-a258-1dc0d019abf0")
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 393.7 181.61 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4685d4e4-372e-422b-bba9-eedd1799a948")
+		(property "Reference" "R256"
+			(at 393.7 179.07 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				
+			)
+		)
+		(property "Value" "0R1"
+			(at 393.7 184.15 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 393.7 181.61 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 393.7 181.61 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 393.7 181.61 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "C141 ESR: VDD_HIGH_CAP bulk >= 85 mohm (IMX6DQ6SDLHDG 2-6.10 / 2-6.14, EB814)"
+			(at 393.7 181.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "54994d1c-a7c8-4450-8b7a-cf33394e2d59")
+		)
+		(pin "2"
+			(uuid "a959de07-48f4-498f-8b17-94b32f9b92c4")
+		)
+		(instances
+			(project ""
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/694b4555-edb9-47cf-9cac-d13fbd479eb6"
+					(reference "R256")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "VDDHIGH_BULK"
+		(at 389.89 181.61 0)
+		(effects
+			(font
+				(size 1.219 1.219)
+			)
+			(justify right bottom)
+		)
+		(uuid "2ae1f626-0316-41e2-a40a-1abd7799523d")
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 297.18 220.98 0)
 		(unit 1)
@@ -24315,7 +24422,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "22u/25V"
+		(property "Value" "10u"
 			(at 381 251.206 0)
 			(effects
 				(font
@@ -24333,7 +24440,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C45783"
+		(property "LCSC" "C15850"
 			(at 381 251.206 0)
 			(effects
 				(font
@@ -25762,7 +25869,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "22u/25V"
+		(property "Value" "10u"
 			(at 388.62 182.626 0)
 			(effects
 				(font
@@ -25771,7 +25878,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 388.62 182.626 0)
 			(effects
 				(font
@@ -25780,7 +25887,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C45783"
+		(property "LCSC" "C19702"
 			(at 388.62 182.626 0)
 			(effects
 				(font

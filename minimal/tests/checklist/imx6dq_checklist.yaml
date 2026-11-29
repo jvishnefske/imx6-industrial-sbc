@@ -32,7 +32,7 @@ items:
   # Table 2-6 Power and decouple recommendations
   - {id: "2-6.1", section: power, slug: power_up_sequence, text: "Follow the data-sheet power-up sequence."}
   - {id: "2-6.2", section: power, slug: snvs_in_not_overloaded, text: "Do not overload VDD_SNVS_IN; POR_B/ONOFF/BOOT_MODEx/TAMPER/TEST_MODE have on-chip pulls; unused ONOFF, TAMPER, PMIC_STBY_REQ, PMIC_ON_REQ are left unconnected."}
-  - {id: "2-6.3", section: power, slug: ldo_22uf_bulk, text: "Exactly one 22 uF bulk per on-chip LDO output VDD_ARM_CAP, VDDARM23_CAP, VDD_SOC_CAP, VDD_PU_CAP, < 50 mil from the pins, plus 0.1/0.22 uF decoupling; no loads on ARM/ARM23/PU caps, SOC_CAP only i.MX6 loads."}
+  - {id: "2-6.3", section: power, slug: ldo_22uf_bulk, text: "Exactly one 22 uF bulk per on-chip LDO output VDD_ARM_CAP, VDDARM23_CAP, VDD_SOC_CAP, VDD_PU_CAP, < 50 mil from the pins, plus 0.1/0.22 uF decoupling; no loads on ARM/ARM23/PU caps, SOC_CAP only i.MX6 loads.", deviation: "owner decision 2026-11-28: the small 0402 low-ESR cap is the cap closest to the balls (50 mil where physically possible), the 22 uF bulk (0402/0603) sits in a convenient location on the net"}
   - {id: "2-6.4", section: power, slug: ldo_10uf_bulk, text: "Exactly one 10 uF bulk per VDD_HIGH_CAP, NVCC_PLL_OUT, VDD_USB_CAP, plus 0.1/0.22 uF decoupling; no loads on NVCC_PLL_OUT / VDDUSB_CAP, VDDHIGH_CAP only i.MX6 loads."}
   - {id: "2-6.5", section: power, slug: snvs_cap_220n, text: "One 0.22 uF on VDD_SNVS_CAP, no bulk, no loads."}
   - {id: "2-6.6", section: power, slug: vdd_soc_in_66uf, text: "VDD_SOC_IN needs 66 uF bulk capacitance (feeds both VDD_SOC_CAP and VDD_PU_CAP)."}

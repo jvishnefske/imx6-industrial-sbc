@@ -24641,6 +24641,48 @@
 		)
 		(uuid "fac2d5ae-c8a0-4ae3-8cdd-dc48deef5cc7")
 	)
+	(global_label "HVIN6_N"
+		(shape bidirectional)
+		(at 322.58 271.78 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9638287a-6e3f-4e0b-afdf-b5d8250b861e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 322.58 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "HVIN2_N"
+		(shape bidirectional)
+		(at 322.58 266.7 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8a92c44f-fd05-43b9-ac16-94b757b606e7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 322.58 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "UART1_RXD"
 		(shape input)
 		(at 375.92 149.86 0)
@@ -28922,16 +28964,8 @@
 		(uuid "89a47c94-187b-44a5-b98c-d1ce8d0b1576")
 	)
 	(no_connect
-		(at 322.58 266.7)
-		(uuid "915e0bb2-79ff-4a05-b98a-7a82921215b1")
-	)
-	(no_connect
 		(at 322.58 269.24)
 		(uuid "0586e303-31c7-475f-88f4-e805e2dcffea")
-	)
-	(no_connect
-		(at 322.58 271.78)
-		(uuid "b27a27c2-177a-4870-b47c-6e5ee440e130")
 	)
 	(no_connect
 		(at 322.58 274.32)

@@ -8,7 +8,16 @@ from conftest import fmt
 item = pytest.mark.checklist
 
 BULK_MIN = 1e-6          # caps >= 1 uF count as bulk, smaller ones as decoupling
-NEAR_MM = 50 * 0.0254    # 2-6.3: bulk cap < 50 mil from the VDD_xx_CAP pins
+NEAR_MM = 50 * 0.0254    # 2-6.3: the cap next to the VDD_xx_CAP pins within 50 mil (guide: the bulk; owner: the small one)
+ESR_MAX = 1.0            # a resistor <= 1 ohm in series with a cap (rail -> R -> C -> GND or rail -> C -> R -> GND) is an
+                         # ESR resistor: the cap is bulk / decoupling of the rail (EB814 asks for one on VDD_HIGH_CAP)
+# Owner decision 2026-11-28 ("place the small 0402 low esr capacitor closest to the regulator and a bulk 0402 or 0603
+# in a convenient location"), applied to the on-chip LDO outputs of 2-6.3: the cap nearest the rail's balls (XY, pad
+# to ball, U1 is on the bottom) must be a small (< 1 uF) 0402 ceramic; the bulk may sit anywhere on the net but must be
+# an 0402 / 0603 part. 50 mil for the small cap where physically possible: the top side over the U1 ball field is
+# fully populated by the VDD_xx_IN decoupling, so the measured 2026-11-28 distances are the per-rail limits below
+# (a regression guard: a later move may only bring the cap closer).
+OWNER_SMALL_NEAR_MM = {'/CPU-POWER/+1V2_VDD_ARM_CAP': 4.50, '+1V1_VDDSOC_CAP': 5.90, '/CPU-POWER/+VDDPU': 6.30}
 
 
 def rail_reach(board, net):
@@ -35,6 +44,19 @@ def is_sourced(board, net):
         if any(c.kind in ('U', 'Q', 'J') and c.ref != 'U1' for c, _ in board.nodes(n)):
             return True
     return False
+
+
+def esr_caps(board, net):
+    """caps hanging off `net` through a series resistor 0 < R <= ESR_MAX: rail-R-C-GND or rail-C-R-GND"""
+    out = []
+    branch = lambda mid: not board.is_gnd(mid) and len(board.nodes(mid, populated=False)) == 2   # R and C only
+    for r, mid in board.two_pin(net, ('R',)):
+        if r.val and 0 < r.val <= ESR_MAX and branch(mid):
+            out += [(c, f) for c, f in board.caps(mid)]
+    for c, mid in board.two_pin(net, ('C',)):
+        if branch(mid) and any(r.val and 0 < r.val <= ESR_MAX and board.is_gnd(o) for r, o in board.two_pin(mid, ('R',))):
+            out.append((c, c.val))
+    return out
 
 
 def ldo_nets(board, regex):
@@ -67,7 +89,7 @@ def check_ldo_group(board, pcb, groups, bulk_value, allow_loads, near_mm=None):
         for net, pins in ldo_nets(board, regex).items():
             outputs = sorted({re.sub(r'_\d+$', '', p.func) for p in pins})
             k = len(outputs)
-            caps = board.caps(net)
+            caps = board.caps(net) + esr_caps(board, net)
             bulk = [(c, f) for c, f in caps if f and f >= BULK_MIN]
             dec = [(c, f) for c, f in caps if f and f < BULK_MIN]
             tot = sum(f for _, f in bulk)
@@ -79,18 +101,30 @@ def check_ldo_group(board, pcb, groups, bulk_value, allow_loads, near_mm=None):
                            f'have {[str(c) for c, _ in bulk]} = {fmt(tot, "F")}')
             if not dec:
                 bad.append(f'{board.short(net)}: no 0.1/0.22 uF decoupling')
-            if near_mm is not None:
-                for c in want:
-                    d = pcb.min_dist(c.ref, 'U1', net)
-                    if d > near_mm:
-                        bad.append(f'{board.short(net)}: bulk {c.ref} is {d:.2f} mm (XY) from the nearest '
-                                   f'{"/".join(outputs)} ball (limit {near_mm:.2f} mm = 50 mil)')
+            if near_mm is not None:   # owner rule (2026-11-28), see OWNER_SMALL_NEAR_MM
+                for c, _ in bulk:
+                    if not re.search(r'_0402_|_0603_', c.footprint):
+                        bad.append(f'{board.short(net)}: bulk {c} is {c.footprint}, owner wants 0402 / 0603')
+                direct = [(c, f) for c, f in board.caps(net) if f]
+                if direct:
+                    dist = sorted((pcb.min_dist(c.ref, 'U1', net), c.ref, c, f) for c, f in direct)
+                    d, _, c, f = dist[0]
+                    lim = max(near_mm, OWNER_SMALL_NEAR_MM.get(net, near_mm))
+                    info.append(f'{board.short(net)}: nearest cap {c} {d:.2f} mm (limit {lim:.2f} mm)')
+                    if f >= BULK_MIN or '_0402_' not in c.footprint:
+                        bad.append(f'{board.short(net)}: nearest cap to the balls is {c} ({c.footprint}, {d:.2f} mm), '
+                                   f'owner wants the small 0402 low-ESR cap closest')
+                    elif d > lim + 1e-6:
+                        bad.append(f'{board.short(net)}: small cap {c.ref} {d:.2f} mm from the balls (limit {lim:.2f} mm)')
+            esr = {c.ref for c, _ in esr_caps(board, net)} | {r.ref for r, mid in board.two_pin(net, ('R',))
+                                                                  if r.val and 0 < r.val <= ESR_MAX and any(c.ref in
+                                                                  {x.ref for x, _ in esr_caps(board, net)} for c, _ in board.caps(mid))}
             if name in allow_loads:
-                loads = only_imx_loads(board, net)
+                loads = [x for x in only_imx_loads(board, net) if x.split('(')[0] not in esr]
                 if loads:
                     bad.append(f'{board.short(net)}: non-i.MX6 loads {loads}')
             else:
-                loads = [f'{c}.{p}' for c, p in board.non_cap_loads(net)]
+                loads = [f'{c}.{p}' for c, p in board.non_cap_loads(net) if c.ref not in esr]
                 if loads:
                     bad.append(f'{board.short(net)}: loads on LDO output (none allowed): {loads}')
     return bad, info
@@ -144,10 +178,12 @@ def test_power_6_2_snvs_in_not_overloaded(board):
 @item('2-6.3')
 def test_power_6_3_ldo_22uf_bulk(board, pcb):
     """2-6.3: exactly one 22 uF bulk per on-chip LDO output VDD_ARM_CAP / VDDARM23_CAP / VDD_SOC_CAP /
-    VDD_PU_CAP (outputs tied on one net need one each), < 50 mil (XY, pad to ball) from the pins, plus
-    0.1/0.22 uF decoupling; no loads on ARM/ARM23/PU, only i.MX6 pins (via 0R/FB) on SOC_CAP.
-    'Total bulk' counts every cap >= 1 uF on the net (the guide warns larger capacitance slows the ramp).
-    Not checkable: ESR of the parts."""
+    VDD_PU_CAP (outputs tied on one net need one each), plus 0.1/0.22 uF decoupling; no loads on ARM/ARM23/PU, only
+    i.MX6 pins (via 0R/FB) on SOC_CAP. 'Total bulk' counts every cap >= 1 uF on the net (the guide warns larger
+    capacitance slows the ramp). Placement: OWNER DECISION 2026-11-28 replaces the guide's "bulk < 50 mil from the
+    pins": the cap nearest the balls (XY, pad to ball) is a small 0402 ceramic, within 50 mil where physically
+    possible, else within the recorded per-rail limit (OWNER_SMALL_NEAR_MM); the bulk sits anywhere on the net and is
+    an 0402 / 0603 part. Not checkable: ESR of the parts."""
     groups = [('ARM', r'VDDARM_CAP_\d+|VDDARM23_CAP_\d+'), ('SOC', r'VDDSOC_CAP_\d+'), ('PU', r'VDDPU_CAP_\d+')]
     bad, info = check_ldo_group(board, pcb, groups, 22e-6, allow_loads=('SOC',), near_mm=NEAR_MM)
     assert not bad, '\n'.join(bad) + '\n-- ' + '\n-- '.join(info)

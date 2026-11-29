@@ -19316,7 +19316,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005e7d9d8c")
 		(property "Reference" "R137"
 			(at 429.26 130.81 0)
@@ -19544,7 +19544,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005e7d9d8f")
 		(property "Reference" "R111"
 			(at 414.02 130.81 0)

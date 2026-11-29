@@ -26035,7 +26035,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005e7d9dff")
 		(property "Reference" "C246"
 			(at 83.82 94.996 0)
