@@ -1,0 +1,47 @@
+# minimal/ (i.MX6Q rex board) fabrication and checks.   `just --list` from minimal/
+# kicad-cli comes from the nix store (KiCad 10); override with KICAD_CLI=/path/to/kicad-cli.
+
+kicad_cli := env_var_or_default("KICAD_CLI", `ls -d /nix/store/*-kicad-10.*/bin/kicad-cli 2>/dev/null | head -1`)
+
+export KICAD_CLI := kicad_cli
+
+# list recipes
+default:
+    @just --list
+
+# everything JLC needs: gerbers zip, BOM, CPL
+fab: gerbers bom cpl
+    @ls -l fab/rex-gerbers.zip fab/rex-bom-jlc.csv fab/rex-cpl-jlc.csv
+
+# gerbers + drill files, zones refilled on a temp copy -> fab/rex-gerbers.zip
+gerbers:
+    nice -n 19 fab/make_gerbers.sh rex.kicad_pcb
+
+# JLC BOM from the schematic (DNP excluded) -> fab/rex-bom-jlc.csv, fab/rex-bom-hand-assembled.csv
+bom:
+    python3 fab/make_bom.py
+
+# JLC pick-and-place -> fab/rex-cpl-jlc.csv
+cpl:
+    python3 fab/make_cpl.py rex.kicad_pcb
+
+# KiCad DRC with zones refilled (on a temp copy; the board file is not changed)
+drc:
+    #!/usr/bin/env sh
+    set -eu
+    t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
+    cp rex.kicad_pcb rex.kicad_pro rex.kicad_dru "$t/"
+    "{{kicad_cli}}" pcb drc --refill-zones --severity-error -o "$t/drc.rpt" "$t/rex.kicad_pcb" >/dev/null || true
+    grep -E "^\*\* Found|^\[" "$t/drc.rpt" | head -40
+
+# KiCad ERC (errors only)
+erc:
+    #!/usr/bin/env sh
+    set -eu
+    t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
+    "{{kicad_cli}}" sch erc --severity-error -o "$t/erc.rpt" rex.kicad_sch >/dev/null || true
+    grep -E "^\*\* ERC|^\[" "$t/erc.rpt" | head -40
+
+# NXP checklist, DDR length and BOM pytest suite
+test *ARGS:
+    cd .. && nice -n 19 python3 -m pytest minimal/tests -q -rfs {{ARGS}}
