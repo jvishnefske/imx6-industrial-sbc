@@ -1,0 +1,4 @@
+# NXP IMX6DQ6SDLHDG PDF: local reference copy only, not redistributed (see README.md)
+checklist/*.pdf
+__pycache__/
+.pytest_cache/
