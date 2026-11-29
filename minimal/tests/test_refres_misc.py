@@ -102,7 +102,7 @@ def test_misc_14_2_unused_analog(board, module):
                     f'{board.short(used[0].net)})')
     bad = []
     for p in board.u1_pins(sig):
-        if board.is_nc(p.net):
+        if board.is_nc(p.net, populated=True):      # a ball wired only to DNP parts is open
             continue
         name = [a for a in board._alts(p.func) if a in REXT_OK]
         if name and [d for _, _, d in board.pulls(p.net)] == ['down'] and len(board.nodes(p.net)) == 2:

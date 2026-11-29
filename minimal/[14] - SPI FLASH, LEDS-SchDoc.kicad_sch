@@ -1992,6 +1992,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C637012"
+			(at 302.26 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Footprint" "Package_SON:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4mm"
 			(at 302.26 143.51 0)
 			(effects

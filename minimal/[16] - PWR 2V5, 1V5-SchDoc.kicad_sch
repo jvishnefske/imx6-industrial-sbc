@@ -12284,6 +12284,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C3279887"
+			(at 378.46 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Footprint" "Package_SO:SOP-8_3.76x4.96mm_P1.27mm"
 			(at 392.43 128.27 0)
 			(effects
@@ -12496,6 +12505,15 @@
 				(font
 					(size 1.524 1.524)
 				)
+			)
+		)
+		(property "LCSC" "C3279887"
+			(at 177.8 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(property "Footprint" "Package_SO:SOP-8_3.76x4.96mm_P1.27mm"
@@ -14517,6 +14535,15 @@
 				(font
 					(size 1.524 1.524)
 				)
+			)
+		)
+		(property "LCSC" "C1530817"
+			(at 298.45 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(property "Footprint" "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm"

@@ -26664,6 +26664,15 @@
 				(justify left bottom)
 			)
 		)
+		(property "LCSC" "C88988"
+			(at 95.25 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
 			(at 93.472 98.552 0)
 			(effects

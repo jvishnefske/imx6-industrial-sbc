@@ -25240,13 +25240,23 @@
 	)
 	(wire
 		(pts
-			(xy 127 105.41) (xy 152.4 105.41)
+			(xy 127 105.41) (xy 137.16 105.41)
 		)
 		(stroke
 			(width 0)
 			(type solid)
 		)
 		(uuid "4c546d53-1c91-4643-9297-677a38365379")
+	)
+	(wire
+		(pts
+			(xy 137.16 105.41) (xy 152.4 105.41)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "0c1fb677-3bb9-49bd-8653-355ecbfd67f5")
 	)
 	(wire
 		(pts
@@ -25280,13 +25290,23 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 113.03) (xy 111.76 113.03)
+			(xy 152.4 113.03) (xy 137.16 113.03)
 		)
 		(stroke
 			(width 0)
 			(type solid)
 		)
 		(uuid "63b404ae-58bb-4b21-a694-7bf54c6ae113")
+	)
+	(wire
+		(pts
+			(xy 137.16 113.03) (xy 111.76 113.03)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "7aeccfcd-cc2f-479b-9663-ee848a51b3e3")
 	)
 	(wire
 		(pts
@@ -25598,6 +25618,17 @@
 		)
 		(uuid "fd904df9-8b30-4fc5-b325-5584e07385fd")
 	)
+	(text "OWNER DECISION 2026-11-29 (IMX6DQ6SDLHDG Table 2-21, HDMI unused): HDMI_VP / HDMI_VPH tied to GND, R23 / R27 (feeds) and C75 / C76 DNP; R26 DNP so HDMI_DDCCEC floats."
+		(exclude_from_sim no)
+		(at 96.52 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7605e20c-d077-42d2-8732-f165d28eaeef")
+	)
 	(label "+LVDS_2V5"
 		(at 143.51 242.57 0)
 		(effects
@@ -25628,25 +25659,134 @@
 		)
 		(uuid "3dad0658-1566-441b-86fa-4f052e85eeb9")
 	)
-	(label "+HDMI_VP"
+	(symbol
+		(lib_id "power:GND")
 		(at 137.16 105.41 0)
-		(effects
-			(font
-				(size 1.2192 1.2192)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f4e9bcae-68be-4881-907b-a651e4a54753")
+		(property "Reference" "#PWR03001"
+			(at 137.16 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
-			(justify left bottom)
 		)
-		(uuid "95483194-58ce-44aa-96ed-9b6b752c7fde")
+		(property "Value" "GND"
+			(at 137.16 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 137.16 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 137.16 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 137.16 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "51deedf5-b338-462f-85e3-604d41f7b335")
+		)
+		(instances
+			(project ""
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/9972d3e4-ac9f-4334-9bf5-d918cae83bcc"
+					(reference "#PWR03001")
+					(unit 1)
+				)
+			)
+		)
 	)
-	(label "+HDMI_VPH"
+
+	(symbol
+		(lib_id "power:GND")
 		(at 137.16 113.03 0)
-		(effects
-			(font
-				(size 1.2192 1.2192)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fdcc4199-e9e7-4a5b-8d08-761876953801")
+		(property "Reference" "#PWR03002"
+			(at 137.16 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
-			(justify left bottom)
 		)
-		(uuid "d45b565b-9cd9-4bd0-b383-a382bedb6ffc")
+		(property "Value" "GND"
+			(at 137.16 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 137.16 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 137.16 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 137.16 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b2d38a62-156a-4115-99ba-1d9b694c7b98")
+		)
+		(instances
+			(project ""
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/9972d3e4-ac9f-4334-9bf5-d918cae83bcc"
+					(reference "#PWR03002")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -25655,7 +25795,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005e7d9df8")
 		(property "Reference" "R26"
 			(at 341.63 153.67 0)
@@ -25807,7 +25947,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005e7d9dfb")
 		(property "Reference" "R27"
 			(at 100.33 109.22 90)
@@ -25883,7 +26023,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005e7d9dfc")
 		(property "Reference" "R23"
 			(at 100.33 83.82 90)
@@ -26187,7 +26327,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005e7d9e04")
 		(property "Reference" "C76"
 			(at 114.3 121.92 0)
@@ -26424,7 +26564,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005e7d9e0f")
 		(property "Reference" "C75"
 			(at 114.3 96.266 0)
@@ -28682,70 +28822,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 104.14 87.63 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "3eac8b8f-52c9-44dd-acb3-5040fc85b656")
-		(property "Reference" "#FLG0125"
-			(at 104.14 85.725 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 104.14 83.82 0)
-			(effects
-				(font
-					(size 0.5 0.5)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 104.14 87.63 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 104.14 87.63 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 104.14 87.63 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e20e1f58-a150-41da-b183-3fccbd8b2250")
-		)
-		(instances
-			(project ""
-				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/9972d3e4-ac9f-4334-9bf5-d918cae83bcc"
-					(reference "#FLG0125")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 130.81 257.81 0)
 		(unit 1)
@@ -28804,70 +28880,6 @@
 			(project ""
 				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/9972d3e4-ac9f-4334-9bf5-d918cae83bcc"
 					(reference "#PWR0259")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 104.14 113.03 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "51a03a3b-ac97-41e3-96bc-0e7a74f59ed5")
-		(property "Reference" "#FLG0126"
-			(at 104.14 111.125 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 104.14 109.22 0)
-			(effects
-				(font
-					(size 0.5 0.5)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 104.14 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 104.14 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 104.14 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3e133979-a0e5-4d26-a640-de6f77caae67")
-		)
-		(instances
-			(project ""
-				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/9972d3e4-ac9f-4334-9bf5-d918cae83bcc"
-					(reference "#FLG0126")
 					(unit 1)
 				)
 			)

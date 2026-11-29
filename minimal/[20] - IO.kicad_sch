@@ -5959,6 +5959,99 @@
 		)
 		(uuid "5005ed2d-2ee2-4433-96a1-21762e26804b")
 	)
+	(global_label "BOOT_CFG18"
+		(shape bidirectional)
+		(at 99.06 427.99 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "59a0bb82-2726-4b44-b849-0a0025848c83")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 99.06 427.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "BOOT_CFG20"
+		(shape bidirectional)
+		(at 114.3 427.99 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6d045695-c316-403c-9fb9-d00bc9294813")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 114.3 427.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "BOOT_CFG21"
+		(shape bidirectional)
+		(at 129.54 427.99 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "01876a27-cb13-440a-b5d2-a37e74093f5e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 129.54 427.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 99.06 425.45) (xy 99.06 427.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a1397051-33f5-4b12-bcef-00f3ebfa3233")
+	)
+	(wire
+		(pts
+			(xy 114.3 425.45) (xy 114.3 427.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf4a6cd5-503f-4fb3-8506-b5072309a204")
+	)
+	(wire
+		(pts
+			(xy 129.54 425.45) (xy 129.54 427.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4078f211-98c9-4535-bf07-5dd36446a287")
+	)
 	(global_label "HVIN1_N"
 		(shape bidirectional)
 		(at 208.28 474.98 0)
@@ -6270,7 +6363,7 @@
 		)
 		(uuid "c915f3ac-5a49-43c5-b8f1-c7d35507e005")
 	)
-	(text "TP12-TP14: optional BOOT_CFG19 / 22 / 23 (EIM_A19 / A22 / A23; no strap, internal 100k pull-down at POR) on test points for probing / override.\nBOOT_CFG18 / 20 / 21 (J22 / H22 / H23) stay NC: inner balls, no escape without rebuilding the U1 fan-out.\nTP15: ON_OFF (SRC_ONOFF, D12) probe / external button to GND; R48 10k pull-up to +3V0_ALWAYS kept."
+	(text "OWNER DECISION 2026-11-29: BOOT_CFG18-23 unstrapped (internal 100k pull-down at POR = 0), test points instead: TP12 (19), TP13 (22), TP14 (23), TP16 (18), TP17 (20), TP18 (21).\nTP15: ON_OFF (SRC_ONOFF, D12) probe / external button to GND; R48 pull-up DNP (on-chip pull-up, 2-6.2 / 2-8.2)."
 		(exclude_from_sim no)
 		(at 38.1 440.69 0)
 		(effects
@@ -8244,6 +8337,207 @@
 					(size 1.27 1.27)
 				)
 				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 99.06 425.45 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cae907de-9cf8-46bd-ad97-304ca624083e")
+		(property "Reference" "TP16"
+			(at 100.33 421.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 100.33 419.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "rex:TestPoint_25mil"
+			(at 99.06 425.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 425.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "optional BOOT_CFG18 (no strap: probe / override)"
+			(at 99.06 425.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "cf0eaa52-7f3f-4eba-9462-7a54f68ac339")
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/b0a1c0de-0020-4a6e-9d10-000000000020"
+					(reference "TP16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 114.3 425.45 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1fb2b1ca-e160-4d63-af58-0810ea87f60e")
+		(property "Reference" "TP17"
+			(at 115.57 421.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 115.57 419.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "rex:TestPoint_25mil"
+			(at 114.3 425.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 425.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "optional BOOT_CFG20 (no strap: probe / override)"
+			(at 114.3 425.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6c31f124-2f71-461b-90ee-a581d41184c2")
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/b0a1c0de-0020-4a6e-9d10-000000000020"
+					(reference "TP17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 129.54 425.45 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e3d03b04-6f43-4a31-a490-88dc795dbf0a")
+		(property "Reference" "TP18"
+			(at 130.81 421.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 130.81 419.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "rex:TestPoint_25mil"
+			(at 129.54 425.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 129.54 425.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "optional BOOT_CFG21 (no strap: probe / override)"
+			(at 129.54 425.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6cf7a910-969e-487f-8a0d-b8d7607e62a1")
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/b0a1c0de-0020-4a6e-9d10-000000000020"
+					(reference "TP18")
+					(unit 1)
+				)
 			)
 		)
 	)

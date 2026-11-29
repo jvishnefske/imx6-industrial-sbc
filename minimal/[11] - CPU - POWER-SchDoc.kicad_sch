@@ -23818,7 +23818,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C724023"
 			(at 393.7 181.61 0)
 			(effects
 				(font
@@ -24105,7 +24105,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005e7d9cf4")
 		(property "Reference" "R105"
 			(at 383.286 222.504 90)
@@ -25271,6 +25271,15 @@
 					(size 1.524 1.524)
 				)
 				(justify right top)
+			)
+		)
+		(property "LCSC" "C88988"
+			(at 21.59 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
@@ -29279,7 +29288,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005e7d9d39")
 		(property "Reference" "R77"
 			(at 395.986 222.504 90)
@@ -30116,7 +30125,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005e7d9d44")
 		(property "Reference" "R79"
 			(at 395.986 245.364 90)

@@ -3,7 +3,7 @@
   pcb_dump.py BOARD.kicad_pcb OUT.json
 
 Output (all lengths in mm):
-  footprints: {ref: {value, layer, x, y, dnp, pads: [{num, net, x, y, layers}]}}
+  footprints: {ref: {value, layer, x, y, dnp, side, fields: {LCSC}, pads: [{num, net, x, y, layers}]}}
   nets: {name: {track_len, track_len_by_layer: {layer: mm}, widths: [mm], vias}}
   layers: [copper layer names]
   stackup_z: {copper layer name: z of the copper mid-plane below the top of F.Cu, mm} (from the board stackup;
@@ -76,7 +76,8 @@ def main(src, out):
         except AttributeError:
             dnp = False
         fps[ref] = dict(value=fp.GetValue(), layer=b.GetLayerName(fp.GetLayer()), x=pos.x * MM, y=pos.y * MM,
-                        dnp=dnp, pads=pads)
+                        dnp=dnp, pads=pads, side='B' if fp.IsFlipped() else 'F',
+                        fields={'LCSC': fp.GetFieldText('LCSC') if fp.HasField('LCSC') else ''})
     def hits(net, pos, layers):
         return [name for name, p in net_pads.get(net, ()) if any(p.IsOnLayer(l) for l in layers) and p.HitTest(pos)]
 

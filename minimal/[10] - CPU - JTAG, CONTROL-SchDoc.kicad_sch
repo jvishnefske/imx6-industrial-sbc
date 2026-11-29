@@ -18627,7 +18627,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005e7d9d82")
 		(property "Reference" "R48"
 			(at 203.2 74.93 0)
@@ -19164,7 +19164,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005e7d9d8a")
 		(property "Reference" "R55"
 			(at 440.69 195.58 0)
@@ -20665,6 +20665,15 @@
 				(justify left bottom)
 			)
 		)
+		(property "LCSC" "C179634"
+			(at 133.096 181.864 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Footprint" "rex:CRYSTAL"
 			(at 133.096 181.864 0)
 			(effects
@@ -20732,7 +20741,16 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "rex:CRYSTAL"
+		(property "LCSC" "C32346"
+			(at 179.07 181.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm"
 			(at 183.896 184.404 0)
 			(effects
 				(font
@@ -21007,7 +21025,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005e7d9da6")
 		(property "Reference" "R54"
 			(at 179.07 161.29 90)
@@ -21905,6 +21923,15 @@
 				(justify left)
 			)
 		)
+		(property "LCSC" "C455035"
+			(at 518.16 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Footprint" "rex:SOT323"
 			(at 495.3 219.71 0)
 			(effects
@@ -22485,6 +22512,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C840099"
+			(at 107.95 311.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
@@ -25268,6 +25304,15 @@
 				(justify left)
 			)
 		)
+		(property "LCSC" "C131730"
+			(at 256.54 311.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Footprint" "Diode_SMD:D_SOD-323"
 			(at 254 309.88 0)
 			(effects
@@ -25334,6 +25379,15 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(property "LCSC" "C24584"
+			(at 177.8 289.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"

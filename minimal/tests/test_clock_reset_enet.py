@@ -157,10 +157,13 @@ def test_reset_8_1_por_b_held(board):
 
 @item('2-8.2')
 def test_reset_8_2_onoff(board):
-    """2-8.2: ONOFF: SPST push-button to GND (on-chip pull-up/debounce) or, if unused, no-connect."""
+    """2-8.2: ONOFF: SPST push-button to GND (on-chip pull-up/debounce) or, if unused, no-connect (DNP parts do not
+    count; a bare test point is tolerated, like 2-6.2)."""
     p = board.u1_pin('SRC_ONOFF')
-    if board.is_nc(p.net):
+    if board.is_nc(p.net, populated=True):
         return
+    if not [c for c, _ in board.nodes(p.net) if c.ref != 'U1' and c.kind != 'TP']:
+        return          # only a bare test point (probe / external button), as tolerated in 2-6.2
     sw = [c for n in board.series_group(p.net) for c, _ in board.nodes(n) if c.kind == 'SW']
     assert sw, f'ONOFF is neither a button nor NC: {board.describe(p.net)}'
 

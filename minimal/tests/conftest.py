@@ -186,8 +186,14 @@ class Board:
             return 'NC'
         return net.rsplit('/', 1)[-1] if net else net
 
-    def is_nc(self, net):
-        return net is None or net.startswith('unconnected-') or len(self.nets.get(net, [])) <= 1
+    def is_nc(self, net, populated=False):
+        """no connection: no net, a KiCad unconnected-* net, or a net with <= 1 node; populated=True counts only fitted
+        parts (DNP nodes dropped: a ball wired only to DNP footprints is electrically open)"""
+        if net is None or net.startswith('unconnected-'):
+            return True
+        if populated:
+            return len(self.nodes(net)) <= 1
+        return len(self.nets.get(net, [])) <= 1
 
     def is_gnd(self, net):
         return self.short(net) in GND_NETS

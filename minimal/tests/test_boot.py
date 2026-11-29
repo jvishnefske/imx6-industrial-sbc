@@ -82,16 +82,30 @@ def test_eim_2_3_boot_lines_not_driven(board):
     assert not bad, '\n'.join(bad)
 
 
+# owner decision 2026-11-29: BOOT_CFG18-23 unstrapped (internal pull-down at reset), test points instead
+OWNER_UNSTRAPPED = set(range(18, 24))
+OWNER_UNREACHABLE = {}   # bit -> reason, for a ball that cannot be escaped (none: TP12-TP14, TP16-TP18)
+
+
 @item('2-2.4')
 def test_eim_2_4_boot_cfg_not_floating(board):
     """2-2.4: with GPIO boot override (BT_FUSE_SEL unprogrammed) every BOOT_CFG signal must be set, not left
     unconnected. Checked: each SRC_BOOT_CFGxx ball has exactly one populated strap direction, or a divider
-    that resolves to < 0.2 / > 0.8 VDD. Reports the resulting BOOT_CFG word."""
+    that resolves to < 0.2 / > 0.8 VDD. Reports the resulting BOOT_CFG word.
+    OWNER DECISION 2026-11-29 (deviation in the yaml): BOOT_CFG18-23 stay unstrapped (internal pull-down at reset);
+    each of them must then carry a test point, or be listed in OWNER_UNREACHABLE with the reason."""
     word, bad = {}, []
     for bit, p in boot_cfg_pins(board):
         lvl, why = strap_level(board, p.net)
         word[bit] = lvl
         if lvl not in '01':
+            if bit in OWNER_UNSTRAPPED:
+                tps = [c.ref for c, _ in board.nodes(p.net) if c.kind == 'TP']
+                if tps or bit in OWNER_UNREACHABLE:
+                    continue       # owner deviation: internal pull-down at reset, TP (or documented unreachable ball)
+                bad.append(f'BOOT_CFG{bit:02d} ball {p.ball}: owner deviation needs a test point (none on '
+                           f'{board.describe(p.net)})')
+                continue
             bad.append(f'BOOT_CFG{bit:02d} ball {p.ball} net {board.short(p.net)}: {lvl} ({why})')
     s = ''.join({'NC': 'z'}.get(word.get(b, '?'), word.get(b, '?')) for b in range(31, -1, -1))
     assert not bad, f'BOOT_CFG[31:0] = {s} (z = NC, X = undefined)\n' + '\n'.join(bad)

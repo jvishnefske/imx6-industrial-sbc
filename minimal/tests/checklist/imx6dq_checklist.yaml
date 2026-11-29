@@ -18,7 +18,7 @@ items:
   - {id: "2-2.1", section: eim, slug: boot_resistor_network, text: "When EIM boot pins are used after boot (EIM/other function/GPIO out), select the boot mode with a passive resistor network and isolate each boot signal with a series resistor (14.7 k pull-down / 4.7 k pull-up, Figure 2-1)."}
   - {id: "2-2.2", section: eim, slug: eim_a20_a21_lpddr2_64bit, text: "64-bit LPDDR2: include EIM_A20/EIM_A21 (CFG3[4:5]) in the boot switch matrix."}
   - {id: "2-2.3", section: eim, slug: boot_lines_not_driven, text: "Avoid wrong boot: use EIM boot lines only as outputs and do not load them so the strap level flips; if one must be an input, isolate the driver (analog switch / three-state during boot)."}
-  - {id: "2-2.4", section: eim, slug: boot_cfg_not_floating, text: "With GPIO boot override (no fuses), the BOOT_CFG signals must be set and must not be left unconnected."}
+  - {id: "2-2.4", section: eim, slug: boot_cfg_not_floating, text: "With GPIO boot override (no fuses), the BOOT_CFG signals must be set and must not be left unconnected.", deviation: "owner decision 2026-11-29: BOOT_CFG18-23 unstrapped, internal pull-down at reset; test points instead"}
   # Table 2-3 Boot mode input recommendations
   - {id: "2-3.1", section: boot, slug: boot_mode_pins, text: "BOOT_MODE0/1: logic 0 = GND (any resistor), direct GND or NC (on-chip ~100 k pull-down); logic 1 = VDD_SNVS_IN directly or via <= 10 k (4.7 k in noisy designs). Switches go straight to VDD_SNVS_IN; production fuse boot may leave both NC."}
   # Table 2-4 I2C recommendations
