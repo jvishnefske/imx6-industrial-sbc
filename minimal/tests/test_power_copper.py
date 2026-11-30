@@ -57,8 +57,17 @@ P33, P1375, P25, P15 = '/PWR 3V3, 1V375/', '/PWR 3V3, 1V375/', '/PWR 2V5, 1V5-Sc
 RAILS = {
     '+VIN': dict(net='+VIN', rated_A=5.0, src=['J4'],
                  clusters={'converters (Q3/Q4/Q6/Q7 drains, U11/U12/U13/U16)':
-                           ['Q3.8', 'Q4.8', 'Q6.8', 'Q7.8', 'U11', 'U12', 'U13', 'U16']}),
-    '+3V3': dict(net='+3V3', rated_A=5.0, src=['L1.1'], clusters={'U1 + 0R branches': ['U1', '=0R']}),
+                           ['Q3.8', 'Q4.8', 'Q6.8', 'Q7.8', 'U11', 'U12', 'U13', 'U16'],
+                           # branches (a union sink hides a narrow branch): worst-case input current per converter,
+                           # P_out / 0.85 / 11.4 V (dru header): U11 16.5 + 7.98 W, U13 12.5 + 7.5 W, U16 10 W
+                           'U11 branch (Q3/Q4 drains, 2.6 A)': ['Q3.8', 'Q4.8', 'U11'],
+                           'U13 branch (Q6/Q7 drains, 2.1 A)': ['Q6.8', 'Q7.8', 'U13'],
+                           'U16 branch (+5V buck, 1.1 A)': ['U16']},
+                 cluster_A={'U11 branch (Q3/Q4 drains, 2.6 A)': 2.6, 'U13 branch (Q6/Q7 drains, 2.1 A)': 2.1,
+                            'U16 branch (+5V buck, 1.1 A)': 1.1}),
+    '+3V3': dict(net='+3V3', rated_A=5.0, src=['L1.1'], clusters={'U1 + 0R branches': ['U1', '=0R'],
+                                                                 'ETH branch (FB7 2 A, U9)': ['FB7', 'U9']},
+                 cluster_A={'ETH branch (FB7 2 A, U9)': 2.0}),
     '+1V375': dict(net='+1V375', rated_A=5.8, src=['L2.2'],
                    clusters={'U1 VDDARM': ['U1'], 'FB2 (VDDSOC_IN, 2.5 A)': ['FB2']}, cluster_A={'FB2 (VDDSOC_IN, 2.5 A)': 2.5}),
     '+2V5': dict(net='+2V5', rated_A=5.0, src=['L4.1'], clusters={'0R branches + FB6 + Y4': ['=0R', 'FB6', 'Y4']}),
