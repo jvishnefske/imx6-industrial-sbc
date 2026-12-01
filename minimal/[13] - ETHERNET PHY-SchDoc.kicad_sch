@@ -14877,7 +14877,7 @@
 				)
 			)
 		)
-		(property "Value" "2.49k 1%"
+		(property "Value" "2.4k 1%"
 			(at 220.98 361.95 0)
 			(effects
 				(font
@@ -14885,7 +14885,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 218.44 360.68 0)
 			(effects
 				(font
@@ -14912,7 +14912,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25884"
+		(property "LCSC" "C22940"
 			(at 218.44 360.68 0)
 			(effects
 				(font

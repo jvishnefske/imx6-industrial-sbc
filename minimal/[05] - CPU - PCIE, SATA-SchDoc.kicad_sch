@@ -27111,7 +27111,7 @@
 				(justify right top)
 			)
 		)
-		(property "Value" "191R"
+		(property "Value" "200R"
 			(at 265.43 252.73 0)
 			(effects
 				(font
@@ -27129,7 +27129,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25085"
+		(property "LCSC" "C25087"
 			(at 266.446 250.444 0)
 			(effects
 				(font

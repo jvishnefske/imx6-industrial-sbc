@@ -23421,7 +23421,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "240R"
+		(property "Value" "220R"
 			(at 199.39 281.94 90)
 			(effects
 				(font
@@ -23439,7 +23439,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25094"
+		(property "LCSC" "C25091"
 			(at 200.406 284.734 0)
 			(effects
 				(font
@@ -24486,7 +24486,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "240R"
+		(property "Value" "220R"
 			(at 229.87 137.16 90)
 			(effects
 				(font
@@ -24504,7 +24504,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25094"
+		(property "LCSC" "C25091"
 			(at 230.886 139.954 0)
 			(effects
 				(font

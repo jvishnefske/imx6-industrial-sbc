@@ -6228,7 +6228,7 @@
 			)
 		)
 	)
-	(text "HV INPUTS (owner 2026-11-28): 6 x 0-24 V (30 V abs) sourcing inputs on J11 (JST SH 1.0, pin 1 field GND).\nRs 100k / Rp 33k divider (k = 0.248) into a 74HC14 Schmitt inverter on +3V3: HIGH >= 9.5 V, LOW <= 2.4 V at the pin; inverted (GPIO_ACTIVE_LOW).\nHVIN1..6_N -> U1 P1 GPIO5_IO18, N1 GPIO5_IO22, L1 GPIO5_IO31, N2 GPIO5_IO21, P3 GPIO5_IO20, N4 GPIO5_IO24 (NVCC_CSI = +3V3).\nENET 125 MHz loopback: U1 R2 GPIO_16 (ENET_REF_CLK out) wired directly to ENET_REF_CLK (V22 ENET_TX_CLK), checklist 2-9.2 (no free 0402 site for a 0R near R2); Y4 / R255 stay DNP."
+	(text "HV INPUTS (owner 2026-11-28): 6 x 0-24 V (30 V abs) sourcing inputs on J11 (JST SH 1.0, pin 1 field GND).\nRs 100k / Rp 33k divider (k = 0.248) into a 74HC14 Schmitt inverter on +3V3: HIGH >= 9.5 V, LOW <= 2.4 V at the pin; inverted (GPIO_ACTIVE_LOW).\nB9 2026-11-30: C310..C315 1 nF X7R (C1523) from each HVINn_F node to GND: input filter tau = Rs || Rp x C = 24.8 us (Rs x C = 100 us).\nHVIN1..6_N -> U1 P1 GPIO5_IO18, N1 GPIO5_IO22, L1 GPIO5_IO31, N2 GPIO5_IO21, P3 GPIO5_IO20, N4 GPIO5_IO24 (NVCC_CSI = +3V3).\nENET 125 MHz loopback: U1 R2 GPIO_16 (ENET_REF_CLK out) wired directly to ENET_REF_CLK (V22 ENET_TX_CLK), checklist 2-9.2 (no free 0402 site for a 0R near R2); Y4 / R255 stay DNP."
 		(exclude_from_sim no)
 		(at 38.1 530 0)
 		(effects
@@ -11774,7 +11774,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 165.1 50.8 0)
 			(effects
 				(font
@@ -11801,7 +11801,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25769"
+		(property "LCSC" "C23352"
 			(at 165.1 50.8 0)
 			(effects
 				(font
@@ -14864,7 +14864,7 @@
 				)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "15k"
 			(at 233.68 125.73 0)
 			(effects
 				(font
@@ -14899,7 +14899,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25741"
+		(property "LCSC" "C25756"
 			(at 231.14 124.46 0)
 			(effects
 				(font
@@ -15005,7 +15005,7 @@
 				)
 			)
 		)
-		(property "Value" "13.3k"
+		(property "Value" "2k"
 			(at 248.92 125.73 0)
 			(effects
 				(font
@@ -15040,7 +15040,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C122547"
+		(property "LCSC" "C4109"
 			(at 246.38 124.46 0)
 			(effects
 				(font
@@ -25126,6 +25126,912 @@
 			(project "rex"
 				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/b0a1c0de-0020-4a6e-9d10-000000000020"
 					(reference "#PWR0614")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "HVIN1_F"
+		(at 95.25 501.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ae903569-484c-4a69-9df5-63d79e1c3392")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 95.25 505.46 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "43d20f77-bd16-40fa-afb1-f6d2531340b9")
+		(property "Reference" "C310"
+			(at 97.79 504.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1n"
+			(at 97.79 506.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 95.25 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 95.25 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 95.25 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1523"
+			(at 95.25 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "491a5aa2-1bf9-4fd2-8a54-ed8ba0755ebf")
+		)
+		(pin "2"
+			(uuid "8ee0e799-aec7-4128-936c-ae9f26acd544")
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/b0a1c0de-0020-4a6e-9d10-000000000020"
+					(reference "C310")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 95.25 509.27 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "197ecd1c-1da8-43a0-b382-7d680a311460")
+		(property "Reference" "#PWR05702"
+			(at 97.79 508.0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 97.79 510.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 95.25 509.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 95.25 509.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 95.25 509.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "af70eb76-6b8e-4d25-a17f-30e3c2a776ba")
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/b0a1c0de-0020-4a6e-9d10-000000000020"
+					(reference "#PWR05702")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "HVIN2_F"
+		(at 107.95 501.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e29e979c-3fd0-485f-8daa-afede164a073")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 107.95 505.46 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e9c9aab6-1fe7-469c-8ff6-6cf444cb291e")
+		(property "Reference" "C311"
+			(at 110.49 504.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1n"
+			(at 110.49 506.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 107.95 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 107.95 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 107.95 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1523"
+			(at 107.95 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "22067661-0e77-4ab3-aebc-f2fae93155ac")
+		)
+		(pin "2"
+			(uuid "edd34e54-351e-4afb-9cfe-92dc57fda27f")
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/b0a1c0de-0020-4a6e-9d10-000000000020"
+					(reference "C311")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 107.95 509.27 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "a6847dbf-7108-4bae-969a-5ab3612569ad")
+		(property "Reference" "#PWR05703"
+			(at 110.49 508.0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 110.49 510.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 107.95 509.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 107.95 509.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 107.95 509.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3ea1543c-eec1-477f-8781-d8e6eb9f4f5e")
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/b0a1c0de-0020-4a6e-9d10-000000000020"
+					(reference "#PWR05703")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "HVIN3_F"
+		(at 120.65 501.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7fbc7b23-edaf-41d9-b265-0849b00451b9")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 120.65 505.46 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4be50e4e-eb83-4f90-88d0-62bdb9c08de5")
+		(property "Reference" "C312"
+			(at 123.19 504.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1n"
+			(at 123.19 506.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 120.65 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 120.65 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 120.65 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1523"
+			(at 120.65 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e9a2db7c-0a76-465d-a3f0-1c78cfefd793")
+		)
+		(pin "2"
+			(uuid "129bb1b7-2454-4aaa-9bd5-89ec0f21bff4")
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/b0a1c0de-0020-4a6e-9d10-000000000020"
+					(reference "C312")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 120.65 509.27 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "29f7093b-7ff5-4a45-a496-9f264d9071e8")
+		(property "Reference" "#PWR05704"
+			(at 123.19 508.0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 123.19 510.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 120.65 509.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 120.65 509.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 120.65 509.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9875caef-3814-42c9-a319-b7589aa5a59e")
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/b0a1c0de-0020-4a6e-9d10-000000000020"
+					(reference "#PWR05704")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "HVIN4_F"
+		(at 133.35 501.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e39c2aab-1545-403e-8843-28680fe0b5e2")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 133.35 505.46 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f0c63131-3398-4569-8cbf-ab0ad8069a44")
+		(property "Reference" "C313"
+			(at 135.89 504.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1n"
+			(at 135.89 506.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 133.35 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 133.35 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 133.35 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1523"
+			(at 133.35 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "91846fd9-9405-45e6-b33d-f939eb10815a")
+		)
+		(pin "2"
+			(uuid "0588fd55-b4c4-4807-bd9d-4f60c52a4244")
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/b0a1c0de-0020-4a6e-9d10-000000000020"
+					(reference "C313")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 133.35 509.27 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "a4779533-658f-4b75-844e-37581a11f672")
+		(property "Reference" "#PWR05705"
+			(at 135.89 508.0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 135.89 510.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 133.35 509.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 133.35 509.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 133.35 509.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3291bf34-98ab-42e3-aed5-355f8dbebf01")
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/b0a1c0de-0020-4a6e-9d10-000000000020"
+					(reference "#PWR05705")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "HVIN5_F"
+		(at 146.05 501.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f7cfdb18-33ee-4f66-9472-af8e693c39c6")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 146.05 505.46 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "58991bcc-a7de-4f97-bb30-709e39354c6b")
+		(property "Reference" "C314"
+			(at 148.59 504.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1n"
+			(at 148.59 506.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 146.05 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 146.05 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 146.05 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1523"
+			(at 146.05 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "cecfd61a-dbd3-4d51-a374-e45dbc0d3aa2")
+		)
+		(pin "2"
+			(uuid "32f8880e-d46c-4e39-ad1e-389c32de9c49")
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/b0a1c0de-0020-4a6e-9d10-000000000020"
+					(reference "C314")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 146.05 509.27 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "8d9b64c2-b357-4af8-b7d7-ec1d01338508")
+		(property "Reference" "#PWR05706"
+			(at 148.59 508.0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 148.59 510.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 146.05 509.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 146.05 509.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 146.05 509.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a03b34e3-145b-477f-bdcd-cb3e7948b5fb")
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/b0a1c0de-0020-4a6e-9d10-000000000020"
+					(reference "#PWR05706")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "HVIN6_F"
+		(at 158.75 501.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3342112b-816e-40e5-a532-6e0beb1f802d")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 158.75 505.46 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0050d9c6-ce57-43cc-b270-69ebf84ae78b")
+		(property "Reference" "C315"
+			(at 161.29 504.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1n"
+			(at 161.29 506.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 158.75 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 158.75 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 158.75 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1523"
+			(at 158.75 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "38a29a75-3fa7-44c8-b53a-8e53e77d6e77")
+		)
+		(pin "2"
+			(uuid "410b0f07-8bf8-4b36-be93-07035f88a982")
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/b0a1c0de-0020-4a6e-9d10-000000000020"
+					(reference "C315")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 158.75 509.27 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "bd54f8d5-311a-453b-bdc4-baad5b2cacfe")
+		(property "Reference" "#PWR05707"
+			(at 161.29 508.0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 161.29 510.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 158.75 509.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 158.75 509.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 158.75 509.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ec53a74a-293d-48e0-9d33-56c52a0fe5b1")
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/b0a1c0de-0020-4a6e-9d10-000000000020"
+					(reference "#PWR05707")
 					(unit 1)
 				)
 			)

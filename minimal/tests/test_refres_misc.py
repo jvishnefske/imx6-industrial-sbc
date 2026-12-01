@@ -14,7 +14,7 @@ REXT = {
 
 
 def check_rext(board, iid):
-    """REXT to GND with the Table 2-13 value; NC is allowed only when the interface is unused.
+    """REXT to GND with the Table 2-13 value; NC (or any value to GND) is allowed only when the interface is unused.
     Tolerance (1%) is not recorded in the schematic and is not checked."""
     pad, ohm, sig = REXT[iid]
     p = board.u1_pin(pad)
@@ -23,6 +23,11 @@ def check_rext(board, iid):
         assert not used, f'{pad} NC but interface used ({[q.func for q in used]})'
         return
     pulls = board.pulls(p.net)
+    if not used:
+        # interface unused: NC is allowed, so any value to GND is too (owner B9 2026-11-30: SATA_REXT / HDMI_REF
+        # resistors re-valued to the nearest JLC basic part, 200R / 1k5, because the PHYs are unused)
+        assert all(d == 'down' for _, _, d in pulls), f'{pad} (unused interface): {board.describe(p.net)}'
+        return
     assert [(c.val, d) for c, _, d in pulls] == [(ohm, 'down')], f'{pad} (want {ohm:g} ohm to GND): ' \
                                                                 f'{board.describe(p.net)}'
 

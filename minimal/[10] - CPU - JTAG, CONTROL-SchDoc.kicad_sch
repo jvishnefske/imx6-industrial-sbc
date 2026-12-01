@@ -18947,7 +18947,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "2M2"
+		(property "Value" "2M"
 			(at 114.3 187.96 0)
 			(effects
 				(font
@@ -18956,7 +18956,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 112.776 186.944 0)
 			(effects
 				(font
@@ -18965,7 +18965,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C11490"
+		(property "LCSC" "C22976"
 			(at 112.776 186.944 0)
 			(effects
 				(font
