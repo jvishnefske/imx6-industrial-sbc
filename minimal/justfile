@@ -21,9 +21,13 @@ gerbers:
 bom:
     python3 fab/make_bom.py
 
-# JLC pick-and-place -> fab/rex-cpl-jlc.csv
-cpl:
+# JLC pick-and-place, rotation/origin corrected to JLC's footprints -> fab/rex-cpl-jlc.csv, fab/rex-cpl-corrections.txt
+cpl: bom
     python3 fab/make_cpl.py rex.kicad_pcb
+
+# download JLC's (EasyEDA) footprint of every BOM part (network; cached in fab/easyeda_ref/lcsc)
+fetch-jlc-footprints: bom
+    python3 fab/fetch_easyeda.py
 
 # KiCad DRC with zones refilled (on a temp copy; the board file is not changed)
 drc:
