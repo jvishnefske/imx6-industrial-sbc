@@ -31,7 +31,7 @@ Test: `minimal/tests/test_bom.py` (field present + schematic = board + JLC parts
 | C239, C240 | 100n/50V | C307331 | CL05B104KB54PNC | basic | 20517654 | 2 | OK |  |
 | C244, C245, C243, C247 | 4u7 | C23733 | CL05A475MP5NRNC | basic | 4978242 | 4 | OK |  |
 | C250 | 1uF/50V | C15849 | CL10A105KB8NNNC | basic | 16825872 | 1 | OK |  |
-| C251, C252, C255, C261 | 10uF/25V | C15850 | CL21A106KAYNNNE | basic | 9176767 | 4 | OK |  |
+| C251, C252, C255, C261 | 10uF/50V | C440198 | GRM21BR61H106KE43L | basic | 1268219 | 4 | OK | B11 owner 2026-12-01: 50 V X5R (+VIN abs max margin; C261 USB host VBUS shares the line) |
 | C253, C256 | 100nF/50V | C14663 | CC0603KRX7R9BB104 | basic | 43410794 | 2 | OK |  |
 | C254, C260, C262, C265 | 100nF | C1525 | CL05B104KO5NNNC | basic | 27444849 | 4 | OK | 16V X7R; used on boot caps / 5V - OK |
 | C257, C258 | 22uF/25V | C45783 | CL21A226MAQNNNE | basic | 4287819 | 2 | OK |  |
@@ -122,7 +122,8 @@ Test: `minimal/tests/test_bom.py` (field present + schematic = board + JLC parts
 ## Decisions taken in B4 / open for the owner
 
 - R256 0R1 0402: C724023 YAGEO RL0402FR-070R1L (100 mohm 1 % 62.5 mW, extended; no JLC basic 0R1 0402 exists). Alternatives C2088598 (ERJ-2BWFR100X, 250 mW), C1883533.
-- C15850 verified: Samsung CL21A106KAYNNNE 10 uF 25 V X5R 0805, basic (C151 and C251/C252/C255/C261 keep it).
+- C15850 verified: Samsung CL21A106KAYNNNE 10 uF 25 V X5R 0805, basic (C151 only since B11).
+- C440198 verified 2026-12-01: Murata GRM21BR61H106KE43L 10 uF 50 V X5R 0805, basic, stock 1268219 (C251/C252/C255 on +VIN, C261 on USB_HOST_VBUS; B11).
 - Y2: C32346 (Epson FC-135 3.2x1.5) did not fit rex:CRYSTAL; footprint changed to Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm in B1e (schematic + board).
 - Y1: the old BOM number C5188899 is an active 4-pin oscillator (wrong part); set C179634 ABM7-24.000MHZ-D2Y-T (6035 2-pad, 18 pF CL): footprint rex:CRYSTAL and load caps C83/C84 to confirm.
 - U6: value TPS3808DBV is not orderable; set C24584 TPS3808G09DBVR (0.84 V threshold: reset at ~1.26 V on +1V5_DDR with R59/R67). Owner: confirm threshold, then change Value.

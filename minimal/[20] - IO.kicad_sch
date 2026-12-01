@@ -12561,7 +12561,7 @@
 				)
 			)
 		)
-		(property "Value" "10uF/25V"
+		(property "Value" "10uF/50V"
 			(at 220.98 52.07 0)
 			(effects
 				(font
@@ -12596,7 +12596,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C440198"
 			(at 218.44 50.8 0)
 			(effects
 				(font
@@ -12767,7 +12767,7 @@
 				)
 			)
 		)
-		(property "Value" "10uF/25V"
+		(property "Value" "10uF/50V"
 			(at 236.22 52.07 0)
 			(effects
 				(font
@@ -12802,7 +12802,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C440198"
 			(at 233.68 50.8 0)
 			(effects
 				(font
@@ -14273,7 +14273,7 @@
 				)
 			)
 		)
-		(property "Value" "10uF/25V"
+		(property "Value" "10uF/50V"
 			(at 172.72 125.73 0)
 			(effects
 				(font
@@ -14308,7 +14308,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C440198"
 			(at 170.18 124.46 0)
 			(effects
 				(font
@@ -16633,7 +16633,7 @@
 				)
 			)
 		)
-		(property "Value" "10uF/25V"
+		(property "Value" "10uF/50V"
 			(at 228.6 171.45 0)
 			(effects
 				(font
@@ -16668,7 +16668,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C440198"
 			(at 226.06 170.18 0)
 			(effects
 				(font

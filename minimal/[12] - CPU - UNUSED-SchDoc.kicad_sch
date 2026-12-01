@@ -12057,10 +12057,6 @@
 		(uuid "1a274b40-d154-490f-b8e0-0a9347c878e2")
 	)
 	(no_connect
-		(at 452.12 135.89)
-		(uuid "0071b280-eea0-4e0d-8397-ee89a5a383d0")
-	)
-	(no_connect
 		(at 452.12 115.57)
 		(uuid "02be2486-0e99-47c7-8cc5-d22b29e4c658")
 	)
@@ -12072,10 +12068,6 @@
 	(no_connect
 		(at 170.18 331.47)
 		(uuid "0ab1fc1b-2076-4908-9bc3-42d87d61bef3")
-	)
-	(no_connect
-		(at 452.12 158.75)
-		(uuid "0e3ff5cb-56e4-4295-9e9d-7405c3857794")
 	)
 	(no_connect
 		(at 452.12 326.39)
@@ -12225,10 +12217,6 @@
 	(no_connect
 		(at 452.12 171.45)
 		(uuid "61c7e8f0-7a77-4d01-93b5-6fcde0725ee0")
-	)
-	(no_connect
-		(at 452.12 166.37)
-		(uuid "64490b60-dd0c-47b2-9a2b-707363d45375")
 	)
 	
 	(no_connect
@@ -12384,10 +12372,6 @@
 		(uuid "e34afdd3-3fa5-475b-820c-15502ec735df")
 	)
 	
-	(no_connect
-		(at 452.12 133.35)
-		(uuid "e71909db-5df4-433c-b4bc-e43d7dc7148f")
-	)
 	(no_connect
 		(at 452.12 273.05)
 		(uuid "e84256d9-164d-4a29-9b2c-41596e3e11a8")
@@ -14346,6 +14330,90 @@
 					(reference "U1")
 					(unit 15)
 				)
+			)
+		)
+	)
+	(global_label "UART4_CTS_B"
+		(shape bidirectional)
+		(at 452.12 135.89 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ce5f35ec-2cd9-481c-9206-f6fc9ae8d8df")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 452.12 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "UART4_RTS_B"
+		(shape bidirectional)
+		(at 452.12 133.35 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8dceb8d1-4db9-4dde-b608-2776c6a64879")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 452.12 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "UART4_RXD"
+		(shape bidirectional)
+		(at 452.12 158.75 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1f885284-4820-43f0-b45d-1147019b3bcd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 452.12 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "UART4_TXD"
+		(shape bidirectional)
+		(at 452.12 166.37 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b6fb1d32-a7c9-42e1-b9a6-7d2c079cfe0f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 452.12 166.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 	)
