@@ -144,7 +144,7 @@
 		)
 		(uuid "3816fadf-5669-45c7-872b-7b58f659d52d")
 	)
-	(text "Input Voltage: 7~24V (DC)"
+	(text "Input Voltage: 12 V (USB-PD, CH224A) only"
 		(exclude_from_sim no)
 		(at 17.78 60.7822 0)
 		(effects

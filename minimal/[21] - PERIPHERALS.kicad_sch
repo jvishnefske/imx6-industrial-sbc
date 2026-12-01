@@ -8831,7 +8831,7 @@
 				)
 			)
 		)
-		(property "Value" "680R"
+		(property "Value" "510R"
 			(at 231.14 97.79 0)
 			(effects
 				(font
@@ -8866,7 +8866,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25130"
+		(property "LCSC" "C25123"
 			(at 228.6 96.52 0)
 			(effects
 				(font
@@ -8981,7 +8981,7 @@
 				)
 			)
 		)
-		(property "Value" "680R"
+		(property "Value" "510R"
 			(at 281.94 97.79 0)
 			(effects
 				(font
@@ -9016,7 +9016,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25130"
+		(property "LCSC" "C25123"
 			(at 279.4 96.52 0)
 			(effects
 				(font
@@ -9207,7 +9207,7 @@
 				)
 			)
 		)
-		(property "Value" "SM712"
+		(property "Value" "PSM712-LF-T7"
 			(at 393.7 95.25 0)
 			(effects
 				(font
@@ -9242,7 +9242,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C521963"
+		(property "LCSC" "C32677"
 			(at 391.16 93.98 0)
 			(effects
 				(font
@@ -9538,7 +9538,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C29266"
+		(property "LCSC" "C52923"
 			(at 497.84 162.56 0)
 			(effects
 				(font

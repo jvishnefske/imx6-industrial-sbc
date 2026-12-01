@@ -5086,7 +5086,7 @@
 		)
 		(uuid "82c92c32-73e7-4167-8133-553567b0cb2d")
 	)
-	(text "DESIGN NOTE:  Input voltage range (VIN) is: from +6 to +24V (DC)"
+	(text "DESIGN NOTE:  +VIN = 12 V only (U14 CH224A 12 V USB-PD request). The TPS5430 +1V375 rail requires Vin <= ~13.7 V (min on-time, sheet [15])."
 		(exclude_from_sim no)
 		(at 153.67 74.93 0)
 		(effects

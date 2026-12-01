@@ -25295,7 +25295,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "RB751V-40-TP"
+		(property "Value" "1N5819WS"
 			(at 256.54 311.15 90)
 			(effects
 				(font
@@ -25304,7 +25304,7 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C131730"
+		(property "LCSC" "C191023"
 			(at 256.54 311.15 0)
 			(effects
 				(font

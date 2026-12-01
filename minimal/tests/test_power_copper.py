@@ -55,27 +55,26 @@ WORKERS = 6
 # src / clusters: pad specs 'REF' (all pads of REF on the net), 'REF.PAD', '=VALUE' (every footprint of that value).
 P33, P1375, P25, P15 = '/PWR 3V3, 1V375/', '/PWR 3V3, 1V375/', '/PWR 2V5, 1V5-SchDoc/', '/PWR 2V5, 1V5-SchDoc/'
 RAILS = {
+    # B8b (2026-11-30): 4 x TPS5430 (3 A each). Branch = worst-case input current P_out / eta / 11.4 V (eta: 0.85 3V3,
+    # 0.80 2V5, 0.72 1V5, 0.70 1V375 - non-synchronous, Schottky drop); U16 1.1 A as before.
     '+VIN': dict(net='+VIN', rated_A=5.0, src=['J4'],
-                 clusters={'converters (Q3/Q4/Q6/Q7 drains, U11/U12/U13/U16)':
-                           ['Q3.8', 'Q4.8', 'Q6.8', 'Q7.8', 'U11', 'U12', 'U13', 'U16'],
-                           # branches (a union sink hides a narrow branch): worst-case input current per converter,
-                           # P_out / 0.85 / 11.4 V (dru header): U11 16.5 + 7.98 W, U13 12.5 + 7.5 W, U16 10 W
-                           'U11 branch (Q3/Q4 drains, 2.6 A)': ['Q3.8', 'Q4.8', 'U11'],
-                           'U13 branch (Q6/Q7 drains, 2.1 A)': ['Q6.8', 'Q7.8', 'U13'],
+                 clusters={'converters (U11/U13/U24/U25 TPS5430, U12, U16)': ['U11', 'U13', 'U24', 'U25', 'U12', 'U16'],
+                           'U11 branch (+3V3, 1.0 A)': ['U11'], 'U24 branch (+1V375, 0.52 A)': ['U24'],
+                           'U13 branch (+2V5, 0.82 A)': ['U13'], 'U25 branch (+1V5_DDR, 0.55 A)': ['U25'],
                            'U16 branch (+5V buck, 1.1 A)': ['U16']},
-                 cluster_A={'U11 branch (Q3/Q4 drains, 2.6 A)': 2.6, 'U13 branch (Q6/Q7 drains, 2.1 A)': 2.1,
-                            'U16 branch (+5V buck, 1.1 A)': 1.1}),
-    '+3V3': dict(net='+3V3', rated_A=5.0, src=['L1.1'], clusters={'U1 + 0R branches': ['U1', '=0R'],
+                 cluster_A={'U11 branch (+3V3, 1.0 A)': 1.0, 'U24 branch (+1V375, 0.52 A)': 0.52, 'U13 branch (+2V5, 0.82 A)': 0.82,
+                            'U25 branch (+1V5_DDR, 0.55 A)': 0.55, 'U16 branch (+5V buck, 1.1 A)': 1.1}),
+    '+3V3': dict(net='+3V3', rated_A=3.0, src=['L1.1'], clusters={'U1 + 0R branches': ['U1', '=0R'],
                                                                  'ETH branch (FB7, U8 HV_SWR / DVDDIO, U22 LDO; 1 A)': ['FB7', 'U8', 'U22']},
                  cluster_A={'ETH branch (FB7, U8 HV_SWR / DVDDIO, U22 LDO; 1 A)': 1.0}),
-    '+1V375': dict(net='+1V375', rated_A=5.8, src=['L2.2'],
+    '+1V375': dict(net='+1V375', rated_A=3.0, src=['L2.2'],
                    clusters={'U1 VDDARM': ['U1'], 'FB2 (VDDSOC_IN, 2.5 A)': ['FB2']}, cluster_A={'FB2 (VDDSOC_IN, 2.5 A)': 2.5}),
-    '+2V5': dict(net='+2V5', rated_A=5.0, src=['L4.1'], clusters={'0R branches + Y4': ['=0R', 'Y4']}),
-    '+1V5_DDR': dict(net='+1V5_DDR', rated_A=5.0, src=['L5.2'], clusters={'U1 + U2': ['U1', 'U2']}),
-    'PHASE1_3V3': dict(net=P33 + 'PHASE1_3V3', rated_A=5.0, src=['Q3.5', 'Q3.6', 'Q3.7'], clusters={'L1': ['L1.2']}),
-    'PHASE2_1V375': dict(net=P1375 + 'PHASE2_1V375', rated_A=5.8, src=['Q4.5', 'Q4.6', 'Q4.7'], clusters={'L2': ['L2.1']}),
-    'PHASE1_2V5': dict(net=P25 + 'PHASE1_2V5', rated_A=5.0, src=['Q6.5', 'Q6.6', 'Q6.7'], clusters={'L4': ['L4.2']}),
-    'PHASE2_1V5': dict(net=P15 + 'PHASE2_1V5', rated_A=5.0, src=['Q7.5', 'Q7.6', 'Q7.7'], clusters={'L5': ['L5.1']}),
+    '+2V5': dict(net='+2V5', rated_A=3.0, src=['L4.1'], clusters={'0R branches + Y4': ['=0R', 'Y4']}),
+    '+1V5_DDR': dict(net='+1V5_DDR', rated_A=3.0, src=['L5.2'], clusters={'U1 + U2': ['U1', 'U2']}),
+    'PHASE1_3V3': dict(net=P33 + 'PHASE1_3V3', rated_A=3.0, src=['U11.8'], clusters={'L1 + D6': ['L1.2', 'D6.1']}),
+    'PHASE2_1V375': dict(net=P1375 + 'PHASE2_1V375', rated_A=3.0, src=['U24.8'], clusters={'L2 + D7': ['L2.1', 'D7.1']}),
+    'PHASE1_2V5': dict(net=P25 + 'PHASE1_2V5', rated_A=3.0, src=['U13.8'], clusters={'L4 + D8': ['L4.2', 'D8.1']}),
+    'PHASE2_1V5': dict(net=P15 + 'PHASE2_1V5', rated_A=3.0, src=['U25.8'], clusters={'L5 + D9': ['L5.1', 'D9.1']}),
     '+5V_USB_VBUS': dict(net='+5V_USB_VBUS', rated_A=2.0, src=['L6.2'], clusters={'U17 + U1 + ESD': ['U17', 'U1', 'U15', 'U18']}),
     'BUCK5_SW': dict(net='/IO/BUCK5_SW', rated_A=2.0, src=['U16.2'], clusters={'L6': ['L6.1']}),
     'USB_HOST_VBUS': dict(net='/IO/USB_HOST_VBUS', rated_A=1.0, src=['U17.1'], clusters={'J5': ['J5']}),
@@ -87,12 +86,6 @@ RAILS = {
     '+2V5_ETH_IO': dict(net='+2V5_ETH_IO', rated_A=0.3, src=['U22.2'], clusters={'U8': ['U8']}),
     '+3V0_ALWAYS': dict(net='+3V0_ALWAYS', rated_A=0.5, src=['L3.2'], clusters={'U1 + U6': ['U1', 'U6']}),
     'SW_3V0_SNVS': dict(net=P33 + 'SW_3V0_SNVS', rated_A=0.5, src=['U12.9'], clusters={'L3': ['L3.1']}),
-    '+5V_LDO1': dict(net='+5V_LDO1', rated_A=0.1, src=['U11.7'], clusters={'R116 (-> PVCC1)': ['R116']}),
-    '+5V_LDO2': dict(net='+5V_LDO2', rated_A=0.1, src=['U13.7'], clusters={'R140 (-> PVCC2)': ['R140']}),
-    '+5V_PVCC1': dict(net='+5V_PVCC1', rated_A=0.1, src=['R116'], clusters={'U11 + R118': ['U11', 'R118']}),
-    '+5V_PVCC2': dict(net='+5V_PVCC2', rated_A=0.1, src=['R140'], clusters={'U13 + R142': ['U13', 'R142']}),
-    '+5V_VCC1': dict(net='+5V_VCC1', rated_A=0.1, src=['R118'], clusters={'U11': ['U11']}),
-    '+5V_VCC2': dict(net='+5V_VCC2', rated_A=0.1, src=['R142'], clusters={'U13': ['U13']}),
 }
 for _r in RAILS.values():
     _r.setdefault('realistic_A', _r['rated_A'])

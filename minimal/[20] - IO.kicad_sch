@@ -13532,7 +13532,7 @@
 				)
 			)
 		)
-		(property "Value" "511k"
+		(property "Value" "200k"
 			(at 111.76 125.73 0)
 			(effects
 				(font
@@ -13567,7 +13567,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C64042"
+		(property "LCSC" "C25764"
 			(at 109.22 124.46 0)
 			(effects
 				(font
@@ -13682,7 +13682,7 @@
 				)
 			)
 		)
-		(property "Value" "105k"
+		(property "Value" "51k"
 			(at 127 125.73 0)
 			(effects
 				(font
@@ -13717,7 +13717,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25742"
+		(property "LCSC" "C25794"
 			(at 124.46 124.46 0)
 			(effects
 				(font
@@ -15538,7 +15538,7 @@
 				)
 			)
 		)
-		(property "Value" "56k"
+		(property "Value" "51k"
 			(at 96.52 171.45 0)
 			(effects
 				(font
@@ -15573,7 +15573,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25796"
+		(property "LCSC" "C25794"
 			(at 93.98 170.18 0)
 			(effects
 				(font
@@ -15688,7 +15688,7 @@
 				)
 			)
 		)
-		(property "Value" "56k"
+		(property "Value" "51k"
 			(at 111.76 171.45 0)
 			(effects
 				(font
@@ -15723,7 +15723,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25796"
+		(property "LCSC" "C25794"
 			(at 109.22 170.18 0)
 			(effects
 				(font

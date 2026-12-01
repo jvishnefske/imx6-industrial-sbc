@@ -29,14 +29,11 @@
 #      rounded up to 0.01 mm, never below the board minimum 0.05 mm.
 #    Max currents (source):
 #      +VIN            5.0 A  USB PD maximum contract current (J4 USB-C + U14 CH224A 12 V sink, 5 A needs an
-#                             e-marked cable). The converters' worst-case draw is higher: (16.5+7.98+12.5+7.5+1.5
-#                             +10 W) / 0.85 / 11.4 V = 5.8 A, so the input source (5 A) is the binding limit.
-#      +3V3            5.0 A  U11 ISL6236A ch1 (Q3 SI4816BDY, L1 4.7 uH), schematic p15 note "+3.3V / max 5A".
-#      +1V375          5.8 A  U11 ISL6236A ch2 (Q4, L2 3.3 uH), schematic p15 note "+1.375V / max 5.8A".
-#      +2V5            5.0 A  U13 ISL6236A ch1 (Q6, L4), schematic p16 note "+2.5V / max 5A".
-#      +1V5_DDR        5.0 A  U13 ISL6236A ch2 (Q7, L5), schematic p16 note "+1.5V / max 5A".
-#      PHASE1_3V3 5.0 A, PHASE2_1V375 5.8 A, PHASE1_2V5 5.0 A, PHASE2_1V5 5.0 A: switch nodes carry the
-#                             inductor (= output) current of their channel.
+#                             e-marked cable). Converters' worst case (B8b, 4 x TPS5430 at 3 A): (9.9+4.1+7.5+4.5 W +
+#                             1.5 W 3V0 + 10 W 5V USB) / 0.85 / 11.4 V = 3.8 A < 5 A: the 5 A source rating stays binding.
+#      +3V3, +1V375, +2V5, +1V5_DDR 3.0 A  (B8b 2026-11-30) one TI TPS5430DDAR each (3 A continuous, SLVS632L; owner
+#                             '3 A is sufficient'); L1/L2/L4/L5 SHOU HAN CYA0630-100M 10 uH (Isat 5.5 A, Idc 4 A).
+#      PHASE1_3V3, PHASE2_1V375, PHASE1_2V5, PHASE2_1V5 3.0 A: switch nodes carry the inductor (= output) current.
 #      +5V_USB_VBUS, BUCK5_SW 2.0 A  U16 TPS54202 (2 A continuous, TI datasheet SLVSDE3).
 #      /IO/USB_HOST_VBUS 1.0 A  U17 AP2171W (1 A continuous power switch, Diodes Inc. datasheet).
 #      +1V375_VDDSOC_IN 2.5 A  FB2 "220R, 2.5A" (series element rating < 5.8 A source).
@@ -44,7 +41,6 @@
 #                             + PLLVDDL 234 mA (internal 1.1 V SWR, LX -> L7 2.2 uH), AVDDH + DVDDIO 128 mA; ~2x load.
 #      +2V5_ETH_IO     0.3 A  U22 XC6206P252MR LDO (300 mA; RTL DVDDIO_1 34 mA at 2.5 V).
 #      +3V0_ALWAYS, SW_3V0_SNVS 0.5 A  U12 TPS62175 (500 mA, TI SLVSAT5), schematic note "max 500mA".
-#      +5V_LDO1/2, +5V_VCC1/2, +5V_PVCC1/2 0.1 A  ISL6236A internal LDO5 (100 mA).
 #    Not width-ruled (not fed at a converter rating): the i.MX6 internal-LDO outputs (VDDARM/VDDSOC/VDDPU/
 #    VDD_SNVS caps, VDDHIGH, VDDUSB, PLL_OUT), the 0R branch rails to single U1 supply groups (NVCC_*, HDMI_*,
 #    PCIE_*, SATA_*, LVDS_2V5), VREFs and +DDR_VREF (load-limited, mA). GND is not width-ruled: it is a solid
@@ -73,25 +69,25 @@
   (condition "A.NetName == '+*' || A.NetName == '*/+*' || A.NetName == '*PHASE*' || A.NetName == '*/SW_3V0_SNVS' || A.NetName == '/IO/BUCK5_SW' || A.NetName == '/IO/USB_HOST_VBUS' || A.NetName == '/ETHERNET_PHY/SWR_LX'")
   (constraint disallow track zone))
 
-# --- 5.8 A
-(rule "pwr_5A8_outer"
-  (layer outer)
-  (condition "(A.NetName == '+1V375' || A.NetName == '/PWR 3V3, 1V375/PHASE2_1V375') && !A.intersectsCourtyard('*')")
-  (constraint track_width (min 3.40mm)))
-(rule "pwr_5A8_inner"
-  (layer inner)
-  (condition "(A.NetName == '+1V375' || A.NetName == '/PWR 3V3, 1V375/PHASE2_1V375') && !A.intersectsCourtyard('*')")
-  (constraint track_width (min 17.66mm)))
-
 # --- 5.0 A
 (rule "pwr_5A0_outer"
   (layer outer)
-  (condition "(A.NetName == '+VIN' || A.NetName == '+3V3' || A.NetName == '+2V5' || A.NetName == '+1V5_DDR' || A.NetName == '/PWR 3V3, 1V375/PHASE1_3V3' || A.NetName == '/PWR 2V5, 1V5-SchDoc/PHASE1_2V5' || A.NetName == '/PWR 2V5, 1V5-SchDoc/PHASE2_1V5') && !A.intersectsCourtyard('*')")
+  (condition "(A.NetName == '+VIN') && !A.intersectsCourtyard('*')")
   (constraint track_width (min 2.77mm)))
 (rule "pwr_5A0_inner"
   (layer inner)
-  (condition "(A.NetName == '+VIN' || A.NetName == '+3V3' || A.NetName == '+2V5' || A.NetName == '+1V5_DDR' || A.NetName == '/PWR 3V3, 1V375/PHASE1_3V3' || A.NetName == '/PWR 2V5, 1V5-SchDoc/PHASE1_2V5' || A.NetName == '/PWR 2V5, 1V5-SchDoc/PHASE2_1V5') && !A.intersectsCourtyard('*')")
+  (condition "(A.NetName == '+VIN') && !A.intersectsCourtyard('*')")
   (constraint track_width (min 14.39mm)))
+
+# --- 3.0 A
+(rule "pwr_3A0_outer"
+  (layer outer)
+  (condition "(A.NetName == '+3V3' || A.NetName == '+1V375' || A.NetName == '+2V5' || A.NetName == '+1V5_DDR' || A.NetName == '/PWR 3V3, 1V375/PHASE1_3V3' || A.NetName == '/PWR 3V3, 1V375/PHASE2_1V375' || A.NetName == '/PWR 2V5, 1V5-SchDoc/PHASE1_2V5' || A.NetName == '/PWR 2V5, 1V5-SchDoc/PHASE2_1V5') && !A.intersectsCourtyard('*')")
+  (constraint track_width (min 1.37mm)))
+(rule "pwr_3A0_inner"
+  (layer inner)
+  (condition "(A.NetName == '+3V3' || A.NetName == '+1V375' || A.NetName == '+2V5' || A.NetName == '+1V5_DDR' || A.NetName == '/PWR 3V3, 1V375/PHASE1_3V3' || A.NetName == '/PWR 3V3, 1V375/PHASE2_1V375' || A.NetName == '/PWR 2V5, 1V5-SchDoc/PHASE1_2V5' || A.NetName == '/PWR 2V5, 1V5-SchDoc/PHASE2_1V5') && !A.intersectsCourtyard('*')")
+  (constraint track_width (min 7.12mm)))
 
 # --- 2.5 A
 (rule "pwr_2A5_outer"
@@ -152,10 +148,4 @@
   (layer inner)
   (condition "(A.NetName == '+3V0_ALWAYS' || A.NetName == '/PWR 3V3, 1V375/SW_3V0_SNVS') && !A.intersectsCourtyard('*')")
   (constraint track_width (min 0.61mm)))
-
-# --- 0.1 A
-(rule "pwr_0A1_inner"
-  (layer inner)
-  (condition "(A.NetName == '+5V_LDO1' || A.NetName == '+5V_LDO2' || A.NetName == '+5V_VCC1' || A.NetName == '+5V_VCC2' || A.NetName == '+5V_PVCC1' || A.NetName == '+5V_PVCC2') && !A.intersectsCourtyard('*')")
-  (constraint track_width (min 0.07mm)))
 
