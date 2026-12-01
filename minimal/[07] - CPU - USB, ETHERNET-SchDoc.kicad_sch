@@ -24868,12 +24868,6 @@
 		(uuid "ea3e4430-b1db-461e-a710-afa651319616")
 	)
 	(junction
-		(at 218.44 184.15)
-		(diameter 1.016)
-		(color 0 0 0 0)
-		(uuid "2b0a8faa-e1a0-48d7-8044-9f989c47911b")
-	)
-	(junction
 		(at 302.26 285.75)
 		(diameter 1.016)
 		(color 0 0 0 0)
@@ -25328,16 +25322,6 @@
 			(type solid)
 		)
 		(uuid "8730b676-1700-4faf-a7bd-20cc10f2f0ca")
-	)
-	(wire
-		(pts
-			(xy 172.72 184.15) (xy 218.44 184.15)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(uuid "87fbcac5-3838-4c90-b154-e26d0ea9da47")
 	)
 	(polyline
 		(pts
@@ -26879,6 +26863,178 @@
 			)
 		)
 	)
+	(label "RGMII_INT_R"
+		(at 172.72 184.15 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "30aabd83-2b5e-4876-a7d6-c58761eb34e9")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 160.02 195.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bd516de2-3f7d-4803-8ac8-c646070bc12a")
+		(property "Reference" "R89"
+			(at 162.56 194.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3.3k"
+			(at 162.56 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 160.02 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 160.02 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25890"
+			(at 160.02 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "495e2be2-0bb5-4748-9eda-527c62de5405")
+		)
+		(pin "2"
+			(uuid "060d9d14-58fa-4f27-a798-49579331a041")
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/6e91bc87-847d-42cc-b618-d1e8483e9f58"
+					(reference "R89")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "RGMII_INT_R"
+		(at 160.02 191.77 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "247151e5-1e88-4a2a-96d6-49c3a759f5fd")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 160.02 199.39 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "ed7993fd-b623-4aea-a862-64f9d90e5635")
+		(property "Reference" "#PWR05701"
+			(at 162.56 198.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 162.56 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 160.02 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 160.02 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "60b3abbd-d4c2-4178-b659-6d6dc696c61c")
+		)
+		(instances
+			(project "rex"
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/6e91bc87-847d-42cc-b618-d1e8483e9f58"
+					(reference "#PWR05701")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "B8a 2026-11-30: RTL8363NB INTERRUPT is 3.3 V (AVDDH): R88 1.0k / R89 3.3k -> 2.53 V into W22 / V21 (NVCC_ENET 2.5 V)"
+		(exclude_from_sim no)
+		(at 120 205 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "4bc6112c-0a44-4471-886c-9ac0ccadef82")
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 307.34 266.7 180)
@@ -27291,7 +27447,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "0R"
+		(property "Value" "1k"
 			(at 216.535 179.705 90)
 			(effects
 				(font
@@ -27309,7 +27465,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C17168"
+		(property "LCSC" "C11702"
 			(at 209.55 179.07 0)
 			(effects
 				(font

@@ -13756,7 +13756,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "rex:+1V2_ETH"
+		(symbol "rex:+1V1_ETH"
 			(power)
 			(pin_names
 				(offset 0)
@@ -13773,7 +13773,7 @@
 					(hide yes)
 				)
 			)
-			(property "Value" "+1V2_ETH"
+			(property "Value" "+1V1_ETH"
 				(at 0 3.556 0)
 				(effects
 					(font
@@ -13808,7 +13808,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "+1V2_ETH_0_1"
+			(symbol "+1V1_ETH_0_1"
 				(polyline
 					(pts
 						(xy -0.762 1.27) (xy 0 2.54)
@@ -13846,12 +13846,12 @@
 					)
 				)
 			)
-			(symbol "+1V2_ETH_1_1"
+			(symbol "+1V1_ETH_1_1"
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
 					(hide yes)
-					(name "+1V2_ETH"
+					(name "+1V1_ETH"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -31149,7 +31149,7 @@
 		)
 	)
 	(symbol
-		(lib_id "rex:+1V2_ETH")
+		(lib_id "rex:+1V1_ETH")
 		(at 383.54 215.9 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -31166,7 +31166,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+1V2_ETH"
+		(property "Value" "+1V1_ETH"
 			(at 384.81 210.82 0)
 			(effects
 				(font

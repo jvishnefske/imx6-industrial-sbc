@@ -1,12 +1,12 @@
-"""RGMII routed length matching, i.MX6 ENET (U1) <-> Ethernet switch / PHY (KSZ9893 on this board).
+"""RGMII routed length matching, i.MX6 ENET (U1) <-> Ethernet switch / PHY (RTL8363NB-VB on this board since B8a 2026-11-30).
 
 RGMII is source synchronous: each direction has its own clock (TXC from the MAC, RXC from the PHY) and the data /
 control lines (TD[3:0] + TX_CTL, RD[3:0] + RX_CTL) are sampled on both clock edges. The skew budget between clock and
 data of one direction is set by the RGMII v2.0 specification (HP, 2002): at the transmitter TskewT = -500..+500 ps
 (data to clock), at the receiver TskewR = 1.0..2.6 ns, the 1.5-2 ns clock delay coming either from the PCB (long clock
 trace, RGMII v1.3) or from an internal delay (RGMII-ID, v2.0). On this board the delay is internal: the i.MX6 ENET
-has no RGMII internal delay, so both directions are delayed in the KSZ9893 (port 3 XMII Port Control 1: RGMII
-ingress / egress internal delay, set by the driver / strap), and the PCB only has to keep clock and data together.
+has no RGMII internal delay, so both directions are delayed in the RTL8363NB-VB (extension port 1 RGMII TX / RX clock
+delay registers, set by the realtek-smi driver: phy-mode rgmii-id), and the PCB only has to keep clock and data together.
 PCB rule tested (design target): every data / control line within +-50 mil (1.27 mm) of its own clock,
 i.e. |L(data) - L(clock)| <= 50 mil (about +-8 ps on FR-4 stripline, small against the +-500 ps TskewT budget).
 The IMX6DQ6SDLHDG has no RGMII length rule (only: do not cross reference-plane gaps), so the target is ours.
@@ -91,7 +91,7 @@ def _fmt(r, f):
 @pytest.mark.parametrize('grp', list(GROUPS), ids=lambda g: g)
 def test_rgmii_len_match(rgmii, grp):
     """RGMII v2.0 source-synchronous skew: TD[3:0] + TX_CTL to TXC, RD[3:0] + RX_CTL to RXC, each within +-50 mil
-    of its clock (clock delay internal: KSZ9893 RGMII-ID)."""
+    of its clock (clock delay internal: RTL8363NB RGMII delay registers)."""
     clk, data = GROUPS[grp]
     present = [f for f in [clk] + data if f in rgmii.sig]
     if clk not in rgmii.sig:

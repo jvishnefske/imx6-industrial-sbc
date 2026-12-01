@@ -101,7 +101,7 @@
 		)
 		(uuid "29ed86ea-e647-411a-951d-3300fd4d8ef0")
 	)
-	(text "+1V2_ETH"
+	(text "+1V1_ETH"
 		(exclude_from_sim no)
 		(at 93.98 226.949 0)
 		(effects

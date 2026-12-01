@@ -6,7 +6,8 @@ import pytest
 item = pytest.mark.checklist
 
 # 7-bit addresses of on-board I2C slaves (from their data sheets); extend when parts are added
-I2C_ADDR = {'KSZ9893': [0x5F]}
+I2C_ADDR = {'KSZ9893': [0x5F], 'AT24C256': [0x50],   # A2..A0 = 000
+            'RTL8363': []}   # B8a: Realtek SMI on the I2C1 pads (not an I2C slave); EEPROM master only during autoload
 
 
 def i2c_buses(board):
