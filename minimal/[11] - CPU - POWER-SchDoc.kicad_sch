@@ -23800,7 +23800,7 @@
 				
 			)
 		)
-		(property "Value" "0R1"
+		(property "Value" "0R"
 			(at 393.7 184.15 0)
 			(effects
 				(font
@@ -23818,7 +23818,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C724023"
+		(property "LCSC" "C17168"
 			(at 393.7 181.61 0)
 			(effects
 				(font
@@ -36602,5 +36602,16 @@
 				)
 			)
 		)
+	)
+	(text "owner decision 2026-12-01: R256 fitted as 0R; footprint kept for a 0R1 per EB814 if LDO_2P5 instability is observed (VDD_HIGH_CAP >= 85 mohm ESR, IMX6DQ6SDLHDG Table 2-6 items 10 / 14)"
+		(exclude_from_sim no)
+		(at 400.05 189.23 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bd2db97d-4699-4ec5-9676-b4550bba0d40")
 	)
 )

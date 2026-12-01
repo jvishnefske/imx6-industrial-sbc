@@ -23,11 +23,23 @@ def dram_kind(board):
 
 @item('2-1.1')
 def test_ddr_1_1_zqpad_240r(board):
-    """2-1.1: ZQPAD to GND through an external 240 ohm 1% resistor.
+    """2-1.1: ZQPAD to GND through an external 240 ohm 1% resistor (or two in series summing to 240 ohm +-1 %).
     Checked: value and GND connection. Not checkable: tolerance (not recorded in the schematic fields)."""
     zq = board.u1_pin('ZQPAD')
     pulls = board.pulls(zq.net)
-    assert [(c.val, d) for c, _, d in pulls] == [(240.0, 'down')], f'ZQPAD {board.describe(zq.net)}'
+    if [(c.val, d) for c, _, d in pulls] == [(240.0, 'down')]:
+        return
+    # owner B10 2026-11-30: 240R 1 % as two basic 120R 1 % in series (ZQPAD - R - mid - R - GND, nothing else on mid)
+    chains = []
+    for c1, mid in board.two_pin(zq.net, ('R',)):
+        if board.is_gnd(mid) or c1.val is None:
+            continue
+        on_mid = board.nodes(mid)
+        for c2, end in board.two_pin(mid, ('R',)):
+            if c2.ref != c1.ref and board.is_gnd(end) and c2.val is not None and len(on_mid) == 2:
+                chains.append((c1.ref, c2.ref, c1.val + c2.val))
+    ok = [ch for ch in chains if abs(ch[2] - 240.0) <= 2.4]
+    assert len(ok) == 1 and not pulls, f'ZQPAD {board.describe(zq.net)}; series chains {chains}'
 
 
 @item('2-1.2')

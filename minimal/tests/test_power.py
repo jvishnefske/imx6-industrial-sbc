@@ -47,14 +47,15 @@ def is_sourced(board, net):
 
 
 def esr_caps(board, net):
-    """caps hanging off `net` through a series resistor 0 < R <= ESR_MAX: rail-R-C-GND or rail-C-R-GND"""
+    """caps hanging off `net` through a series resistor 0 <= R <= ESR_MAX: rail-R-C-GND or rail-C-R-GND (a 0R fitted on an ESR
+    footprint still makes the cap the rail's bulk; its ESR value is judged by high_cap_esr_findings)"""
     out = []
     branch = lambda mid: not board.is_gnd(mid) and len(board.nodes(mid, populated=False)) == 2   # R and C only
     for r, mid in board.two_pin(net, ('R',)):
-        if r.val and 0 < r.val <= ESR_MAX and branch(mid):
+        if r.val is not None and 0 <= r.val <= ESR_MAX and branch(mid):
             out += [(c, f) for c, f in board.caps(mid)]
     for c, mid in board.two_pin(net, ('C',)):
-        if branch(mid) and any(r.val and 0 < r.val <= ESR_MAX and board.is_gnd(o) for r, o in board.two_pin(mid, ('R',))):
+        if branch(mid) and any(r.val is not None and 0 <= r.val <= ESR_MAX and board.is_gnd(o) for r, o in board.two_pin(mid, ('R',))):
             out.append((c, c.val))
     return out
 
@@ -117,7 +118,7 @@ def check_ldo_group(board, pcb, groups, bulk_value, allow_loads, near_mm=None):
                     elif d > lim + 1e-6:
                         bad.append(f'{board.short(net)}: small cap {c.ref} {d:.2f} mm from the balls (limit {lim:.2f} mm)')
             esr = {c.ref for c, _ in esr_caps(board, net)} | {r.ref for r, mid in board.two_pin(net, ('R',))
-                                                                  if r.val and 0 < r.val <= ESR_MAX and any(c.ref in
+                                                                  if r.val is not None and 0 <= r.val <= ESR_MAX and any(c.ref in
                                                                   {x.ref for x, _ in esr_caps(board, net)} for c, _ in board.caps(mid))}
             if name in allow_loads:
                 loads = [x for x in only_imx_loads(board, net) if x.split('(')[0] not in esr]
@@ -129,6 +130,9 @@ def check_ldo_group(board, pcb, groups, bulk_value, allow_loads, near_mm=None):
                     bad.append(f'{board.short(net)}: loads on LDO output (none allowed): {loads}')
     return bad, info
 
+
+
+R256_DEVIATION = ('owner decision 2026-12-01: R256 fitted as 0R; footprint kept for a 0R1 per EB814 if LDO_2P5 instability is observed')
 
 @item('2-6.1')
 def test_power_6_1_power_up_sequence(board):
@@ -263,10 +267,20 @@ def high_cap_esr_findings(board):
             if ceramic:
                 bad.append(f'bulk {c} ({fp}) sits directly on {board.short(net)} with no series resistor: '
                            f'an MLCC has ESR << 85 mohm')
+    # bulk through a series resistor: the resistor must give >= 85 mohm (a fitted 0R does not)
+    for r, mid in board.two_pin(net, ('R',)):
+        if r.val is not None and r.val < 0.085 and any(f and f >= BULK_MIN for _, f in board.caps(mid)):
+            bad.append(f'series ESR resistor {r} = {r.val:g} ohm < 85 mohm')
+    for c, mid in board.two_pin(net, ('C',)):
+        if c.val and c.val >= BULK_MIN and not board.is_gnd(mid):
+            for r, o in board.two_pin(mid, ('R',)):
+                if board.is_gnd(o) and r.val is not None and r.val < 0.085:
+                    bad.append(f'series ESR resistor {r} = {r.val:g} ohm < 85 mohm (bulk {c})')
     return net, bad
 
 
 @item('2-6.10')
+@pytest.mark.xfail(reason=R256_DEVIATION, strict=False)
 def test_power_6_10_vdd_high_ldo_esr(board):
     """2-6.10: 6D/6Q LDO_2P5 (VDD_HIGH_CAP) bulk capacitor needs >= 85 mohm ESR, else a series resistor
     (EB814). Checked: every bulk cap on VDD_HIGH_CAP is either non-ceramic (tantalum/polymer footprint) or
@@ -323,6 +337,7 @@ def test_power_6_13_pf0100_coin_cell_resistor(board):
 
 
 @item('2-6.14')
+@pytest.mark.xfail(reason=R256_DEVIATION, strict=False)
 def test_power_6_14_vdd_high_cap_esr(board):
     """2-6.14: >= 85 mohm external ESR on VDD_HIGH_CAP (H10, J10) (EB814). Same check as 2-6.10, plus the
     balls must be H10/J10 on one net."""

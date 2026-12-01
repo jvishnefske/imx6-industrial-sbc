@@ -15,7 +15,7 @@ MM = pcbnew.FromMM
 mm = pcbnew.ToMM
 TAG = 'msilk'                      # marks items this script created
 
-LABELS = {'J3': 'JTAG', 'J4': '12V', 'J5': 'USB', 'J6': 'ETH1', 'J8': 'ETH2', 'J7': 'SD', 'J9': 'I2C', 'J10': 'RS485', 'J11': 'MOTOR',
+LABELS = {'J3': 'JTAG', 'J4': '12V', 'J5': 'USB', 'J6': 'ETH1', 'J8': 'ETH2', 'J7': 'SD', 'J9': 'I2C', 'J10': 'RS485', 'J11': 'MOTOR', 'J12': 'RS232',
           'SW1': 'BOOT', 'D2': 'PWR', 'D3': 'USR'}
 BOARD_ID = 'i.MX6 minimal · rev A'
 TXT_H, TXT_T, LINE_W = 1.0, 0.15, 0.15

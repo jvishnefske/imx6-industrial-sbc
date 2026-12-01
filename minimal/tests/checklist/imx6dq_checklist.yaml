@@ -39,11 +39,11 @@ items:
   - {id: "2-6.7", section: power, slug: ripple_5pct, text: "Supply ripple < 5% Vp-p of nominal on all VDD_xxx_IN and VDD_xxx_CAP rails."}
   - {id: "2-6.8", section: power, slug: nvcc_lvds2p5_powered, text: "NVCC_LVDS2P5 must be powered even if LVDS is unused (DDR/RGMII pre-drivers); may be tied to VDDHIGH_CAP."}
   - {id: "2-6.9", section: power, slug: nvcc_eim_rails, text: "Account for NVCC_EIM0/1/2 (K19/L19/M19) being separate rails on 6Q/6D but one rail on 6DL/6S."}
-  - {id: "2-6.10", section: power, slug: vdd_high_ldo_esr, text: "6D/6Q: VDD_HIGH 2.5 V LDO bulk capacitor needs >= 85 mohm ESR (45 mohm for POP); otherwise add a series resistor (EB814)."}
+  - {id: "2-6.10", section: power, slug: vdd_high_ldo_esr, text: "6D/6Q: VDD_HIGH 2.5 V LDO bulk capacitor needs >= 85 mohm ESR (45 mohm for POP); otherwise add a series resistor (EB814).", deviation: "owner decision 2026-12-01: R256 fitted as 0R; footprint kept for a 0R1 per EB814 if LDO_2P5 instability is observed"}
   - {id: "2-6.11", section: power, slug: snvs_coin_cell_diode, text: "Coin cell on VDD_SNVS_IN: Schottky from VDD_HIGH_IN (cathode at VDD_SNVS_IN); or tie VDD_HIGH_IN and VDD_SNVS_IN together when RTC backup is not needed."}
   - {id: "2-6.12", section: power, slug: bsdl_phy_supplies, text: "For boundary scan, PCIE_VP/VPH/VPTX and SATA_VP/VPH must be powered (chain runs through the PHYs)."}
   - {id: "2-6.13", section: power, slug: pf0100_coin_cell_resistor, text: "PF0100 charging a coin cell on VDD_SNVS_IN: series current-limit resistor between PMIC output and VDD_SNVS_IN."}
-  - {id: "2-6.14", section: power, slug: vdd_high_cap_esr, text: "Minimum 85 mohm external ESR on VDD_HIGH_CAP (H10, J10) (EB814)."}
+  - {id: "2-6.14", section: power, slug: vdd_high_cap_esr, text: "Minimum 85 mohm external ESR on VDD_HIGH_CAP (H10, J10) (EB814).", deviation: "owner decision 2026-12-01: R256 fitted as 0R; footprint kept for a 0R1 per EB814 if LDO_2P5 instability is observed"}
   # Table 2-7 Oscillator and clock recommendations
   - {id: "2-7.1", section: clock, slug: rtc_crystal, text: "32.768 kHz crystal between RTC_XTALI/RTC_XTALO, ESR <= 100 k, load caps per crystal maker (typ. 10-16 pF board caps for 10 pF Cl), no external bias resistor; short traces, ground under crystal; >100 Mohm leakage."}
   - {id: "2-7.2", section: clock, slug: rtc_external_source, text: "External kHz clock: drive RTC_XTALI (<= VDD_SNVS_CAP, <100 kHz), RTC_XTALO NC or complementary."}

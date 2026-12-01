@@ -1,5 +1,5 @@
 """Owner rule 2026-11-30 (B8): every fitted resistor, capacitor and diode is a JLC BASIC part (not extended, not
-preferred-extended).
+preferred-extended), except the owner-accepted (ref, LCSC) pairs in ACCEPTED.
 
 The library class is read from the checked-in table checklist/jlc_classes.csv (lcsc, class, stock, mpn, package,
 description, refs, checked), generated from the JLC parts API by kopt-rs board/rex-complete
@@ -15,6 +15,10 @@ from test_bom import placed_by_jlc
 
 TABLE = Path(__file__).parent / 'checklist' / 'jlc_classes.csv'
 KINDS = re.compile(r'^(R|C|D)\d+$')
+# Owner-accepted exceptions (extended parts kept on purpose): (ref, LCSC) -> reason
+ACCEPTED = {
+    # empty since B10 (2026-12-01): R256 -> 0R basic (C17168), D4 SMAJ15A -> PSM712-LF-T7 basic (C32677)
+}
 
 
 def load():
@@ -31,6 +35,8 @@ def test_bom_rcd_basic(board):
             continue
         code = (c.fields.get('LCSC') or '').strip()
         row = cls.get(code)
+        if (c.ref, code) in ACCEPTED:
+            continue
         if row is None:
             bad.append(f'{c.ref} {c.value}: {code or "no LCSC"} not in {TABLE.name}')
         elif row['class'] != 'base':

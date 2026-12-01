@@ -18552,16 +18552,6 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 279.4) (xy 193.04 279.4)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(uuid "1aec59d0-ed31-4102-a091-2956b3468db7")
-	)
-	(wire
-		(pts
 			(xy 167.64 297.18) (xy 165.1 297.18)
 		)
 		(stroke
@@ -22120,16 +22110,6 @@
 		)
 		(uuid "fab8945f-dcac-46bf-aab1-85c12cf05b9d")
 	)
-	(wire
-		(pts
-			(xy 231.14 134.62) (xy 236.22 134.62)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(uuid "fae9b7d1-48e1-4efc-831c-2e64d0d976d2")
-	)
 	(polyline
 		(pts
 			(xy 119.38 408.94) (xy 119.38 396.24)
@@ -23421,7 +23401,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "220R"
+		(property "Value" "120R"
 			(at 199.39 281.94 90)
 			(effects
 				(font
@@ -23439,7 +23419,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25091"
+		(property "LCSC" "C25079"
 			(at 200.406 284.734 0)
 			(effects
 				(font
@@ -24486,7 +24466,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "220R"
+		(property "Value" "120R"
 			(at 229.87 137.16 90)
 			(effects
 				(font
@@ -24504,7 +24484,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25091"
+		(property "LCSC" "C25079"
 			(at 230.886 139.954 0)
 			(effects
 				(font
@@ -28993,5 +28973,177 @@
 	(no_connect
 		(at 165.1 213.36)
 		(uuid "9b5fd00c-518a-4071-8aa4-3c8d044ca812")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 236.22 130.81 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "01997b74-83cb-4577-a4fb-194ec9ef6e80")
+		(property "Reference" "R286"
+			(at 237.49 127.0 90)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "120R"
+			(at 238.76 133.35 90)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 239.78 136.14 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25079"
+			(at 239.78 136.14 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 239.78 136.14 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 236.22 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a4019c89-ad32-40d2-9d4a-4af10c017256")
+		)
+		(pin "2"
+			(uuid "909c1ce8-0c70-4f21-b9d7-970090bb89e8")
+		)
+		(instances
+			(project ""
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/b493355e-8d93-48c9-8f46-b51805a9921b"
+					(reference "R286")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 236.22 127.0) (xy 231.14 127.0)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "a8189314-d879-419b-91a3-334f3c318a7a")
+	)
+	(wire
+		(pts
+			(xy 231.14 127.0) (xy 231.14 134.62)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "a7d80a22-4ae6-4e18-b5d2-68b1b184a8b9")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 189.23 279.4 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f3d16498-6c6a-481e-87d8-4da189a539b1")
+		(property "Reference" "R287"
+			(at 191.77 275.59 90)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "120R"
+			(at 191.77 281.94 90)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 192.79 284.73 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25079"
+			(at 192.79 284.73 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 192.79 284.73 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 189.23 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "eebbf62d-18a6-4136-8159-5e9cc37058c0")
+		)
+		(pin "2"
+			(uuid "d63df396-ee15-4343-adde-79af59dd6ce2")
+		)
+		(instances
+			(project ""
+				(path "/374df68c-14cd-4a6f-8fd1-e97fb7118726/b493355e-8d93-48c9-8f46-b51805a9921b"
+					(reference "R287")
+					(unit 1)
+				)
+			)
+		)
 	)
 )
