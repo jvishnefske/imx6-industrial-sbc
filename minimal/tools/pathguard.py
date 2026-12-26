@@ -28,15 +28,15 @@ EXE_ROOTS = ROOTS + ('/nix/store/', '/run/current-system/sw/', '/usr/bin/', '/us
 WORD = re.compile(r'(?:[A-Za-z0-9_.:+/~{}][A-Za-z0-9_.:+,/~{}\-]*)?')
 
 
-def _refuse(what, value):
-    raise SystemExit(f'pathguard: refusing {what} outside {REPO} and {TMP}: {value!r}')
+def _outside(what, value):
+    return SystemExit(f'pathguard: refusing {what} outside {REPO} and {TMP}: {value!r}')
 
 
 def path(p):
     """Absolute, symlink-free path of p; SystemExit unless it lies inside the checkout or the temp dir."""
     full = os.path.realpath(os.fspath(p))
     if not full.startswith(ROOTS):
-        _refuse('path', p)
+        raise _outside('path', p)
     return full
 
 
@@ -44,7 +44,7 @@ def directory(p):
     """Like path() for a directory: the result ends with os.sep. The checkout or temp dir itself is allowed."""
     full = os.path.join(os.path.realpath(os.fspath(p)), '')
     if not full.startswith(ROOTS):
-        _refuse('directory', p)
+        raise _outside('directory', p)
     return full
 
 
@@ -81,7 +81,7 @@ def open_file(p, mode='r', **kw):
     """open() of a confined path; text modes default to UTF-8."""
     full = os.path.realpath(os.fspath(p))
     if not full.startswith(ROOTS):
-        _refuse('path', p)
+        raise _outside('path', p)
     if 'b' not in mode:
         kw.setdefault('encoding', 'utf-8')
     return open(full, mode, **kw)

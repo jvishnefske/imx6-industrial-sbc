@@ -91,4 +91,4 @@ out['all'] = dict(nets=len(nets), bends_per_net=round(sum(B.values()) / len(nets
                   parallel_frac=round(sum(P.values()) / len(nets), 3))
 print(json.dumps(out, indent=1))
 if a.json:
-    pg.write_json(a.json, dict(groups=out, bends=B, parallel=P), indent=1)
+    pg.write_json(a.json, {'groups': out, 'bends': B, 'parallel': P}, indent=1)

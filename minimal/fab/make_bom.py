@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """JLCPCB BOM from the schematic: minimal/fab/rex-bom-jlc.csv (+ rex-bom-hand-assembled.csv).
 
-  make_bom.py [--kicad-cli PATH]
+  make_bom.py            (kicad-cli: $KICAD_CLI, else a KiCad 10 kicad-cli in /nix/store)
 
 kicad-cli exports the BOM grouped by Value/Footprint/LCSC with DNP parts excluded. Board features with no part
 (fiducials, mounting holes, test points, the J3 Tag-Connect pad pattern) are dropped; U1/U2 (bottom BGAs, hand
@@ -20,12 +20,11 @@ import pathguard as pg
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--kicad-cli', default=os.environ.get('KICAD_CLI') or next(iter(sorted(glob.glob('/nix/store/*-kicad-10.*/bin/kicad-cli'))), ''))
-    a = ap.parse_args()
-    if not a.kicad_cli:
+    argparse.ArgumentParser(description=__doc__.split('\n')[0]).parse_args()
+    cli = os.environ.get('KICAD_CLI') or next(iter(sorted(glob.glob('/nix/store/*-kicad-10.*/bin/kicad-cli'))), '')
+    if not cli:
         sys.exit('kicad-cli not found (set KICAD_CLI)')
-    cli = pg.executable(a.kicad_cli)
+    cli = pg.executable(cli)
     with tempfile.TemporaryDirectory() as t:
         raw = os.path.join(t, 'bom.csv')
         subprocess.run([cli, 'sch', 'export', 'bom', '--exclude-dnp',

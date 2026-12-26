@@ -15,7 +15,7 @@ ap.add_argument('--time', type=float, default=60)
 ap.add_argument('--allow3', default='')
 a = ap.parse_args()
 LAT, SOL, OUT = pg.path(a.lat), pg.path(a.sol), pg.path(a.out)
-ALLOW3 = pg.word(a.allow3)
+ALLOW3, TIME = pg.word(a.allow3), pg.word(a.time)
 here = os.path.dirname(os.path.abspath(__file__))
 PY = pg.executable(os.path.join(here, '..', 'sat', 'py_sat.sh'))
 T = pg.read_json(LAT)['term']
@@ -42,7 +42,7 @@ for ps in range(a.passes):
         pin = {n: p for n, p in cur['nets'].items() if n not in sub}
         fp = os.path.join(tmp, 'pin.json'); hp = os.path.join(tmp, 'hint.json'); op = os.path.join(tmp, 'out.json')
         pg.write_json(fp, {'nets': pin}); pg.write_json(hp, cur)
-        r = subprocess.run([PY, os.path.join(here, 'solve_lat.py'), LAT, op, '--time', str(a.time), '--nets',
+        r = subprocess.run([PY, os.path.join(here, 'solve_lat.py'), LAT, op, '--time', TIME, '--nets',
                             ','.join(sorted(cur['nets'])), '--fix', fp, '--hint', hp, '--allow3', ALLOW3], capture_output=True, text=True)
         st = [l for l in r.stderr.splitlines() if l.startswith('status')]
         if r.returncode == 0 and os.path.exists(op):
