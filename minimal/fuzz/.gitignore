@@ -1,0 +1,5 @@
+work/
+artifacts/
+crash-*
+timeout-*
+oom-*
