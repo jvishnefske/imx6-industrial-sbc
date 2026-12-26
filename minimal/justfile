@@ -49,3 +49,11 @@ erc:
 # NXP checklist, DDR length and BOM pytest suite
 test *ARGS:
     cd .. && nice -n 19 python3 -m pytest minimal/tests -q -rfs {{ARGS}}
+
+# fuzz one target (sexpr | footprints | pathguard) for SECONDS (atheris: pip install -r fuzz/requirements.txt)
+fuzz TARGET SECONDS="60":
+    #!/usr/bin/env sh
+    set -eu
+    cd fuzz; mkdir -p "work/{{TARGET}}"
+    d=""; [ -f "{{TARGET}}.dict" ] && d="-dict={{TARGET}}.dict"
+    nice -n 19 python3 "fuzz_{{TARGET}}.py" "work/{{TARGET}}" "corpus/{{TARGET}}" $d -max_total_time={{SECONDS}} -timeout=10

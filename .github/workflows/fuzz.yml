@@ -1,0 +1,71 @@
+name: fuzz
+
+on:
+  pull_request:
+  push:
+    branches: [minimal-board]
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: seconds per target
+        required: false
+        default: '600'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fuzz-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fuzz:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [sexpr, footprints, pathguard]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install atheris (hash-pinned wheel)
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r minimal/fuzz/requirements.txt
+      - name: Restore corpus
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: minimal/fuzz/work/${{ matrix.target }}
+          key: fuzz-corpus-${{ matrix.target }}-${{ github.run_id }}
+          restore-keys: fuzz-corpus-${{ matrix.target }}-
+      - name: Fuzz
+        env:
+          TARGET: ${{ matrix.target }}
+          EVENT: ${{ github.event_name }}
+          INPUT_SECONDS: ${{ inputs.seconds }}
+        run: |
+          case "$EVENT" in
+            schedule) SECONDS_PER_TARGET=600 ;;
+            workflow_dispatch) SECONDS_PER_TARGET="${INPUT_SECONDS:-600}" ;;
+            *) SECONDS_PER_TARGET=60 ;;
+          esac
+          case "$SECONDS_PER_TARGET" in
+            ''|*[!0-9]*) echo "seconds must be a whole number" >&2; exit 2 ;;
+            *) ;;
+          esac
+          cd minimal/fuzz
+          mkdir -p "work/$TARGET" artifacts
+          dict=()
+          if [ -f "$TARGET.dict" ]; then dict=("-dict=$TARGET.dict"); fi
+          python "fuzz_$TARGET.py" "work/$TARGET" "corpus/$TARGET" "${dict[@]}" \
+            -max_total_time="$SECONDS_PER_TARGET" -timeout=10 -rss_limit_mb=2048 -artifact_prefix=artifacts/
+      - name: Upload crashes
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-artifacts-${{ matrix.target }}
+          path: minimal/fuzz/artifacts/

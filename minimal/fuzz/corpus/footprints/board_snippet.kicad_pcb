@@ -1,0 +1,296 @@
+(kicad_pcb
+	(footprint "rex:Fiducial_40mil_diameter_Mask_52mil"
+		(layer "F.Cu")
+		(uuid "6ce0673f-0900-4952-ae8d-b6c9fad00593")
+		(at 54 64)
+		(descr "Fiducial_40mil_diameter_Mask_52mil")
+		(tags "fiducial")
+		(property "Reference" "FID4"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "a622642f-33d7-46e5-a9eb-ee5b4828733a")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.08)
+				)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 0 3.175 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e7f9685d-cd20-4958-b939-73b667565e7c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f99afab-a2bb-407a-b872-45abb4d5b274")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d45fcb65-3f4f-42af-9a28-a1df2271f261")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/7390c9bf-2d03-4599-b188-9b65a1a09524")
+		(sheetname "MECH")
+		(sheetfile "[17] - MECH-SchDoc.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0.6858 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "29362dbd-906a-4196-b246-ee14d2295dce")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 0.6858 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "5b84ade7-3e67-4fac-a236-2b92080fb1cb")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "aaf92ada-4970-417b-ad6d-fb6eab0e65a6")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0 270)
+			(size 1.016 1.016)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(solder_mask_margin 0.1524)
+			(uuid "01c9dcb2-cdad-4929-9501-132dd9fb7951")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "rex:Fiducial_40mil_diameter_Mask_52mil"
+		(layer "F.Cu")
+		(uuid "287c36df-c3ef-4158-ada2-03fb935067a9")
+		(at 61 146)
+		(descr "Fiducial_40mil_diameter_Mask_52mil")
+		(tags "fiducial")
+		(property "Reference" "FID1"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "980f8ff2-d5f6-49c8-b1fb-e78c42d75b9e")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.08)
+				)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 0 3.175 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "87b7a579-d649-47e2-a769-4d213b67ab5c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4824fc99-7cfd-42eb-afdc-8aeee25e09d6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "20ef14ed-2c67-453a-ac4a-c7494d4393ac")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/a2cf643c-41e2-47b5-889f-1d006e2af911")
+		(sheetname "MECH")
+		(sheetfile "[17] - MECH-SchDoc.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0.6858 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "2c78d2f3-cd79-4b42-a9db-807ddaf3c07b")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 0.6858 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "4b56a743-a9b4-4240-93ca-a22238487a29")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "84975c6f-a71a-45f4-846d-3100b1139b1f")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0 270)
+			(size 1.016 1.016)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(solder_mask_margin 0.1524)
+			(uuid "353c08ef-e7ba-4a11-8a41-c32a8944cd06")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "rex:Fiducial_40mil_diameter_Mask_52mil"
+		(layer "F.Cu")
+		(uuid "857efd3a-bae4-436d-a0c4-509c74ddf80c")
+		(at 146 64)
+		(descr "Fiducial_40mil_diameter_Mask_52mil")
+		(tags "fiducial")
+		(property "Reference" "FID3"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "7282f462-967c-400d-98cf-abdcc9d234ec")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.08)
+				)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 0 3.175 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "761cff26-87b5-47b7-bc3a-55cced9a6af9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1f0b61ff-7c96-4d9e-8190-3993f7838744")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a5ff612d-9ddb-472e-a747-fdf3228371e8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/2cc53835-1d95-4876-b8e3-4ebcc256844d/89ffc9f1-1171-4e12-9de3-b10ac173996b")
+		(sheetname "MECH")
+		(sheetfile "[17] - MECH-SchDoc.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0.6858 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "3f3f369b-9b71-407b-8243-e7a9e03790a6")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 0.6858 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "fbd22076-f544-43f6-b537-ef51755de615")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "c0b1af3c-32bc-4214-8809-e157878803e4")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0 270)
+			(size 1.016 1.016)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(solder_mask_margin 0.1524)
+			(uuid "bec86e66-5e49-4346-b190-7eb9b7ea2c3d")
+		)
+		(embedded_fonts no)
+	)
+)

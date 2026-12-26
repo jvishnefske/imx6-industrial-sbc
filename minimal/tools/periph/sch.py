@@ -1,16 +1,20 @@
 import re,math
 TOK = re.compile(r'\(|\)|"(?:[^"\\]|\\.)*"|[^\s()"]+')
 def parse_top(text):
-    """returns root list; top-level children get (node, start, end) spans in root_spans"""
+    """returns root list; top-level children get (node, start, end) spans in root_spans.
+    ValueError if the text holds no list or its parentheses do not balance."""
     stack=[[]]; starts=[]; spans=[]
     for m in TOK.finditer(text):
         t=m.group(0)
         if t=='(':
             stack.append([]); starts.append(m.start())
         elif t==')':
+            if len(stack)==1: raise ValueError('unbalanced s-expression: ")" at %d closes nothing' % m.start())
             x=stack.pop(); s=starts.pop(); stack[-1].append(x)
             if len(stack)==2: spans.append((x,s,m.end()))
         else: stack[-1].append(t)
+    if len(stack)!=1: raise ValueError('unbalanced s-expression: "(" at %d is never closed' % starts[-1])
+    if not stack[0] or not isinstance(stack[0][0], list): raise ValueError('no s-expression list in the text')
     return stack[0][0], spans
 def unq(s): return s[1:-1].replace('\\"','"').replace('\\\\','\\') if s.startswith('"') else s
 def find(n,key): return [c for c in n if isinstance(c,list) and c and c[0]==key]

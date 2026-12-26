@@ -20,7 +20,8 @@ from collections import namedtuple
 TOL = 0.8  # mm; the libraries differ by up to ~0.55 mm in pad centre on the same land pattern. Fine-pitch and small
 # parts get 0.45 x the smallest distance between two differently numbered pads instead, so a neighbour never counts.
 FP = re.compile(r'\n\t\(footprint "([^"]+)"(.*?)\n\t\)', re.S)
-PAD = re.compile(r'\(pad "?([^"\s)]*)"? (\w+) \w+\s*\(at ([-\d.]+) ([-\d.]+)')
+NUM = r'(-?(?:\d+(?:\.\d*)?|\.\d+))(?=[\s)])'      # a KiCad decimal, e.g. -1.27 / 0 / .5
+PAD = re.compile(r'\(pad "?([^"\s)]*)"? (\w+) \w+\s*\(at ' + NUM + ' ' + NUM)
 Fit = namedtuple('Fit', 'delta t rms numbered matched n_ours n_ee ambiguous')
 
 
