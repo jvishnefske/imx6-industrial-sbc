@@ -9,8 +9,10 @@ usage: kpy_geo.sh tune.py board_in len.json board_out [--space 0.2] [--amp 0.3] 
   shorter pair member grows, so pairs stay coupled outside one short wiggle); every other net is grown towards T
   (never shortened). Delay-equivalent lengths count B.Cu/F.Cu (microstrip) at MS_FACTOR of inner-layer length.
 """
-import sys, json, math, argparse, collections
+import os, sys, math, argparse, collections
 import pcbnew
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 import shapely
 from shapely.geometry import LineString, Point
 from shapely.strtree import STRtree
@@ -24,11 +26,13 @@ ap.add_argument('--plan')
 ap.add_argument('--pair-space', type=float, default=None, help='spacing for the P/N skew wiggle of pair members (default = --space)')
 ap.add_argument('--ms', type=float, default=0.84, help='microstrip/stripline delay ratio for B/F copper')
 A = ap.parse_args()
+BRD, LENJ, OUT = pg.path(A.brd), pg.path(A.lenj), pg.path(A.out)
+PLAN = pg.path(A.plan) if A.plan else None
 Y0, Y1 = map(float, A.gap.split(','))
 MM = pcbnew.FromMM; mm = pcbnew.ToMM
 K = math.sqrt(2) - 1
-b = pcbnew.LoadBoard(A.brd)
-LJ = json.load(open(A.lenj))
+b = pcbnew.LoadBoard(BRD)
+LJ = pg.read_json(LENJ)
 S = lambda n: n.split('/')[-1].replace('DRAM_', '')
 LID = {pcbnew.In1_Cu: 'I1', pcbnew.In4_Cu: 'I4', pcbnew.B_Cu: 'B', pcbnew.F_Cu: 'F'}
 
@@ -144,7 +148,7 @@ for n in order:
             left = rem - nfull * 2 * A.amp * K
             part = min(A.amp, left / (2 * K), (span - nfull * 2 * A.amp) / 2) if left > 0.01 else 0.0
             if part < 0.03: part = 0.0
-            if nfull == 0 and part == 0.0: dead.add(key); continue
+            if nfull == 0 and part < 0.03: dead.add(key); continue
             def build(nf, pa, y0):
                 pts = [(x, y0)]; y = y0
                 for _k in range(nf):
@@ -159,7 +163,7 @@ for n in order:
             for nf in range(nfull, -1, -1):
                 pa = part if nf == nfull else min(A.amp, max(0.0, rem - nf * 2 * A.amp * K) / (2 * K))
                 if pa < 0.03: pa = 0.0
-                if nf == 0 and pa == 0.0: break
+                if nf == 0 and pa < 0.03: break
                 ln = nf * 2 * A.amp + 2 * pa
                 for k in range(int(max(0.0, span - ln) / 0.1) + 1):
                     pts = build(nf, pa, s0 + 0.1 * k)
@@ -182,8 +186,8 @@ for n in order:
         if not done: break
     plan['nets'][n] = dict(need=round(need[n], 3), added=round(added[n], 3), short=round(max(0, rem), 3))
 
-b.Save(A.out)
-if A.plan: json.dump(plan, open(A.plan, 'w'), indent=1)
+b.Save(OUT)
+if PLAN: pg.write_json(PLAN, plan, indent=1)
 print('targets', {g: round(T, 3) for g, T in plan['targets'].items()})
 print('nets tuned', sum(1 for v in plan['nets'].values() if v['added'] > 0), 'total added %.2f mm' % sum(added.values()))
 for n, v in sorted(plan['nets'].items(), key=lambda kv: -kv[1]['short']):

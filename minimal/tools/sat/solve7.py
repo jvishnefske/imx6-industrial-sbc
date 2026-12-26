@@ -4,6 +4,7 @@ CP-SAT: maximum routable DDR nets under <=2 vias, monotone, planar-per-layer gap
 usage: py_sat.sh solve.py [--lanes strict|relaxed] [--time 120] [--out sol.json]
 """
 import json, sys, itertools, collections, argparse, time, math
+import satio as pg
 from ortools.sat.python import cp_model
 
 ap = argparse.ArgumentParser()
@@ -20,7 +21,7 @@ ap.add_argument('--soft_ref', action='store_true')    # reference rule as penalt
 ap.add_argument('--targets', default=None)            # comma list: only these extra nets may be newly routed
 A = ap.parse_args()
 
-D = json.load(open(A.opts)); OPTS = D['opts']; CONF = D['conf']; YA, YB = D['YA'], D['YB']
+D = pg.read_json(A.opts); OPTS = D['opts']; CONF = D['conf']; YA, YB = D['YA'], D['YB']
 _NI = json.load(open('nets.json'))
 def _xr(o):
     xs = [v for s in o['segs'] for v in (s[1], s[3])] + [v[0] for v in o['vias']]
@@ -213,7 +214,7 @@ for p, q in PAIRS:
 
 KEEP = []
 if A.keep:
-    K_ = json.load(open(A.keep)); KEEP = K_['routed']
+    K_ = pg.read_json(A.keep); KEEP = K_['routed']
     for n in KEEP: m.Add(R[n] == 1)
     for n in KEEP:
         m.AddHint(R[n], 1)
@@ -242,5 +243,5 @@ if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
     LAYOF = {n: [l for l, v in LV[n].items() if sv.Value(v)][0] for n in routed}
     lay = collections.Counter(LAYOF.values()); print('layers', dict(lay), ' F nets', sorted(short(n) for n in routed if LAYOF[n] == 'F'))
     if refpen: print('reference-rule violations (soft)', sum(sv.Value(v) for v in refpen))
-    json.dump({'sel': sel, 'routed': routed, 'XA': {n: sv.Value(XA[n]) / S for n in routed}, 'XB': {n: sv.Value(XB[n]) / S for n in routed},
-               'layer': LAYOF, 'sel_key': [(OPTS[k]['net'], OPTS[k]['side'], OPTS[k]['layer'], str(OPTS[k].get('xA', OPTS[k].get('xB'))), str([list(v) for v in OPTS[k]['vias']])) for k in sel]}, open(A.out, 'w'))
+    pg.write_json(A.out, {'sel': sel, 'routed': routed, 'XA': {n: sv.Value(XA[n]) / S for n in routed}, 'XB': {n: sv.Value(XB[n]) / S for n in routed},
+               'layer': LAYOF, 'sel_key': [(OPTS[k]['net'], OPTS[k]['side'], OPTS[k]['layer'], str(OPTS[k].get('xA', OPTS[k].get('xB'))), str([list(v) for v in OPTS[k]['vias']])) for k in sel]})

@@ -20,24 +20,29 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SKIP_PREFIX = ('FID', 'MH', 'TP')
 SKIP_REFS = {'J3', 'U1', 'U2'}
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
 import jlc_align  # noqa: E402
+import pathguard as pg
 
 
 def lcsc_of(bom):
-    return {ref: r['LCSC Part #'].strip() for r in csv.DictReader(open(bom)) for ref in r['Designator'].split(',')}
+    with open(bom, newline='') as f:
+        return {ref: r['LCSC Part #'].strip() for r in csv.DictReader(f) for ref in r['Designator'].split(',')}
 
 
 def main():
-    board = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'rex.kicad_pcb')
+    board = pg.path(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'rex.kicad_pcb'))
     cli = os.environ.get('KICAD_CLI') or next(iter(sorted(glob.glob('/nix/store/*-kicad-10.*/bin/kicad-cli'))), '')
     if not cli:
         sys.exit('kicad-cli not found (set KICAD_CLI)')
+    cli = pg.executable(cli)
     with tempfile.TemporaryDirectory() as t:
         raw = os.path.join(t, 'pos.csv')
         subprocess.run([cli, 'pcb', 'export', 'pos', '--format', 'csv', '--units', 'mm', '--side', 'both',
                         '--exclude-dnp', '-o', raw, board], check=True, capture_output=True)
-        rows = list(csv.DictReader(open(raw)))
-    fps = jlc_align.board_footprints(open(board).read())
+        with open(raw, newline='') as f:
+            rows = list(csv.DictReader(f))
+    fps = jlc_align.board_footprints(pg.read_text(board))
     lcsc = lcsc_of(os.path.join(HERE, 'rex-bom-jlc.csv'))
     out, sides, notes, review = [], {}, {}, []
     for r in rows:

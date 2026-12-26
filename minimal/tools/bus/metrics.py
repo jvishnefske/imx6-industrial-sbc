@@ -6,12 +6,17 @@
                   45 deg runs, 0.25/0.354 mm for coupled pairs), sampled every 0.05 mm
 usage: python3 metrics.py sol.json [--g0 111.2 --g1 121.2]
 """
-import json, sys, math, argparse, collections
+import json, os, sys, math, argparse, collections
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
 ap = argparse.ArgumentParser(); ap.add_argument('sol'); ap.add_argument('--g0', type=float, default=111.2)
 ap.add_argument('--g1', type=float, default=121.2); ap.add_argument('--json')
 a = ap.parse_args()
-S = json.load(open(a.sol))
+a.sol = pg.path(a.sol)
+if a.json:
+    a.json = pg.path(a.json)
+S = pg.read_json(a.sol)
 nets = S['nets']
 
 
@@ -86,4 +91,4 @@ out['all'] = dict(nets=len(nets), bends_per_net=round(sum(B.values()) / len(nets
                   parallel_frac=round(sum(P.values()) / len(nets), 3))
 print(json.dumps(out, indent=1))
 if a.json:
-    json.dump(dict(groups=out, bends=B, parallel=P), open(a.json, 'w'), indent=1)
+    pg.write_json(a.json, {'groups': out, 'bends': B, 'parallel': P}, indent=1)

@@ -12,11 +12,13 @@ Defaults: BOARD_DIR = this script's parent dir (minimal/), EASYEDA_LIB = fab/eas
 """
 import os
 import re, sys, math
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
+import pathguard as pg
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
 LIB = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'easyeda_ref')
 B = P + '/rex.kicad_pcb'
-s = open(B).read()
+s = pg.read_text(B)
 EASY = {
   'rex:HR911130A': ('RJ45-TH_HR911130A', 'RJ45-TH_HR911130A.step'),
   'Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12': ('USB-C_SMD-TYPE-C-31-M-12_1', 'USB-C_SMD-TYPE-C-31-M-12_1.step'),
@@ -31,7 +33,7 @@ FAB_FIX = {'Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12': (0.0, 1.62)}
 PAD = r'\(pad "?[^"\s]*"? \w+ \w+\s*\(at ([-\d.]+) ([-\d.]+)'
 def pads(txt): return [(float(a), float(b)) for a, b in re.findall(PAD, txt)]
 def easy(name):
-    t = open(f'{LIB}/{name}.kicad_mod').read()
+    t = pg.read_text(f'{LIB}/{name}.kicad_mod')
     m = re.search(r'\(offset \(xyz ([-\d.]+) ([-\d.]+) ([-\d.]+)\)\).*?\(rotate \(xyz [-\d.]+ [-\d.]+ ([-\d.]+)\)\)', t, re.S)
     return pads(t), tuple(float(x) for x in m.groups())
 def cen(ps): return (sum(p[0] for p in ps)/len(ps), sum(p[1] for p in ps)/len(ps))
@@ -90,5 +92,5 @@ def stock(m):
 s = re.sub(r'\(footprint "([^"]+)".*?\n\t\)\n', fix, s, flags=re.S)
 s = re.sub(r'\(footprint "([^"]+)".*?\n\t\)\n', stock, s, flags=re.S)
 s = s.replace('${KISYS3DMOD}/Package_BGA.3dshapes/BGA-96_9.0x13.0mm_Layout2x3x16_P0.8mm.step', '${KICAD10_3DMODEL_DIR}/Package_BGA.3dshapes/BGA-96_9.0x13.0mm_Layout2x3x16_P0.8mm.stpZ')
-open(B, 'w').write(s)
+pg.write_text(B, s)
 print('\n'.join(log))

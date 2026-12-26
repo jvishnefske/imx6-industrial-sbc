@@ -2,6 +2,7 @@
 usage: py_sat.sh solve.py [--lanes strict|relaxed] [--time 120] [--out sol.json]
 """
 import json, sys, itertools, collections, argparse, time
+import satio as pg
 from ortools.sat.python import cp_model
 
 ap = argparse.ArgumentParser()
@@ -14,7 +15,7 @@ ap.add_argument('--opts', default='opts.json')
 ap.add_argument('--cv', type=float, default=0.35)   # gap-via centre to track centre
 A = ap.parse_args()
 
-D = json.load(open(A.opts)); OPTS = D['opts']; CONF = D['conf']; YA, YB = D['YA'], D['YB']
+D = pg.read_json(A.opts); OPTS = D['opts']; CONF = D['conf']; YA, YB = D['YA'], D['YB']
 _NI = json.load(open('nets.json'))
 def _xr(o):
     xs = [v for s in o['segs'] for v in (s[1], s[3])] + [v[0] for v in o['vias']]
@@ -170,5 +171,5 @@ if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
     print('routed', len(routed), 'of', len(NETS), ' lanes complete', [sv.Value(c) for c in lane_ok], ' pairs', [sv.Value(c) for c in pair_ok])
     print('unrouted:', sorted(short(n) for n in NETS if n not in routed))
     lay = collections.Counter(('I4' if sv.Value(L[n]) else 'I1') for n in routed); print('layers', dict(lay))
-    json.dump({'sel': sel, 'routed': routed, 'XA': {n: sv.Value(XA[n]) / S for n in routed}, 'XB': {n: sv.Value(XB[n]) / S for n in routed},
-               'layer': {n: ('I4' if sv.Value(L[n]) else 'I1') for n in routed}}, open(A.out, 'w'))
+    pg.write_json(A.out, {'sel': sel, 'routed': routed, 'XA': {n: sv.Value(XA[n]) / S for n in routed}, 'XB': {n: sv.Value(XB[n]) / S for n in routed},
+                          'layer': {n: ('I4' if sv.Value(L[n]) else 'I1') for n in routed}})

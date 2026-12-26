@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """JLCPCB BOM from the schematic: minimal/fab/rex-bom-jlc.csv (+ rex-bom-hand-assembled.csv).
 
-  make_bom.py [--kicad-cli PATH]
+  make_bom.py            (kicad-cli: $KICAD_CLI, else a KiCad 10 kicad-cli in /nix/store)
 
 kicad-cli exports the BOM grouped by Value/Footprint/LCSC with DNP parts excluded. Board features with no part
 (fiducials, mounting holes, test points, the J3 Tag-Connect pad pattern) are dropped; U1/U2 (bottom BGAs, hand
@@ -15,22 +15,25 @@ SKIP_PREFIX = ('FID', 'MH', 'TP')
 SKIP_REFS = {'J3'}
 HAND = {'U1', 'U2'}
 FIELDS = ['Comment', 'Designator', 'Footprint', 'LCSC Part #', 'Qty']
+sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+import pathguard as pg
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--kicad-cli', default=os.environ.get('KICAD_CLI') or next(iter(sorted(glob.glob('/nix/store/*-kicad-10.*/bin/kicad-cli'))), ''))
-    a = ap.parse_args()
-    if not a.kicad_cli:
+    argparse.ArgumentParser(description=__doc__.split('\n')[0]).parse_args()
+    cli = os.environ.get('KICAD_CLI') or next(iter(sorted(glob.glob('/nix/store/*-kicad-10.*/bin/kicad-cli'))), '')
+    if not cli:
         sys.exit('kicad-cli not found (set KICAD_CLI)')
+    cli = pg.executable(cli)
     with tempfile.TemporaryDirectory() as t:
         raw = os.path.join(t, 'bom.csv')
-        subprocess.run([a.kicad_cli, 'sch', 'export', 'bom', '--exclude-dnp',
+        subprocess.run([cli, 'sch', 'export', 'bom', '--exclude-dnp',
                         '--fields', 'Value,Reference,Footprint,LCSC,${QUANTITY}',
                         '--labels', ','.join(FIELDS), '--group-by', 'Value,Footprint,LCSC',
                         '--ref-range-delimiter', '', '--sort-field', 'Reference', '-o', raw, SCH],
                        check=True, capture_output=True)
-        rows = list(csv.DictReader(open(raw)))
+        with open(raw, newline='') as f:
+            rows = list(csv.DictReader(f))
     jlc, hand = [], []
     for r in rows:
         refs = r['Designator'].split(',')

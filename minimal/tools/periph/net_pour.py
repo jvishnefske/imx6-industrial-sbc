@@ -6,8 +6,11 @@ usage: kpy net_pour.py BOARD.kicad_pcb NET_SUFFIX [MARGIN=0.8]     (adds zones n
 import sys
 import pcbnew
 import shapely
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
-pcb, suffix = sys.argv[1], sys.argv[2]
+pcb, suffix = pg.path(sys.argv[1]), sys.argv[2]
 margin = float(sys.argv[3]) if len(sys.argv) > 3 else 0.8
 MM, mm = pcbnew.FromMM, pcbnew.ToMM
 b = pcbnew.LoadBoard(pcb)
@@ -26,8 +29,5 @@ for i, poly in enumerate(polys):
         o.Append(MM(x), MM(y))
     b.Add(z)
 pcbnew.ZONE_FILLER(b).Fill(b.Zones())
-pro = pcb[:-10] + '.kicad_pro'
-keep = open(pro, 'rb').read()
-pcbnew.SaveBoard(pcb, b, True)
-open(pro, 'wb').write(keep)
+pg.save_board(pcbnew, pcb, b)
 print('pours added', len(polys), 'area mm2', round(g.area, 1))

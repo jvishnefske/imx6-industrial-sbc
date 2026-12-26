@@ -1,10 +1,13 @@
 """Independent check of a topological solution against the model (does not use the CP-SAT model).
 usage: verify.py model.json solution.json [--vias 2] [--lane strict]"""
-import json, sys, argparse
+import sys, argparse
 from collections import defaultdict
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 ap = argparse.ArgumentParser(); ap.add_argument('model'); ap.add_argument('sol'); ap.add_argument('--vias', type=int, default=2)
 ap.add_argument('--lane', default='relaxed'); a = ap.parse_args()
-M = json.load(open(a.model)); S = json.load(open(a.sol)); L = M['lines']; P = M['points']; G = {g['id']: g for g in M['gaps']}
+M = pg.read_json(a.model); S = pg.read_json(a.sol); L = M['lines']; P = M['points']; G = {g['id']: g for g in M['gaps']}
 tr = M['params']['track']
 def hw(y): return (tr['field'] if (y <= M['params']['B_LO'] or y >= M['params']['B_HI']) else tr['gap'])[0] / 2
 err = []
@@ -84,4 +87,5 @@ bitswaps = {n: P[s['path'][-1]['id']]['own'] for n, s in S['sol'].items()
 print('nets', len(S['sol']), 'errors', len(err), 'crossings', ncross)
 for e in err[:30]: print(' ', e)
 print('vias per net', dict(sorted(defaultdict(int, {v: sum(1 for s in S['sol'].values() if s['vias'] == v) for v in range(5)}).items())))
-json.dump(dict(errors=err, end_balls={n: P[s['path'][-1]['id']]['own'] for n, s in S['sol'].items()}), open(a.sol.replace('.json', '_verify.json'), 'w'), indent=1)
+pg.write_json(a.sol.replace('.json', '_verify.json'),
+              {'errors': err, 'end_balls': {n: P[s['path'][-1]['id']]['own'] for n, s in S['sol'].items()}}, indent=1)

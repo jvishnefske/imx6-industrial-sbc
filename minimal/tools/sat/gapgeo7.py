@@ -2,12 +2,13 @@
 Legs: one leg YA->YB on the net's layer, or (variant V, swap) two legs YA->YM, YM->YB joined by a via at (XM, YM).
 Layers I1, I4, F.  F legs also avoid top-side pads/tracks (geo.json) and keep >= RREF from every In1 track centreline
 (reference rule).  usage: python3 gapgeo7.py sol.json opts.json out.json"""
-import json, math, sys
+import math, sys
+import satio as pg
 
-SOL = json.load(open(sys.argv[1])); D = json.load(open(sys.argv[2])); OUT = sys.argv[3]
+SOL = pg.read_json(sys.argv[1]); D = pg.read_json(sys.argv[2]); OUT = sys.argv[3]
 YA, YB = D['YA'], D['YB']
-NI = json.load(open('nets.json'))
-G = json.load(open('geo.json'))
+NI = pg.read_json('nets.json')
+G = pg.read_json('geo.json')
 W = 0.09; CLR = 0.09; VCLR = 0.1 + 0.2 + W / 2      # 0.4/0.2 gap via: hole r + hole clr + hw
 RREF = float(__import__("os").environ.get("RREF", "0.30"))
 GAPV = [(104.6, 112.3), (98.9, 113.3), (107.0, 116.4), (100.4, 118.5), (107.4, 119.0)]
@@ -186,5 +187,5 @@ out = {}
 for n, legs in res.items():
     if n in fails or len(legs) != len(LEGS[n]): continue
     out[n] = [[l, *s] for i in sorted(legs) for l, segs in [legs[i]] for s in segs]
-json.dump({'gap': out, 'fails': fails, 'swapvias': [[x, y, n] for x, y, n in SWV if n in out]}, open(OUT, 'w'))
+pg.write_json(OUT, {'gap': out, 'fails': fails, 'swapvias': [[x, y, n] for x, y, n in SWV if n in out]})
 print('gap realized', len(out), 'fails', [f.replace('DRAM_', '') for f in fails])

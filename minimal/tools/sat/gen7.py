@@ -13,6 +13,7 @@ Every route: <=2 vias, monotone in y (except the local B.Cu stub inside the U2 f
 B.Cu only for <=3 mm escapes.  Output: opts.json
 """
 import json, math, itertools, sys, collections
+import satio as pg
 import numpy as np
 from numba import njit
 
@@ -384,4 +385,4 @@ pairs = sorted({(min(a, b), max(a, b)) for a, b in pairs})
 print('options', len(ALL), 'conflict pairs', len(pairs))
 for o in ALL:
     o['segs'] = [list(s) for s in o['segs']]; o['vias'] = [list(v) for v in o['vias']]
-json.dump({'opts': ALL, 'conf': pairs, 'YA': YA, 'YB': YB, 'mode': MODE}, open(sys.argv[3] if len(sys.argv) > 3 else 'opts7.json', 'w'))
+pg.write_json(sys.argv[3] if len(sys.argv) > 3 else 'opts7.json', {'opts': ALL, 'conf': pairs, 'YA': YA, 'YB': YB, 'mode': MODE})

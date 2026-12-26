@@ -6,10 +6,12 @@ For every unrouted net: fix all routed nets to their solved states, force the ne
   3) else                                     -> no legal path at all (reach / walls / via budget / sites).
 usage: blockers.py model.json solution.json out.json [--vias N] [--lane strict|relaxed] [--swaps 0|1]
 """
-import json, sys, argparse, os
+import sys, argparse, os
 from collections import defaultdict
 sys.path.insert(0, os.path.dirname(__file__))
 from solve_topo import build_and_solve
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
 def as_states(sol):
     F = {}
@@ -33,7 +35,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('model'); ap.add_argument('sol'); ap.add_argument('out')
     ap.add_argument('--vias', type=int, default=2); ap.add_argument('--lane', default='relaxed'); ap.add_argument('--swaps', type=int, default=0)
     a = ap.parse_args()
-    M = json.load(open(a.model)); S0 = json.load(open(a.sol))
+    M = pg.read_json(a.model); S0 = pg.read_json(a.sol)
     G = {g['id']: g for g in M['gaps']}; L = M['lines']
     F = as_states(S0)
     out = {}
@@ -73,4 +75,4 @@ if __name__ == '__main__':
                 rep = dict(kind='no-path', note='no route within reach/walls/via budget/sites even ignoring other nets\' order and capacity')
         out[n] = rep
         print(n, rep['kind'], (rep.get('gaps') or rep.get('crosses') or rep.get('note')), flush=True)
-    json.dump(out, open(a.out, 'w'), indent=1)
+    pg.write_json(a.out, out, indent=1)

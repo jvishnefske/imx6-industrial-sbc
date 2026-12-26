@@ -1,12 +1,14 @@
 """Render a topological solution (route plan) to PNGs: combined and one per layer.
 usage: kpy.sh render_plan.py geo.json model.json solution.json out_prefix [title]"""
-import json, sys, os
+import sys, os
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(__file__))
 from plan_geom import sketch
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
 GEO, MOD, SOL, OUT = sys.argv[1:5]; TITLE = sys.argv[5] if len(sys.argv) > 5 else ''
-geo = json.load(open(GEO)); M = json.load(open(MOD)); S = json.load(open(SOL))
+geo = pg.read_json(GEO); M = pg.read_json(MOD); S = pg.read_json(SOL)
 nets, cong, vias = sketch(M, S)
 X0, X1, Y0, Y1, SC = 92.5, 113.5, 103.6, 130.2, 40
 W, H = int((X1 - X0) * SC), int((Y1 - Y0) * SC) + 30
@@ -36,7 +38,7 @@ def draw(layers, fname):
         d.ellipse([x - r, y - r, x + r, y + r], outline=(255, 255, 255), width=2)
     d.text((6, H - 22), '%s  layers: %s   B=blue  In1=yellow  In4=purple  white=via' % (TITLE, '+'.join(layers)),
            fill=(220, 220, 220), font=font)
-    im.save(fname)
+    im.save(pg.path(fname))
 
 draw(['B', 'I1', 'I4'], OUT + '_all.png')
 for l in ('B', 'I1', 'I4'): draw([l], OUT + '_%s.png' % l)

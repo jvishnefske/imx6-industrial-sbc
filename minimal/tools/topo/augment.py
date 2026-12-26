@@ -5,17 +5,19 @@ fixed, then repeatedly free a neighbourhood (the routed nets whose x-span overla
 and re-solve; accept only strict improvements. Every accepted state is a full solution of the model.
 usage: augment.py model.json base_fixed.json out.json --vias N --lane strict|relaxed --swaps 0|1 --budget SEC
 """
-import json, sys, os, argparse, time
+import sys, os, argparse, time
 sys.path.insert(0, os.path.dirname(__file__))
 from solve_topo import build_and_solve
 from blockers import as_states
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
 ap = argparse.ArgumentParser(); ap.add_argument('model'); ap.add_argument('base'); ap.add_argument('out')
 ap.add_argument('--vias', type=int, default=2); ap.add_argument('--lane', default='relaxed')
 ap.add_argument('--swaps', type=int, default=0); ap.add_argument('--budget', type=float, default=1200)
 ap.add_argument('--workers', type=int, default=6); ap.add_argument('--hood', type=int, default=10)
 a = ap.parse_args()
-M = json.load(open(a.model)); base = json.load(open(a.base)); P = M['points']
+M = pg.read_json(a.model); base = pg.read_json(a.base); P = M['points']
 t0 = time.time(); log = []
 
 def solve(fixed, tl):
@@ -49,5 +51,5 @@ while improved and time.time() - t0 < a.budget:
             print('  improved ->', best['routed'], flush=True)
             break
 best['lns_log'] = log
-json.dump(best, open(a.out, 'w'))
+pg.write_json(a.out, best)
 print('final routed', best['routed'], 'lanes', best.get('lanes'), 'swap', best.get('swap'), 'time', round(time.time() - t0))

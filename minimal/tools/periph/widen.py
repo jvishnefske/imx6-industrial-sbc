@@ -13,8 +13,11 @@ from kopt import model as M
 from kopt.rules import Rules
 from kopt.obstacles import Obstacles, TOL
 from kopt.config import net_match
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
-pcb, rx, widths = sys.argv[1], re.compile(sys.argv[2]), [float(x) for x in sys.argv[3].split(',')]
+pcb, rx, widths = pg.path(sys.argv[1]), re.compile(sys.argv[2]), [float(x) for x in sys.argv[3].split(',')]
 b = pcbnew.LoadBoard(pcb)
 m = M.extract(pcb, b)
 rules = Rules(m)
@@ -54,10 +57,7 @@ for tr in b.GetTracks():
     u = tr.m_Uuid.AsString()
     if u in cur and abs(pcbnew.ToMM(tr.GetWidth()) - cur[u]) > 1e-9:
         tr.SetWidth(pcbnew.FromMM(cur[u]))
-pro = pcb[:-10] + '.kicad_pro'
-keep = open(pro, 'rb').read()
-pcbnew.SaveBoard(pcb, b, True)
-open(pro, 'wb').write(keep)
+pg.save_board(pcbnew, pcb, b)
 hist = {}
 for w in cur.values():
     hist[w] = hist.get(w, 0) + 1

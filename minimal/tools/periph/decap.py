@@ -9,9 +9,12 @@ import sys
 import pcbnew
 import shapely
 from shapely.affinity import translate
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
 MM, mm = pcbnew.FromMM, pcbnew.ToMM
-pcb, pairs = sys.argv[1], [a.split('=') for a in sys.argv[2:]]
+pcb, pairs = pg.path(sys.argv[1]), [a.split('=') for a in sys.argv[2:]]
 b = pcbnew.LoadBoard(pcb)
 edge_clr = mm(b.GetDesignSettings().m_CopperEdgeClearance)
 ps = pcbnew.SHAPE_POLY_SET(); b.GetBoardPolygonOutlines(ps, True)
@@ -93,7 +96,4 @@ for cap, target in pairs:
     d, x, y, rot = best
     f.SetOrientationDegrees(rot); f.SetPosition(pcbnew.VECTOR2I(MM(round(x, 3)), MM(round(y, 3))))
     print(f'{cap} -> {target}: ({x:.2f}, {y:.2f}) rot {rot}, pad {d:.2f} mm from the pin')
-pro = pcb[:-10] + '.kicad_pro'
-keep = open(pro, 'rb').read()
-pcbnew.SaveBoard(pcb, b, True)
-open(pro, 'wb').write(keep)
+pg.save_board(pcbnew, pcb, b)

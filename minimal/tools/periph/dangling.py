@@ -6,8 +6,11 @@ import re
 import sys
 
 import pcbnew
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
-pcb, rx = sys.argv[1], re.compile(sys.argv[2])
+pcb, rx = pg.path(sys.argv[1]), re.compile(sys.argv[2])
 b = pcbnew.LoadBoard(pcb)
 total = 0
 while True:
@@ -20,8 +23,5 @@ while True:
     for t in rm:
         b.Delete(t)
     total += len(rm)
-pro = pcb[:-10] + '.kicad_pro'
-keep = open(pro, 'rb').read()
-pcbnew.SaveBoard(pcb, b, True)
-open(pro, 'wb').write(keep)
+pg.save_board(pcbnew, pcb, b)
 print('dangling tracks removed', total)

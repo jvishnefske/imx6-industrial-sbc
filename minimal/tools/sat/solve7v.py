@@ -4,6 +4,7 @@ CP-SAT: maximum routable DDR nets under <=2 vias, monotone, planar-per-layer gap
 usage: py_sat.sh solve.py [--lanes strict|relaxed] [--time 120] [--out sol.json]
 """
 import json, sys, itertools, collections, argparse, time
+import satio as pg
 from ortools.sat.python import cp_model
 
 ap = argparse.ArgumentParser()
@@ -20,7 +21,7 @@ ap.add_argument('--ym', type=float, default=115.8)
 ap.add_argument('--cvs', type=float, default=0.32)   # swap via (0.35/0.15) centre to other-net track centre
 A = ap.parse_args()
 
-D = json.load(open(A.opts)); OPTS = D['opts']; CONF = D['conf']; YA, YB = D['YA'], D['YB']
+D = pg.read_json(A.opts); OPTS = D['opts']; CONF = D['conf']; YA, YB = D['YA'], D['YB']
 _NI = json.load(open('nets.json'))
 def _xr(o):
     xs = [v for s in o['segs'] for v in (s[1], s[3])] + [v[0] for v in o['vias']]
@@ -194,7 +195,7 @@ for p, q in PAIRS:
 
 KEEP = []
 if A.keep:
-    K_ = json.load(open(A.keep)); KEEP = K_['routed']
+    K_ = pg.read_json(A.keep); KEEP = K_['routed']
     for n in KEEP:
         m.Add(R[n] == 1); m.AddHint(R[n], 1); m.AddHint(LU[n], 1 if K_['layer'][n] == 'I4' else 0)
     if 'sel_key' in K_:
@@ -217,6 +218,6 @@ if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
     print('unrouted:', sorted(short(n) for n in NETS if n not in routed))
     LAYOF = {n: ('I4' if sv.Value(LU[n]) else 'I1') for n in routed}; LAYL = {n: ('I4' if sv.Value(LL[n]) else 'I1') for n in routed}
     print('swaps', sorted(short(n) for n in routed if sv.Value(SW[n])))
-    json.dump({'sel': sel, 'routed': routed, 'XA': {n: sv.Value(XA[n]) / S for n in routed}, 'XB': {n: sv.Value(XB[n]) / S for n in routed},
+    pg.write_json(A.out, {'sel': sel, 'routed': routed, 'XA': {n: sv.Value(XA[n]) / S for n in routed}, 'XB': {n: sv.Value(XB[n]) / S for n in routed},
                'layer': LAYOF, 'layer_lo': LAYL, 'XM': {n: sv.Value(XM[n]) / S for n in routed}, 'YM': YM,
-               'swap': [n for n in routed if sv.Value(SW[n])]}, open(A.out, 'w'))
+               'swap': [n for n in routed if sv.Value(SW[n])]})

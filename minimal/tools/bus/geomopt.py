@@ -22,8 +22,10 @@ Objective (lexicographic, also reported weighted):
 
 usage: py_sat.sh geomopt.py lat_sol.json bounds.json out_sol.json [--weighted]
 """
-import json, sys, math, collections, time, argparse
+import json, os, sys, math, collections, time, argparse
 from ortools.linear_solver import pywraplp
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
 SQ2 = math.sqrt(2)
 CLR = 0.09
@@ -36,11 +38,11 @@ GROUPS = {
 PAIRS = [('DQS0_P', 'DQS0_N'), ('DQS1_P', 'DQS1_N'), ('CLK1_P', 'CLK1_N')]
 
 ap = argparse.ArgumentParser()
-ap.add_argument('sol'); ap.add_argument('bounds'); ap.add_argument('out')
+ap.add_argument('sol', type=pg.path); ap.add_argument('bounds', type=pg.path); ap.add_argument('out', type=pg.path)
 ap.add_argument('--weighted', action='store_true')
 ap.add_argument('--g0', type=float, default=111.2); ap.add_argument('--g1', type=float, default=121.2)
 a = ap.parse_args()
-S = json.load(open(a.sol)); B = json.load(open(a.bounds))
+S = pg.read_json(a.sol); B = pg.read_json(a.bounds)
 ys = S['ys']; X0, ST = 94.0, 0.1
 G0, G1 = a.g0, a.g1
 short = lambda n: n.replace('DRAM_', '')
@@ -55,7 +57,8 @@ P = {}
 for n in nets:
     p = S['nets'][n]
     p['xs'] = [X0 + ST * i for i in p['x']]
-    p['js'] = list(range(p['j1'], p['j2'] + 1))
+    j1 = pg.bounded(p['j1'], 0, len(ys) - 1); j2 = pg.bounded(p['j2'], 0, len(ys) - 1)
+    p['js'] = list(range(j1, j2 + 1))
     P[n] = p
 
 
@@ -285,5 +288,5 @@ out['stats'] = dict(
     before=dict(group_max={g: round(v, 3) for g, v in before[1].items()}, lateral=round(before[2], 3), bends=before[3]),
     after=dict(group_max={g: round(v, 3) for g, v in after[1].items()}, lateral=round(after[2], 3), bends=after[3]),
     skew_deficit_mm=skew)
-json.dump(out, open(a.out, 'w'), indent=1)
+pg.write_json(a.out, out, indent=1)
 print(json.dumps(out['stats'], indent=1))

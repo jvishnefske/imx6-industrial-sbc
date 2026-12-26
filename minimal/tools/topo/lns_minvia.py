@@ -7,17 +7,19 @@ A move is accepted only if it is lexicographically better. A final straightening
 nets and minimises lateral travel with everything above it held.
 usage: lns_minvia.py model.json base_states.json out.json [--budget 3600] [--hood 10] [--workers 8]
 """
-import json, sys, os, argparse, time
+import sys, os, argparse, time
 sys.path.insert(0, os.path.dirname(__file__))
 from solve_topo import build_and_solve
 from blockers import as_states
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
 ap = argparse.ArgumentParser(); ap.add_argument('model'); ap.add_argument('base'); ap.add_argument('out')
 ap.add_argument('--budget', type=float, default=3600); ap.add_argument('--hood', type=int, default=10)
 ap.add_argument('--workers', type=int, default=8); ap.add_argument('--lane', default='relaxed')
 ap.add_argument('--swaps', type=int, default=1); ap.add_argument('--straighten', type=float, default=900)
 a = ap.parse_args()
-M = json.load(open(a.model)); base = json.load(open(a.base)); P = M['points']
+M = pg.read_json(a.model); base = pg.read_json(a.base); P = M['points']
 t0 = time.time(); log = []
 
 
@@ -98,6 +100,6 @@ while time.time() - t1 < a.straighten and i < len(nets):
     if ok: best = r
     i += win // 2
 best['lns_log'] = log
-json.dump(best, open(a.out, 'w'))
+pg.write_json(a.out, best)
 print('final routed %d n3 %d moved %s vias %d lateral %.1f time %d' % (best['routed'], best['n3'], best['moved'], best['nvias'],
       best['lateral'], time.time() - t0))

@@ -3,11 +3,12 @@ usage: python3 chan.py sol.json opts.json [gap.json]
 For every pair of neighbouring obstacles on a layer (inner: vias; B.Cu: BGA lands, VIP lands share the land)
 count the other-net tracks that pass between them (cross the centre-centre line), then classify the rules
 needed for that many tracks at that centre spacing."""
-import json, math, sys, collections
+import math, sys, collections
+import satio as pg
 
-SOL = json.load(open(sys.argv[1])); D = json.load(open(sys.argv[2]))
-GAP = json.load(open(sys.argv[3]))['gap'] if len(sys.argv) > 3 else {}
-G = json.load(open('geo.json'))
+SOL = pg.read_json(sys.argv[1]); D = pg.read_json(sys.argv[2])
+GAP = pg.read_json(sys.argv[3])['gap'] if len(sys.argv) > 3 else {}
+G = pg.read_json('geo.json')
 OPTS = D['opts']
 
 def cross(a, b, c, d):
@@ -90,7 +91,7 @@ for (layer, cls, n) in sorted(summ):
     seen.add((kind, cls, n))
     print(f'  {kind:4s} {cls:5s} {n} tracks @ {d} mm:')
     for r in classify(d, n, kind): print('      w/s %.3f/%.3f keep-out<=%.3f -> %s' % r)
-json.dump({'inner': res, 'B': resB}, open(sys.argv[1].replace('.json', '_chan.json'), 'w'))
+pg.write_json(sys.argv[1].replace('.json', '_chan.json'), {'inner': res, 'B': resB})
 
 # ---- per-channel realizability with the ACTUAL via sizes (fixed vias from geo, new vias 0.35/0.15) ----
 size = {}

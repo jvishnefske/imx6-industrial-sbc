@@ -4,8 +4,11 @@ usage: python3 remap.py old_model.json old_solution.json new_model.json out_stat
 Writes {net: [[kind, id(, layer)], ...]} valid in the new model (fixed/hint format). Nets that can't be mapped
 on some line are reported and dropped.
 """
-import json, sys
+import sys
 from collections import defaultdict
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
 
 def remap(MA, SA, MB):
@@ -43,7 +46,7 @@ def remap(MA, SA, MB):
 
 
 if __name__ == '__main__':
-    MA, SA, MB = (json.load(open(f)) for f in sys.argv[1:4])
+    MA, SA, MB = (pg.read_json(f) for f in sys.argv[1:4])
     out, bad = remap(MA, SA, MB)
-    json.dump(out, open(sys.argv[4], 'w'))
+    pg.write_json(sys.argv[4], out)
     print('mapped', len(out), 'dropped', bad)

@@ -19,6 +19,8 @@ import sys
 import xml.etree.ElementTree as ET
 
 import pcbnew
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
 FD = os.environ['KICAD10_FOOTPRINT_DIR']
 LIB, NAME = 'Connector_FFC-FPC', 'Hirose_FH12-36S-0.5SH_1x36-1MP_P0.50mm_Horizontal'
@@ -30,10 +32,7 @@ EDGE_Y = 150.0
 
 
 def save(b, path):
-    pro = path[:-len('.kicad_pcb')] + '.kicad_pro'
-    keep = open(pro, 'rb').read()
-    pcbnew.SaveBoard(path, b, True)
-    open(pro, 'wb').write(keep)
+    pg.save_board(pcbnew, path, b)
 
 
 def net(b, name):
@@ -48,9 +47,9 @@ def pad(fp, num):
 
 
 def prep(d, netlist, dy, front=FRONT):
-    pcb = os.path.join(d, 'rex.kicad_pcb')
+    pcb = pg.path(os.path.join(d, 'rex.kicad_pcb'))
     b = pcbnew.LoadBoard(pcb)
-    t = ET.parse(netlist)
+    t = ET.parse(pg.path(netlist))
     comp = next(c for c in t.iter('comp') if c.get('ref') == 'J11')
     props = {p.get('name'): p.get('value') for p in comp.findall('property')}
     padnet = {}
@@ -131,7 +130,7 @@ def prep(d, netlist, dy, front=FRONT):
 
 
 def post(d):
-    pcb = os.path.join(d, 'rex.kicad_pcb')
+    pcb = pg.path(os.path.join(d, 'rex.kicad_pcb'))
     b = pcbnew.LoadBoard(pcb)
     for z in list(b.Zones()):
         if z.GetIsRuleArea() and z.GetZoneName() == 'kopt-motor-corridor':

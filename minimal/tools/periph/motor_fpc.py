@@ -5,13 +5,14 @@ south-side group drops straight into the connector and the east/north groups wra
 planar parallel bus (no crossings, one layer). GND pins at both ends and wherever the chip has a GND pin in the
 sequence (25, 32, 47) act as return/guard lines between half-bridge groups. Mounting pads -> GND.
 Edits sheet [21] in place (argv[1] = minimal/). J11 keeps its symbol UUID so the board path stays valid."""
-import sys, os, re
+import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sch import parse_top, find, first, unq, prop, R, libpins, sym_pins
-from schlib import (SY, lib_block, embed, sym_pins_from_block, symbol_inst, label_txt, noconnect_txt,
-                    text_txt, label_angle_for_pin, block_span, fnum)
+from sch import parse_top, first, unq, prop, R, libpins, sym_pins
+from sheetedit import add_libsym, sheet_path, max_pwr, place, delete_spans
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
-D = sys.argv[1]
+D = pg.path(sys.argv[1])
 F21 = D + '/[21] - PERIPHERALS.kicad_sch'
 F13 = D + '/[13] - ETHERNET PHY-SchDoc.kicad_sch'
 GND, V25 = 'P:power:GND', 'P:power:+2V5'
@@ -28,48 +29,8 @@ J11['MP'] = GND
 assert len(SEQ) == 36 and sorted(set(SEQ) - {'GND', 'VM', 'DRAIN'}) == sorted(
     ['%s%d' % (g, k) for g in ('GH', 'SH', 'GL') for k in range(1, 9)] + ['SP1', 'SN1', 'SP2', 'SN2'])
 
-def lib(libid):
-    lb, name = libid.split(':')
-    blk = embed(lib_block(SY + lb + '.kicad_sym', name), libid)
-    return blk, sym_pins_from_block(blk)
-
-def add_libsym(t, libid, blk):
-    if '(symbol "%s"' % libid in t: return t
-    i = t.find('\t(lib_symbols\n') + len('\t(lib_symbols\n')
-    return t[:i] + '\t\t' + blk.replace('\n', '\n\t') + '\n' + t[i:]
-
-def sheet_path(t):
-    m = re.search(r'\(instances\s*\(project "rex"\s*\(path "([^"]+)"', t)
-    return m.group(1)
-
-def max_pwr(t):
-    return max([int(x) for x in re.findall(r'"#PWR0?(\d+)"', t)] + [0])
-
-def place(libid, ref, value, fp, x, y, nets, path, pwr, lcsc=None, dnp=False, extra=None):
-    """symbol + a label / power symbol / no-connect at every pin (rot 0)"""
-    blk, pins = lib(libid)
-    out = [symbol_inst(libid, ref, value, fp, x, y, [p[0] for p in pins], path, lcsc=lcsc, dnp=dnp, extra=extra)]
-    need = {libid: blk}
-    for num, px, py, ang in pins:
-        X, Y = x + px, y - py
-        net = nets[num]
-        if net == 'NC': out.append(noconnect_txt(X, Y))
-        elif net.startswith('P:'):
-            plib = net[2:]; pblk, ppins = lib(plib); need[plib] = pblk
-            out.append(symbol_inst(plib, '#PWR0%d' % pwr[0], plib.split(':')[1], '', X, Y, [ppins[0][0]], path, inbom=False)); pwr[0] += 1
-        elif net.startswith('G:'): out.append(label_txt('global_label', net[2:], X, Y, label_angle_for_pin(ang)))
-        else: out.append(label_txt('label', net[2:], X, Y, label_angle_for_pin(ang)))
-    return ''.join(out), need
-
-def delete_spans(t, spans):
-    for s, e in sorted(set(spans), reverse=True):
-        while s > 0 and t[s - 1] == '\t': s -= 1
-        if t[e:e + 1] == '\n': e += 1
-        t = t[:s] + t[e:]
-    return t
-
 # ------------------------------------------------------------------ sheet 21: J11 + SO1/SO2
-t = open(F21).read()
+t = pg.read_text(F21)
 root, sp = parse_top(t)
 lp = libpins(root)
 path21 = sheet_path(t)
@@ -103,6 +64,6 @@ txt = txt[:i + 7] + old_uuid + txt[j:]                      # keep J11 UUID -> b
 for libid, blk in need.items(): t = add_libsym(t, libid, blk)
 k = t.rfind('\t(embedded_fonts'); t = t[:k] + txt + t[k:]
 t = t.replace('with 2x18 power-stage breakout', 'with 36-way 0.5 mm FPC power-stage breakout')
-open(F21, 'w').write(t)
+pg.write_text(F21, t)
 print('J11 rebuilt at', jx, jy, 'uuid kept', old_uuid)
 

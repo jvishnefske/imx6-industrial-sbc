@@ -8,10 +8,12 @@ only if it is exactly clean (shapely, 0.09 clearance) against fixed copper and e
 
 usage: kpy_geo.sh regularize.py board_prebus.kicad_pcb lp.json out.json [--pitch 0.2] [--report r.json]
 """
-import sys, json, math, argparse
+import sys, math, argparse
 import shapely
 from shapely import STRtree
 sys.path.insert(0, __import__('os').path.dirname(__file__))
+sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__file__), '..'))
+import pathguard as pg
 import features as F
 import busroute as BR
 
@@ -23,7 +25,7 @@ ap.add_argument('--maxgap', type=float, default=0.45, help='max x gap between ne
 ap.add_argument('--maxdshift', type=float, default=0.8, help='max difference of lateral shift inside a bus (mm)')
 ap.add_argument('--report')
 a = ap.parse_args()
-S = json.load(open(a.sol))
+S = pg.read_json(a.sol)
 G0, G1 = a.g0, a.g1
 isddr = lambda n: 'DRAM_' in n and 'VREF' not in n and 'ZQ' not in n
 LMAP = {'I1': 'I1', 'I4': 'I4', 'B': 'B'}
@@ -128,8 +130,8 @@ for l, grp in groups:
         new = [[l, [t.x1, t.y1], [t.x2, t.y2]] for t in f.tracks if t.net == n]
         nets[n]['segs'] = keep + new
     rep.append(dict(bus=spec['name'], layer=l, kept=True, lanes=len(grp), pitch=a.pitch, bends=len(f.spine) - 2))
-json.dump(S, open(a.out, 'w'))
+pg.write_json(a.out, S)
 for r in rep:
     print(r)
 if a.report:
-    json.dump(rep, open(a.report, 'w'), indent=1)
+    pg.write_json(a.report, rep, indent=1)

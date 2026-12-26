@@ -8,9 +8,12 @@ import sys
 
 import pcbnew
 import shapely
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
 MM, mm = pcbnew.FromMM, pcbnew.ToMM
-pcb, refs = sys.argv[1], sys.argv[2].split(',')
+pcb, refs = pg.path(sys.argv[1]), sys.argv[2].split(',')
 b = pcbnew.LoadBoard(pcb)
 clr = mm(b.GetDesignSettings().m_SilkClearance) + 0.05
 E = b.GetBoardEdgesBoundingBox()
@@ -65,8 +68,5 @@ for ref in refs:
             print(ref, repr(t.GetText()), 'no free spot', '(hidden)' if t is f.Reference() else '')
         else:
             moved += 1
-pro = pcb[:-10] + '.kicad_pro'
-keep = open(pro, 'rb').read()
-pcbnew.SaveBoard(pcb, b, True)
-open(pro, 'wb').write(keep)
+pg.save_board(pcbnew, pcb, b)
 print('silk texts moved', moved)

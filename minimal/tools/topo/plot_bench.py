@@ -4,10 +4,13 @@ as hollow markers at the limit (their true time is longer) and excluded from the
 usage: python3 plot_bench.py bench.json out.png [--x cp_constraints]"""
 import json, sys, math, argparse
 from PIL import Image, ImageDraw, ImageFont
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
 ap = argparse.ArgumentParser(); ap.add_argument('bench'); ap.add_argument('out'); ap.add_argument('--x', default='cp_constraints'); ap.add_argument('--model', default='exp')
 a = ap.parse_args()
-rows = [r for r in json.load(open(a.bench)) if r.get(a.x) and r.get('solve_s')]
+rows = [r for r in pg.read_json(a.bench) if r.get(a.x) and r.get('solve_s')]
 solved = [r for r in rows if r['status'] == 'OPTIMAL']
 capped = [r for r in rows if r['status'] != 'OPTIMAL']
 
@@ -49,7 +52,7 @@ for v in xt:
     d.text((X(v), H - B + 10), '{:,}'.format(v), fill=INK2, font=f_a, anchor='ma')
 for e in range(int(math.log10(y0)), int(math.log10(y1)) + 1):
     d.line([(L, Y(10 ** e)), (W - R, Y(10 ** e))], fill=GRID, width=1)
-    lab = ('%g s' % 10 ** e) if 10 ** e < 1000 else ('%g s' % 10 ** e)
+    lab = '%g s' % 10 ** e
     d.text((L - 10, Y(10 ** e)), lab, fill=INK2, font=f_a, anchor='rm')
 d.line([(L, H - B), (W - R, H - B)], fill=INK2, width=1)
 d.text((L + (W - L - R) / 2, H - 45), ('Model size: CP-SAT constraints' + ('' if EXP else ' (log scale)')) if a.x == 'cp_constraints' else a.x,
@@ -90,6 +93,6 @@ d.ellipse([lx1, ly0 - 7, lx1 + 14, ly0 + 7], outline=C2, width=3); d.text((lx1 +
 lx2 = lx1 + 360
 d.line([(lx2, ly0), (lx2 + 10, ly0)], fill=INK2, width=2); d.line([(lx2 + 16, ly0), (lx2 + 26, ly0)], fill=INK2, width=2)
 d.text((lx2 + 34, ly0), 'Exponential fit' if EXP else 'Power-law fit', fill=INK, font=f_l, anchor='lm')
-im.save(a.out)
-json.dump(fit, open(a.out.rsplit('.', 1)[0] + '_fit.json', 'w'), indent=1)
+im.save(pg.path(a.out))
+pg.write_json(a.out.rsplit('.', 1)[0] + '_fit.json', fit, indent=1)
 print(json.dumps(fit, indent=1))

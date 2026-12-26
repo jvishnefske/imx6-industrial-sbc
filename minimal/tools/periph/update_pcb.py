@@ -1,13 +1,15 @@
 # Board-update tools for the peripherals pass (2026-11-20)
 """Update board from new netlist (like 'Update PCB from Schematic') + rule placement of new/reworked parts.
 usage: kpy_geo.sh update_pcb.py in.kicad_pcb netlist.xml wip_dir out.kicad_pcb"""
-import sys, os, re, math, json
+import sys, os, re, math
 import pcbnew
 import xml.etree.ElementTree as ET
 from shapely.geometry import box as sbox
 from shapely.strtree import STRtree
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
-IN, NETF, WIP, OUT = sys.argv[1:5]
+IN, NETF, WIP, OUT = (pg.path(x) for x in sys.argv[1:5])
 MM = pcbnew.FromMM; mm = pcbnew.ToMM
 FD = '/nix/store/rf24l1v1pqvnvf31kdy21jgif6micyi4-kicad-footprints-9969403365/share/kicad/footprints'
 b = pcbnew.LoadBoard(IN)
@@ -262,7 +264,8 @@ for r in sorted(r for r in SHEET21 if r not in LOG):
 
 for f in to_remove: b.Remove(f)
 b.Save(OUT)
-json.dump(dict(removed=removed, replaced=replaced, added=added, n_updated=len(updated), place=LOG), open(OUT + '.json', 'w'), indent=1)
+pg.write_json(OUT + '.json', {'removed': removed, 'replaced': replaced, 'added': added, 'n_updated': len(updated), 'place': LOG},
+              indent=1)
 print('removed', len(removed), removed)
 print('replaced', replaced)
 print('added', len(added))

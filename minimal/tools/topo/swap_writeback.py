@@ -4,12 +4,14 @@ usage: python3 swap_writeback.py sheet04.kicad_sch swaps.json
   swaps.json: {"<U2 ball>": ["<old net>", "<new net>"], ...} (realize.py report 'swaps')
 All edits are applied at once by span, so names never clash mid-swap.
 """
-import sys, os, json, collections
+import sys, os, collections
 sys.path.insert(0, os.path.dirname(__file__))
 from sch import parse_top, find, first, prop, unq, R, libpins, sym_pins
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
-F, SW = sys.argv[1], json.load(open(sys.argv[2]))
-text = open(F).read(); root, spans = parse_top(text); lp = libpins(root)
+F, SW = sys.argv[1], pg.read_json(sys.argv[2])
+text = pg.read_text(F); root, spans = parse_top(text); lp = libpins(root)
 wires, labels, pins = [], [], collections.defaultdict(list)
 for node, s, e in spans:
     k = node[0]
@@ -43,4 +45,4 @@ for ball, (old, new) in SW.items():
     edits.append((s, e, blk.replace('(label "%s"' % old, '(label "%s"' % new, 1)))
     print(ball, old, '->', new)
 for s, e, blk in sorted(edits, reverse=True): text = text[:s] + blk + text[e:]
-open(F, 'w').write(text); print('labels edited', len(edits))
+pg.write_text(F, text); print('labels edited', len(edits))

@@ -13,8 +13,11 @@ Objective: nets with 3 vias >> total vias >> bends >> lateral movement.
 
 usage: py_sat.sh solve_lat.py lat.json sol.json [--time S] [--win N] [--nets a,b] [--hint sol.json]
 """
-import json, sys, argparse, collections, time
+import sys, argparse, collections, time
 from ortools.sat.python import cp_model
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
 ap = argparse.ArgumentParser()
 ap.add_argument('lat'); ap.add_argument('out')
@@ -32,7 +35,7 @@ ap.add_argument('--relax-escape', default='', help='concession: nets exempt from
 ap.add_argument('--gapF', default='', help='concession: A/C nets allowed on F.Cu (needs FCU=1 lattice)')
 ap.add_argument('--maxvia', default='', help='concession: NET:K,... per-net via limit (overrides allow3)')
 a = ap.parse_args()
-L = json.load(open(a.lat))
+L = pg.read_json(a.lat)
 X0, Y0, ST, NX = L['X0'], L['Y0'], L['STEP'], L['NX']
 G0, G1, BAND = L['GAP_Y0'], L['GAP_Y1'], L['BAND']
 LAY = L.get('layers', ['B', 'I1', 'I4']); NL = len(LAY); FI = LAY.index('F') if 'F' in LAY else None
@@ -291,19 +294,21 @@ for n in nets:
             terms.append(20 * bd)                                   # corner between steps
 m.Minimize(sum(terms))
 if a.fix:
-    Fx = json.load(open(a.fix))
+    Fx = pg.read_json(a.fix)
     for n, p in Fx['nets'].items():
         if n not in span:
             continue
-        for q, j in enumerate(range(p['j1'], p['j2'] + 1)):
+        j1 = pg.bounded(p['j1'], 0, NJ - 1)
+        for q, j in enumerate(range(j1, pg.bounded(p['j2'], 0, NJ - 1) + 1)):
             m.Add(X[n, j] == p['x'][q])
             if j < p['j2']:
                 l = LAY.index(p['layer'][q])
                 m.Add(LB[n, j][l] == 1)
 if a.hint:
-    H = json.load(open(a.hint))
+    H = pg.read_json(a.hint)
     for n, p in H['nets'].items():
-        for j, i in zip(range(p['j1'], p['j2'] + 1), p['x']):
+        j1 = pg.bounded(p['j1'], 0, NJ - 1)
+        for j, i in zip(range(j1, pg.bounded(p['j2'], 0, NJ - 1) + 1), p['x']):
             if (n, j) in X:
                 m.AddHint(X[n, j], i)
 pr = m.Proto()
@@ -333,6 +338,6 @@ for n in nets:
                           layer=[LAY[[s.Value(b) for b in LB[n, j]].index(1)] for j in range(j1, j2)],
                           vias=[j for j in range(j1, j2 + 1) if (n, j) in VB and s.Value(VB[n, j])],
                           nvia=s.Value(nvia[n]))
-json.dump(out, open(a.out, 'w'))
+pg.write_json(a.out, out)
 h = collections.Counter(v['nvia'] for v in out['nets'].values())
 print('routed', len(out['nets']), 'via histogram', dict(sorted(h.items())), file=sys.stderr)

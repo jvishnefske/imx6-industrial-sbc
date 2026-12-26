@@ -25,18 +25,21 @@ usage:
   kpy_geo.sh busroute.py spec.json --check            # build + check only, print report
   kpy_geo.sh busroute.py spec.json --write out.kicad_pcb
 """
-import sys, json, math, argparse
+import sys, math, argparse
 import shapely
 from shapely import STRtree
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 import features as F
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
 CLR = 0.09
 
 
 def load_obstacles(board, exclude_nets=()):
     import pcbnew
-    b = pcbnew.LoadBoard(board); mm = pcbnew.ToMM
+    b = pcbnew.LoadBoard(pg.path(board)); mm = pcbnew.ToMM
     L = {pcbnew.F_Cu: 'F', pcbnew.B_Cu: 'B', pcbnew.In1_Cu: 'I1', pcbnew.In4_Cu: 'I4'}
     obs = []
     for t in b.GetTracks():
@@ -148,7 +151,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('spec'); ap.add_argument('--check', action='store_true'); ap.add_argument('--write')
     a = ap.parse_args()
-    spec = json.load(open(a.spec))
+    spec = pg.read_json(a.spec)
     nets_all = {n for b in spec['buses'] for n in b['nets']}
     obs = load_obstacles(spec['board'], {n.split('/')[-1] for n in nets_all}) if spec.get('board') else []
     feats = []
@@ -162,7 +165,7 @@ def main():
         print('  ', v)
     if a.write and not bad:
         import pcbnew
-        b = pcbnew.LoadBoard(spec['board'])
+        b = pcbnew.LoadBoard(pg.path(spec['board']))
         nets = {str(k).split('/')[-1]: v for k, v in b.GetNetsByName().items()}
         LN = {'B': pcbnew.B_Cu, 'I1': pcbnew.In1_Cu, 'I4': pcbnew.In4_Cu}
         for f in feats:
@@ -171,8 +174,9 @@ def main():
                 tr.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(t.x1), pcbnew.FromMM(t.y1)))
                 tr.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(t.x2), pcbnew.FromMM(t.y2)))
                 tr.SetWidth(pcbnew.FromMM(t.w)); tr.SetLayer(LN[t.layer]); tr.SetNet(nets[t.net.split('/')[-1]]); b.Add(tr)
-        b.Save(a.write)
-        print('written', a.write)
+        out = pg.path(a.write)
+        b.Save(out)
+        print('written', out)
 
 
 if __name__ == '__main__':
