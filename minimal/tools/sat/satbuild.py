@@ -17,59 +17,79 @@ W = 0.09
 LAYERS = {'B': pcbnew.B_Cu, 'I1': pcbnew.In1_Cu, 'I4': pcbnew.In4_Cu}
 
 
-def build(argv, seg_width, gap_layer_per_segment=False, swap_vias=False, layers=LAYERS):
-    b = pcbnew.LoadBoard(pg.path(argv[1]))
-    sol, opts, gap = (pg.read_json(p) for p in argv[2:5])
-    nets = {str(k): v for k, v in b.GetNetsByName().items()}
-    ok_nets = [n for n in sol['routed'] if n in gap['gap']]
-    count = {'tracks': 0, 'vias': 0}
+class Builder:
+    """One board, the solution / options / gap files named on the command line, and the tracks and vias added."""
 
-    def net(n):
-        return nets[[k for k in nets if k.split('/')[-1] == n][0]]
+    def __init__(self, argv, layers):
+        self.board = pcbnew.LoadBoard(pg.path(argv[1]))
+        self.sol, self.opts, self.gap = (pg.read_json(p) for p in argv[2:5])
+        self.out = argv[5]
+        self.layers = layers
+        self.nets = {str(k): v for k, v in self.board.GetNetsByName().items()}
+        self.ok_nets = [n for n in self.sol['routed'] if n in self.gap['gap']]
+        self.tracks = self.vias = 0
 
-    def track(n, l, x1, y1, x2, y2, w=W):
+    def net(self, n):
+        return self.nets[[k for k in self.nets if k.split('/')[-1] == n][0]]
+
+    def track(self, n, l, x1, y1, x2, y2, w=W):
         if abs(x1 - x2) < 1e-6 and abs(y1 - y2) < 1e-6:
             return
-        t = pcbnew.PCB_TRACK(b)
-        t.SetLayer(layers[l])
+        t = pcbnew.PCB_TRACK(self.board)
+        t.SetLayer(self.layers[l])
         t.SetWidth(MM(w))
-        t.SetNet(net(n))
+        t.SetNet(self.net(n))
         t.SetStart(pcbnew.VECTOR2I(MM(x1), MM(y1)))
         t.SetEnd(pcbnew.VECTOR2I(MM(x2), MM(y2)))
-        b.Add(t)
-        count['tracks'] += 1
+        self.board.Add(t)
+        self.tracks += 1
 
-    def via(n, x, y):
-        v = pcbnew.PCB_VIA(b)
+    def via(self, n, x, y):
+        v = pcbnew.PCB_VIA(self.board)
         v.SetViaType(pcbnew.VIATYPE_THROUGH)
         v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
         v.SetWidth(MM(0.35))
         v.SetDrill(MM(0.15))
-        v.SetNet(net(n))
+        v.SetNet(self.net(n))
         v.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y)))
-        b.Add(v)
-        count['vias'] += 1
+        self.board.Add(v)
+        self.vias += 1
 
-    for k in sol['sel']:
-        o = opts['opts'][k]
-        if o['net'] not in ok_nets:
-            continue
-        for s in o['segs']:
-            track(o['net'], s[0], s[1], s[2], s[3], s[4], *seg_width(s))
-        for v in o['vias']:
-            via(o['net'], v[0], v[1])
-    for n in ok_nets:
-        for s in gap['gap'][n]:
-            if gap_layer_per_segment:
-                track(n, s[0], *s[1:])
-            else:
-                track(n, sol['layer'][n], *s)
+    def add_options(self, seg_width):
+        for k in self.sol['sel']:
+            o = self.opts['opts'][k]
+            if o['net'] not in self.ok_nets:
+                continue
+            for s in o['segs']:
+                self.track(o['net'], s[0], s[1], s[2], s[3], s[4], *seg_width(s))
+            for v in o['vias']:
+                self.via(o['net'], v[0], v[1])
+
+    def add_gap(self, layer_per_segment):
+        for n in self.ok_nets:
+            for s in self.gap['gap'][n]:
+                if layer_per_segment:
+                    self.track(n, s[0], *s[1:])
+                else:
+                    self.track(n, self.sol['layer'][n], *s)
+
+    def add_swap_vias(self):
+        for x, y, n in self.gap.get('swapvias', []):
+            if n in self.ok_nets:
+                self.via(n, x, y)
+
+    def save(self):
+        self.board.Save(pg.path(self.out))
+        print('nets', len(self.ok_nets), 'tracks', self.tracks, 'vias', self.vias)
+
+
+def build(argv, seg_width, gap_layer_per_segment=False, swap_vias=False, layers=LAYERS):
+    b = Builder(argv, layers)
+    b.add_options(seg_width)
+    b.add_gap(gap_layer_per_segment)
     if swap_vias:
-        for x, y, n in gap.get('swapvias', []):
-            if n in ok_nets:
-                via(n, x, y)
-    b.Save(pg.path(argv[5]))
-    print('nets', len(ok_nets), 'tracks', count['tracks'], 'vias', count['vias'])
+        b.add_swap_vias()
+    b.save()
 
 
 def no_width(_s):
