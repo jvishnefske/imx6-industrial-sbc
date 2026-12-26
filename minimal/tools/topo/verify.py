@@ -87,4 +87,5 @@ bitswaps = {n: P[s['path'][-1]['id']]['own'] for n, s in S['sol'].items()
 print('nets', len(S['sol']), 'errors', len(err), 'crossings', ncross)
 for e in err[:30]: print(' ', e)
 print('vias per net', dict(sorted(defaultdict(int, {v: sum(1 for s in S['sol'].values() if s['vias'] == v) for v in range(5)}).items())))
-pg.write_json(a.sol.replace('.json', '_verify.json'), dict(errors=err, end_balls={n: P[s['path'][-1]['id']]['own'] for n, s in S['sol'].items()}), indent=1)
+pg.write_json(a.sol.replace('.json', '_verify.json'),
+              {'errors': err, 'end_balls': {n: P[s['path'][-1]['id']]['own'] for n, s in S['sol'].items()}}, indent=1)

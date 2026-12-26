@@ -3,9 +3,7 @@ Legs: one leg YA->YB on the net's layer, or (variant V, swap) two legs YA->YM, Y
 Layers I1, I4, F.  F legs also avoid top-side pads/tracks (geo.json) and keep >= RREF from every In1 track centreline
 (reference rule).  usage: python3 gapgeo7.py sol.json opts.json out.json"""
 import math, sys
-import os
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-import pathguard as pg
+import satio as pg
 
 SOL = pg.read_json(sys.argv[1]); D = pg.read_json(sys.argv[2]); OUT = sys.argv[3]
 YA, YB = D['YA'], D['YB']

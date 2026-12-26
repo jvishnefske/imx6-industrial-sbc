@@ -361,8 +361,9 @@ for n in nets:
         if st['item'] == 'via': add_via(n, st['xc'], st['y'])
 board.Save(pg.path(a.out))
 if a.dumpx:
-    pg.write_json(a.dumpx, {n: [dict(k=st['k'], kind=st['kind'], id=st['id'], l=st['l'], lout=st['lout'], x=X[(n, i)]) for i, st in enumerate(ST[n])]
-               for n in nets})
+    pg.write_json(a.dumpx, {n: [{'k': st['k'], 'kind': st['kind'], 'id': st['id'], 'l': st['l'], 'lout': st['lout'],
+                                 'x': X[(n, i)]} for i, st in enumerate(ST[n])]
+                            for n in nets})
 rep = dict(swaps={b: list(on) for b, on in swapmap.items()}, dropped=dropped, reach=[(v, n, ST[n][i]['kind'], ST[n][i + 1]['kind'], ST[n][i]['y'], ST[n][i]['lout']) for v, n, i in sorted(REACH, reverse=True)],
            nets=len(nets), tracks=nt, vias=nv_, violations=viol, non45=n45, lp_slack=slack, iters=it)
 if a.report: pg.write_json(a.report, rep, indent=1, default=str)

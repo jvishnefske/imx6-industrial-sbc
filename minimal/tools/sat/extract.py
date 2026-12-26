@@ -1,7 +1,5 @@
 import pcbnew, sys, re
-import os
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-import pathguard as pg
+import satio as pg
 b=pcbnew.LoadBoard(pg.path(sys.argv[1])); mm=pcbnew.ToMM
 L={pcbnew.F_Cu:'F',pcbnew.In1_Cu:'I1',pcbnew.In2_Cu:'I2',pcbnew.In3_Cu:'I3',pcbnew.In4_Cu:'I4',pcbnew.B_Cu:'B'}
 def sn(n): return n.split('/')[-1]

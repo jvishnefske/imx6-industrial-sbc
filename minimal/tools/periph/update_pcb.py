@@ -264,7 +264,8 @@ for r in sorted(r for r in SHEET21 if r not in LOG):
 
 for f in to_remove: b.Remove(f)
 b.Save(OUT)
-pg.write_json(OUT + '.json', dict(removed=removed, replaced=replaced, added=added, n_updated=len(updated), place=LOG), indent=1)
+pg.write_json(OUT + '.json', {'removed': removed, 'replaced': replaced, 'added': added, 'n_updated': len(updated), 'place': LOG},
+              indent=1)
 print('removed', len(removed), removed)
 print('replaced', replaced)
 print('added', len(added))

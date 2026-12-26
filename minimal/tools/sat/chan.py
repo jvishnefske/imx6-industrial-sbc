@@ -4,9 +4,7 @@ For every pair of neighbouring obstacles on a layer (inner: vias; B.Cu: BGA land
 count the other-net tracks that pass between them (cross the centre-centre line), then classify the rules
 needed for that many tracks at that centre spacing."""
 import math, sys, collections
-import os
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-import pathguard as pg
+import satio as pg
 
 SOL = pg.read_json(sys.argv[1]); D = pg.read_json(sys.argv[2])
 GAP = pg.read_json(sys.argv[3])['gap'] if len(sys.argv) > 3 else {}

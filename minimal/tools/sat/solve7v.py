@@ -3,11 +3,9 @@
 CP-SAT: maximum routable DDR nets under <=2 vias, monotone, planar-per-layer gap, local geometric conflicts.
 usage: py_sat.sh solve.py [--lanes strict|relaxed] [--time 120] [--out sol.json]
 """
-import sys, itertools, collections, argparse, time
+import json, sys, itertools, collections, argparse, time
+import satio as pg
 from ortools.sat.python import cp_model
-import os
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-import pathguard as pg
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--lanes', default='strict')       # strict: whole lane on one layer; relaxed: any layer
@@ -24,7 +22,7 @@ ap.add_argument('--cvs', type=float, default=0.32)   # swap via (0.35/0.15) cent
 A = ap.parse_args()
 
 D = pg.read_json(A.opts); OPTS = D['opts']; CONF = D['conf']; YA, YB = D['YA'], D['YB']
-_NI = pg.read_json('nets.json')
+_NI = json.load(open('nets.json'))
 def _xr(o):
     xs = [v for s in o['segs'] for v in (s[1], s[3])] + [v[0] for v in o['vias']]
     return min(xs), max(xs)
@@ -34,7 +32,7 @@ for k, o in enumerate(OPTS):
     lo, hi = _xr(o)
     if lo < min(x1, x2) - 2.0 - 1e-6 or hi > max(x1, x2) + 2.0 + 1e-6: _drop.add(k)
 print('options dropped for lateral excursion >2 mm:', len(_drop), 'of', len(OPTS))
-NETS = list(pg.read_json('nets.json'))
+NETS = list(json.load(open('nets.json')))
 GAPV = [(104.6, 112.3), (98.9, 113.3), (107.0, 116.4), (100.4, 118.5), (107.4, 119.0)]
 CV = A.cv          # track centre to gap-via centre (B: 0.1 hole r + 0.2 hole clr + 0.045 hw; A: 0.05+0.15+0.038)
 S = 100            # 0.01 mm units

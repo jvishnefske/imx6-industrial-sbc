@@ -235,9 +235,10 @@ def main(brd_p, nets_p, out_p):
     for v in keep_ddr_vias:
         n = short(v['net'])
         fixed_vip.setdefault(n, []).append([int(round((v['x'] - X0) / STEP)), int(round((v['y'] - Y0) / STEP))])
-    pg.write_json(out_p, dict(X0=X0, Y0=Y0, STEP=STEP, NX=NX, NR=NR, layers=LAYERS,
-                   band_layers=[x for x in os.environ.get('BAND_LAYERS', 'I1,I4').split(',') if x], U1_FIELD_END=U1_FIELD_END,
-                   U2_FIELD_START=U2_FIELD_START, GAP_Y0=GAP_Y0, GAP_Y1=GAP_Y1, BAND=BAND, band=band, seg=seg, via=vconf, term=term, fixed_vip=fixed_vip))
+    pg.write_json(out_p, {'X0': X0, 'Y0': Y0, 'STEP': STEP, 'NX': NX, 'NR': NR, 'layers': LAYERS,
+                          'band_layers': [x for x in os.environ.get('BAND_LAYERS', 'I1,I4').split(',') if x],
+                          'U1_FIELD_END': U1_FIELD_END, 'U2_FIELD_START': U2_FIELD_START, 'GAP_Y0': GAP_Y0, 'GAP_Y1': GAP_Y1,
+                          'BAND': BAND, 'band': band, 'seg': seg, 'via': vconf, 'term': term, 'fixed_vip': fixed_vip})
     print('fixed DDR VIPs', fixed_vip, file=sys.stderr)
 
 

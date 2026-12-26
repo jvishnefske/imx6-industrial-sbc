@@ -1,9 +1,7 @@
 """Gap realization (pure python): per layer, monotone dogleg (vertical, 45deg, vertical) from (xA,YA) to (xB,YB),
 jog height chosen greedily with exact clearance checks.  usage: python3 gapgeo.py sol.json opts.json out.json"""
 import math, sys
-import os
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-import pathguard as pg
+import satio as pg
 
 SOL = pg.read_json(sys.argv[1]); D = pg.read_json(sys.argv[2]); OUT = sys.argv[3]
 YA, YB = D['YA'], D['YB']

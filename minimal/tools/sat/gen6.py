@@ -10,20 +10,18 @@ and compute pairwise conflicts between options of different nets.  Pure numpy (+
 Every route: <=2 vias, monotone in y (except the local B.Cu stub inside the U2 field), F.Cu unused,
 B.Cu only for <=3 mm escapes.  Output: opts.json
 """
-import math, itertools, sys, collections
+import json, math, itertools, sys, collections
+import satio as pg
 import numpy as np
 from numba import njit
-import os
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-import pathguard as pg
 
-G = pg.read_json('geo.json')
+G = json.load(open('geo.json'))
 for _k in ('pads', 'vias'):
     for _o in G[_k]: _o['x'], _o['y'] = round(_o['x'], 4), round(_o['y'], 4)
 for _t in G['tracks']:
     for _c in ('x1', 'y1', 'x2', 'y2'): _t[_c] = round(_t[_c], 4)
-NETS = pg.read_json('nets.json')
-VIPOK = pg.read_json('../r3/vipok.json')
+NETS = json.load(open('nets.json'))
+VIPOK = json.load(open('../r3/vipok.json'))
 
 YA, YB = 112.0, 119.6            # cut lines (inner layers) bounding the order-model gap
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'B'
