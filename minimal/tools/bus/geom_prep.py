@@ -13,9 +13,12 @@ import numpy as np
 import shapely
 from shapely import STRtree
 sys.path.insert(0, __import__('os').path.dirname(__file__))
+sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__file__), '..'))
 import lattice as LT
+import pathguard as pg
 
-brd = json.load(open(sys.argv[1])); nets = json.load(open(sys.argv[2])); sol = json.load(open(sys.argv[3]))
+BRD_P, NETS_P, SOL_P, OUT_P = (pg.path(x) for x in sys.argv[1:5])
+brd = pg.read_json(BRD_P); nets = pg.read_json(NETS_P); sol = pg.read_json(SOL_P)
 ys = sol['ys']
 # rebuild the obstacle sets exactly as lattice.py does (same rules), keeping geometry for interval queries
 cop = {l: [] for l in ('F', 'B', 'I1', 'I4')}; holes = []
@@ -127,5 +130,5 @@ for n, p in sol['nets'].items():
             hi += 0.005
         vb[j] = [round(lo, 4), round(hi, 4)]
     out[n] = dict(steps=steps, vias=vb)
-json.dump(out, open(sys.argv[4], 'w'))
+pg.write_json(OUT_P, out)
 print('bounds for', len(out), 'nets')
