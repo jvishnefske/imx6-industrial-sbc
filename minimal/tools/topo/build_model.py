@@ -12,12 +12,15 @@ usage: python3 build_model.py geo.json nets.json model.json [extra_sites.json]
   geo.json  : tools/sat/extract.py output for the snapshot board
   nets.json : tools/sat/data/nets.json (U1/U2 terminal balls per DDR net)
 """
-import json, math, sys
+import math, sys
 from collections import defaultdict
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
 GEO, NETS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
-G = json.load(open(GEO)); N = json.load(open(NETS))
-EXTRA = json.load(open(sys.argv[4])) if len(sys.argv) > 4 and sys.argv[4] != '-' else []
+G = pg.read_json(GEO); N = pg.read_json(NETS)
+EXTRA = pg.read_json(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] != '-' else []
 MOVE = '--move' in sys.argv     # allow via sites blocked only by movable top-side passives (cost: move the part)
 
 LAYERS = ['B', 'I1', 'I4']
@@ -306,7 +309,7 @@ model = dict(lines=lines, layers=LAYERS, gaps=gaps, points=points, walls=walls, 
              roles={n: role(n) for n in N}, nets=list(N), R_SITE=R_SITE,
              cand_end={n: {'noswap': end_candidates(n, False), 'swap': end_candidates(n, True)} for n in N},
              params=dict(reach_pt=REACH_PT, reach_gap=REACH_GAP, cell=CELL, CL=CL, HC=HC, B_LO=B_LO, B_HI=B_HI, track=dict(field=(0.076, 0.09), gap=(W_GAPTRK, 0.09))))
-json.dump(model, open(OUT, 'w'))
+pg.write_json(OUT, model)
 print('move sites', sum(1 for p in points if p.get('move') and p['layers'] and p['kind']=='site'), 'move VIP balls', sum(1 for p in points if p.get('move') and p['kind']!='site' and p['vipable']),
       'movers', sorted({r for p in points for r in (p.get('move') or []) if p['layers']}))
 print('lines', len(lines), 'gaps', len(gaps), 'points', len(points), 'sites', nsite, 'bad sites', bad_sites,

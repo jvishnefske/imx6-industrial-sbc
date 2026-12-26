@@ -3,13 +3,15 @@ User.1 "Route plan" = all nets; User.2/3/4 = B.Cu / In1 / In4 parts of the plan.
 Labels at shared gaps give the solved left-to-right order; circles mark chosen via sites / VIPs.
 DDR signal tracks and signal vias are stripped from the copy so the plan is the only DDR routing shown.
 usage: kpy.sh export_sketch.py snapshot.kicad_pcb model.json solution.json plan.kicad_pcb"""
-import json, sys, os
+import sys, os
 import pcbnew
 sys.path.insert(0, os.path.dirname(__file__))
 from plan_geom import sketch
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
-BRD, MOD, SOL, OUT = sys.argv[1:5]
-M = json.load(open(MOD)); S = json.load(open(SOL))
+BRD, MOD, SOL, OUT = (pg.path(x) for x in sys.argv[1:5])
+M = pg.read_json(MOD); S = pg.read_json(SOL)
 nets, cong, vias = sketch(M, S)
 b = pcbnew.LoadBoard(BRD); MM = pcbnew.FromMM
 ddr = set(M['nets'])

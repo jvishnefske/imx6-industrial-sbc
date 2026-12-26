@@ -9,8 +9,11 @@ spec.json:
 Net names may be short (suffix match).  Every power ball whose via is removed must be re-connected by an
 add_tracks strap; check with DRC (unconnected items) afterwards.
 """
-import json, sys
+import sys
 import pcbnew
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
 MM, mm = pcbnew.FromMM, pcbnew.ToMM
 LAY = {'B': pcbnew.B_Cu, 'F': pcbnew.F_Cu, 'I1': pcbnew.In1_Cu, 'I4': pcbnew.In4_Cu}
@@ -21,8 +24,8 @@ def near(p, x, y, tol=0.005):
 
 
 def main(bin_, spec_p, bout):
-    b = pcbnew.LoadBoard(bin_)
-    spec = json.load(open(spec_p))
+    b = pcbnew.LoadBoard(pg.path(bin_))
+    spec = pg.read_json(spec_p)
     nets = {str(k): v for k, v in b.GetNetsByName().items()}
 
     def net(n):
@@ -57,7 +60,7 @@ def main(bin_, spec_p, bout):
             t.SetLayer(LAY[l]); t.SetWidth(MM(w)); t.SetNet(net(n))
             t.SetStart(pcbnew.VECTOR2I(MM(x1), MM(y1))); t.SetEnd(pcbnew.VECTOR2I(MM(x2), MM(y2)))
             b.Add(t); nt += 1
-    b.Save(bout)
+    b.Save(pg.path(bout))
     print(f'removed {nrv} vias, {len(dele) - nrv} tracks; added {len(spec.get("add_vias", []))} vias, {nt} segments')
 
 

@@ -3,7 +3,7 @@ lateral) while all other nets are pinned and the current solution is the hint (l
 
 usage: python3 polish.py lat.json sol.json out.json [--passes 2] [--width 25] [--time 60]
 """
-import json, os, subprocess, sys, argparse, tempfile
+import os, subprocess, sys, argparse, tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import pathguard as pg
 

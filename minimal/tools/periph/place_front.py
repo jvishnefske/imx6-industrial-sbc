@@ -6,12 +6,15 @@
    KSZ9893 + all its passives on top behind the magnetics; U9 1.2 V next to U8;
    microSD to the east edge (slot east); LEDs + BOOT switch to the east edge.
 usage: kpy_geo.sh place_front.py in.kicad_pcb netlist.xml out.kicad_pcb [log.json]"""
-import sys, re, json, math
+import sys, re, math
 import pcbnew
 import xml.etree.ElementTree as ET
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
-IN, NETF, OUT = sys.argv[1:4]
-LOG = sys.argv[4] if len(sys.argv) > 4 else None
+IN, NETF, OUT = (pg.path(x) for x in sys.argv[1:4])
+LOG = pg.path(sys.argv[4]) if len(sys.argv) > 4 else None
 MM = pcbnew.FromMM; mm = pcbnew.ToMM
 FD = '/nix/store/rf24l1v1pqvnvf31kdy21jgif6micyi4-kicad-footprints-9969403365/share/kicad/footprints'
 REX = '/home/j/Documents/Kicad/imx6-openrex-kicad-port/minimal/rex.pretty'
@@ -331,7 +334,7 @@ bot = [f.GetReference() for f in b.GetFootprints() if f.IsFlipped() and f.GetRef
 assert not bot, bot
 log['tracked_untouched'] = sorted(TRACKED)
 b.Save(OUT)
-if LOG: json.dump(log, open(LOG, 'w'), indent=1)
+if LOG: pg.write_json(LOG, log, indent=1)
 print('usb dx', DX, 'flipped', len(log['flipped']), 'moved', len(log['moved']))
 for r in ('J4', 'J5', 'J6', 'J8', 'T1', 'T2', 'U8', 'U9', 'J7', 'SW1', 'D2', 'D3', 'Y4'):
     f = fps[r]; print(r, round(mm(f.GetPosition().x), 2), round(mm(f.GetPosition().y), 2), f.GetOrientationDegrees(), [round(v, 1) for v in cyard(f)])

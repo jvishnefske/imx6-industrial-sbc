@@ -10,7 +10,7 @@
 
 usage: kpy_geo.sh realize.py board.kicad_pcb model.json solution.json out.kicad_pcb [--iters 6]
 """
-import json, sys, math, argparse
+import sys, math, argparse
 from collections import defaultdict
 import numpy as np
 import pcbnew
@@ -19,6 +19,9 @@ from scipy.sparse import lil_matrix
 from shapely.geometry import LineString, Point, box
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
 ap = argparse.ArgumentParser(); ap.add_argument('board'); ap.add_argument('model'); ap.add_argument('sol'); ap.add_argument('out')
 ap.add_argument('--iters', type=int, default=8); ap.add_argument('--report', default=None)
@@ -26,7 +29,7 @@ ap.add_argument('--keep', default=None, help='JSON whose keys are nets to keep a
 ap.add_argument('--dumpx', default=None, help='write LP positions per net/state (for re-seeding a finer model)')
 ap.add_argument('--drop', type=int, default=0, help='rounds of dropping nets that still violate (clean subset)')
 a = ap.parse_args()
-M = json.load(open(a.model)); SOL = json.load(open(a.sol)); SOL = SOL.get('sol', SOL)
+M = pg.read_json(a.model); SOL = pg.read_json(a.sol); SOL = SOL.get('sol', SOL)
 L = M['lines']; P = M['points']; G = {g['id']: g for g in M['gaps']}
 B_LO, B_HI = M['params']['B_LO'], M['params']['B_HI']
 CL, HC = 0.09, 0.20
@@ -43,8 +46,8 @@ MM, mm = pcbnew.FromMM, pcbnew.ToMM
 def in_field(y): return y <= B_LO + 1e-6 or y >= B_HI - 1e-6
 def wid(y0, y1): return W_FIELD if (in_field(y0) and in_field(y1)) or in_field((y0 + y1) / 2) else W_GAP
 
-board = pcbnew.LoadBoard(a.board)
-KEEP = set(json.load(open(a.keep))) if a.keep else set()
+board = pcbnew.LoadBoard(pg.path(a.board))
+KEEP = set(pg.read_json(a.keep)) if a.keep else set()
 short = lambda n: n.split('/')[-1]
 ddr = set(M['nets'])
 netobj = {}
@@ -231,7 +234,7 @@ def solve_lp():
     res = linprog(cvec, A_ub=A.tocsr(), b_ub=b, bounds=bnds, method='highs')
     if res.status != 0: raise RuntimeError('LP failed: %s' % res.message)
     X = {key: float(res.x[j]) for key, j in idx.items()}
-    slack = sum(res.x[j] for j, c in cost.items() if c == 1000.0)
+    slack = sum(res.x[j] for j, c in cost.items() if math.isclose(c, 1000.0))
     global REACH
     REACH = [(round(float(res.x[j]), 3), n_, i_) for (j, n_, i_) in reachvars if res.x[j] > 1e-4]
     short_ = [(round(res.x[j], 3), L[k], l, na, nb) for (j, k, l, na, nb) in sepvars if res.x[j] > 1e-4]
@@ -356,12 +359,12 @@ for n in nets:
         for p0, p1 in zip(pts, pts[1:]): add_track(n, l, w, p0, p1)
     for i, st in enumerate(ST[n]):
         if st['item'] == 'via': add_via(n, st['xc'], st['y'])
-board.Save(a.out)
+board.Save(pg.path(a.out))
 if a.dumpx:
-    json.dump({n: [dict(k=st['k'], kind=st['kind'], id=st['id'], l=st['l'], lout=st['lout'], x=X[(n, i)]) for i, st in enumerate(ST[n])]
-               for n in nets}, open(a.dumpx, 'w'))
+    pg.write_json(a.dumpx, {n: [dict(k=st['k'], kind=st['kind'], id=st['id'], l=st['l'], lout=st['lout'], x=X[(n, i)]) for i, st in enumerate(ST[n])]
+               for n in nets})
 rep = dict(swaps={b: list(on) for b, on in swapmap.items()}, dropped=dropped, reach=[(v, n, ST[n][i]['kind'], ST[n][i + 1]['kind'], ST[n][i]['y'], ST[n][i]['lout']) for v, n, i in sorted(REACH, reverse=True)],
            nets=len(nets), tracks=nt, vias=nv_, violations=viol, non45=n45, lp_slack=slack, iters=it)
-if a.report: json.dump(rep, open(a.report, 'w'), indent=1, default=str)
+if a.report: pg.write_json(a.report, rep, indent=1, default=str)
 print('nets', len(nets), 'tracks', nt, 'vias', nv_, 'violations', len(viol), 'non-45', len(n45))
 for v in viol[:20]: print('  ', v)

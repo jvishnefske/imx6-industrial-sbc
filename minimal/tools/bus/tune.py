@@ -9,7 +9,7 @@ usage: kpy_geo.sh tune.py board_in len.json board_out [--space 0.2] [--amp 0.3] 
   shorter pair member grows, so pairs stay coupled outside one short wiggle); every other net is grown towards T
   (never shortened). Delay-equivalent lengths count B.Cu/F.Cu (microstrip) at MS_FACTOR of inner-layer length.
 """
-import os, sys, json, math, argparse, collections
+import os, sys, math, argparse, collections
 import pcbnew
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import pathguard as pg

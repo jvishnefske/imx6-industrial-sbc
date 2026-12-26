@@ -24,6 +24,8 @@ from kopt import model as M
 from kopt.rules import Rules
 from kopt.obstacles import Obstacles, check_new_copper
 from kopt.writer import add_routes
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
 W, WVM, C = 0.254, 0.6, 0.3          # track width, VM width, chamfer
 LANE_E, LANE_N = 0.5, 0.35
@@ -155,7 +157,7 @@ def main():
     ap.add_argument('--caps', action='store_true', help='place + wire the charge-pump caps in the pocket')
     ap.add_argument('--check-only', action='store_true')
     a = ap.parse_args()
-    pcb = os.path.join(a.project, 'rex.kicad_pcb')
+    pcb = pg.path(os.path.join(a.project, 'rex.kicad_pcb'))
     b = pcbnew.LoadBoard(pcb)
     routes, geo = build(b, a.pocket)
     if a.caps:
@@ -164,11 +166,8 @@ def main():
             raise SystemExit('--caps moves footprints; run without --check-only (it still refuses to write on violations)')
         # the model must see the caps at their new positions, with the project's net classes: save in place
         # (restoring .kicad_pro) and reload the real board
-        pro = pcb[:-len('.kicad_pcb')] + '.kicad_pro'
-        keep = open(pro, 'rb').read()
-        backup = open(pcb, 'rb').read()
-        pcbnew.SaveBoard(pcb, b, True)
-        open(pro, 'wb').write(keep)
+        backup = pg.read_bytes(pcb)
+        pg.save_board(pcbnew, pcb, b)
         b = pcbnew.LoadBoard(pcb)
     m = M.extract(pcb, b)
     rules = Rules(m)
@@ -179,16 +178,13 @@ def main():
         for n, why in sorted(bad.items()):
             print('VIOLATION', n, why[:2])
         if a.caps:
-            open(pcb, 'wb').write(backup)       # undo the cap moves: never leave a half-applied board
+            pg.write_bytes(pcb, backup)       # undo the cap moves: never leave a half-applied board
         sys.exit(1)
     print('exact clearance check: clean')
     if a.check_only:
         return
     add_routes(b, routes)
-    pro = pcb[:-len('.kicad_pcb')] + '.kicad_pro'
-    keep = open(pro, 'rb').read()
-    pcbnew.SaveBoard(pcb, b, True)
-    open(pro, 'wb').write(keep)
+    pg.save_board(pcbnew, pcb, b)
     print('written', pcb)
 
 

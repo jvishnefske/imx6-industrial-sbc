@@ -1,14 +1,22 @@
 """Ethernet switch (KSZ9893RNX) on sheet [13], new sheet [21] PERIPHERALS (Qwiic, RS485, DRV8718S),
-J6/MagJack removal from [20], U1 ball labels, I2C1 pull-up DNP. Works on a copy in W."""
-import sys, os, re, json, glob, shutil, collections
-S = '/tmp/claude-1000/-home-j-Documents-Kicad-imx6-openrex-kicad-port/3fa32403-c0e9-470d-bfa6-981546a0f0b6/scratchpad'
-P = S + '/periph'
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # helpers; S/P below are the one-off 2026-11-20 work dir (inputs not kept)
+J6/MagJack removal from [20], U1 ball labels, I2C1 pull-up DNP. Works on a copy in W.
+
+usage: gen_periph.py WORK_DIR   (WORK_DIR holds base.net.xml, the netlist of the starting schematic, and patch_io.py
+                                 with the [20] IO sheet patch; the edited copy
+                                 of this checkout's minimal/ is written to WORK_DIR/wip; the 2026-11-20 run used a
+                                 scratch dir whose inputs were not kept)"""
+import sys, os, re, glob, shutil, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # helpers
 from sch import *
 from schlib import *
 import xml.etree.ElementTree as ET
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
-M = '/home/j/Documents/Kicad/imx6-openrex-kicad-port/minimal'
+if len(sys.argv) != 2:
+    sys.exit(__doc__)
+P = pg.path(sys.argv[1])
+M = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # this checkout's minimal/
 W = P + '/wip'
 if os.path.exists(W): shutil.rmtree(W)
 os.makedirs(W)
@@ -25,14 +33,14 @@ S21_UUID = 'b0a1c0de-0021-4a6e-9d10-000000000021'
 PATH21 = '/%s/%s' % (ROOT_UUID, S21_UUID)
 F20 = '[20] - IO.kicad_sch'
 
-NET = ET.parse(P + '/base.net.xml')
+NET = ET.parse(pg.path(P + '/base.net.xml'))
 PINS = collections.defaultdict(dict)
 for n in NET.iter('net'):
     for d in n.iter('node'): PINS[d.get('ref')][d.get('pin')] = n.get('name')
 
 # ------------------------------------------------------------------ libraries
 def file_lib(path, libid):
-    t = open(path).read()
+    t = pg.read_text(path)
     i = t.find('(symbol "%s"' % libid)
     while i >= 0 and t[i - 1] not in '\t\n ':
         i = t.find('(symbol "%s"' % libid, i + 1)
@@ -114,7 +122,7 @@ def lib(libid):
     return LIBS[libid]
 
 # ------------------------------------------------------------------ old sheet-13 parts kept
-old13 = open(W + '/' + F13).read()
+old13 = pg.read_text(W + '/' + F13)
 oroot, osp = parse_top(old13)
 OLD = {}
 for n, s, e in osp:
@@ -319,27 +327,27 @@ def build(sheet, path, file_uuid, title, comment, fname, pwr_start, paper='A1'):
     hdr = '(kicad_sch\n\t(version 20250114)\n\t(generator "eeschema")\n\t(generator_version "9.0")\n\t(uuid "%s")\n\t(paper "%s")\n\t(title_block\n\t\t(title "%s")\n\t\t(date "2026-11-20")\n\t\t(comment 1 "%s")\n\t)\n\t(lib_symbols\n' % (file_uuid, paper, title, comment)
     body = hdr + ''.join('\t\t' + LIBS[l][0].replace('\n', '\n\t') + '\n' for l in sorted(used)) + '\t)\n'
     body += ''.join(texts) + ''.join(lbls) + ''.join(syms) + '\t(embedded_fonts no)\n)\n'
-    open(W + '/' + fname, 'w').write(body)
+    pg.write_text(W + '/' + fname, body)
     return len(sheet.parts)
 
 n13 = build(s13, PATH13, S13_FILE_UUID, '[13] - ETHERNET SWITCH', 'KSZ9893RNXI 3-port GbE switch: 2x RJ45 (discrete HX5008NL magnetics), RGMII port 3 to i.MX6, I2C1 management', F13, 1300)
 n21 = build(s21, PATH21, S21_UUID, '[21] - PERIPHERALS', 'Qwiic I2C (I2C3), RS485 (UART3, SP3485), DRV8718S-Q1 gate driver (ECSPI1, PWM1-4) with 2x20 power-stage breakout', F21, 2100)
 print('sheet13 parts', n13, 'sheet21 parts', n21)
-json.dump({'s13': [p[:6] for p in s13.parts], 's21': [p[:6] for p in s21.parts]}, open(P + '/new_parts.json', 'w'), indent=1)
+pg.write_json(P + '/new_parts.json', {'s13': [p[:6] for p in s13.parts], 's21': [p[:6] for p in s21.parts]}, indent=1)
 
 # ------------------------------------------------------------------ root: add sheet [21]
-rt = open(W + '/rex.kicad_sch').read()
-sheet = open(S + '/patch_io.py').read()
+rt = pg.read_text(W + '/rex.kicad_sch')
+sheet = pg.read_text(P + '/patch_io.py')
 blk = re.search(r"sheet = '''(.*?)''' %", sheet, re.S).group(1) % (S21_UUID, ROOT_UUID)
 blk = blk.replace('(at 368.3 40.64)', '(at 368.3 81.28)').replace('39.9284', '80.5684').replace('71.7046', '112.3446')
 blk = blk.replace('"Sheetname" "IO"', '"Sheetname" "PERIPHERALS"').replace('[20] - IO.kicad_sch', F21).replace('(page "21")', '(page "22")')
 i = rt.find('\t(sheet_instances')
 rt = rt[:i] + blk + rt[i:]
-open(W + '/rex.kicad_sch', 'w').write(rt)
+pg.write_text(W + '/rex.kicad_sch', rt)
 
 # ------------------------------------------------------------------ sheet 20: remove J6 MagJack group
 def remove_parts(fname, refs):
-    t = open(W + '/' + fname).read()
+    t = pg.read_text(W + '/' + fname)
     root, sp = parse_top(t)
     lp = libpins(root)
     pos = set(); edits = []
@@ -358,7 +366,7 @@ def remove_parts(fname, refs):
         while s > 0 and t[s - 1] == '\t': s -= 1
         if t[e:e + 1] == '\n': e += 1
         t = t[:s] + t[e:]
-    open(W + '/' + fname, 'w').write(t)
+    pg.write_text(W + '/' + fname, t)
     return len(edits)
 print('sheet20 removed blocks', remove_parts(F20, {'J6', 'C263', 'C264', 'FB9'}))
 
@@ -368,7 +376,7 @@ UMAP = {'R4': 'I2C3_SCL', 'T3': 'I2C3_SDA', 'B17': 'UART3_TXD', 'E16': 'UART3_RX
         'T2': 'MOT_PWM1', 'T25': 'MOT_PWM2', 'C20': 'MOT_PWM3', 'B21': 'MOT_PWM4', 'T22': 'MOT_nSLEEP', 'R23': 'MOT_DRVOFF', 'R24': 'MOT_BRAKE'}
 left = dict(UMAP); report = {}
 for f in sorted(glob.glob(W + '/*.kicad_sch')):
-    t = open(f).read()
+    t = pg.read_text(f)
     if '(property "Reference" "U1"' not in t: continue
     root, sp = parse_top(t); lp = libpins(root)
     angles = {}
@@ -404,25 +412,25 @@ for f in sorted(glob.glob(W + '/*.kicad_sch')):
     for s, e, rep in sorted(edits, reverse=True): t = t[:s] + rep + t[e:]
     add = ''.join(label_txt('global_label', left[num], X / 100, Y / 100, la) for num, ((X, Y), la) in found.items())
     i = t.rfind('\n)'); t = t[:i] + '\n' + add + t[i + 1:]
-    open(f, 'w').write(t)
+    pg.write_text(f, t)
     report[os.path.basename(f)] = sorted(found)
     for num in found: left.pop(num)
 assert not left, left
 # R46/R47 may live in a sheet without U1
 for f in sorted(glob.glob(W + '/*.kicad_sch')):
-    t = open(f).read(); root, sp = parse_top(t); ed = []
+    t = pg.read_text(f); root, sp = parse_top(t); ed = []
     for n, s, e in sp:
         if n[0] == 'symbol' and prop(n, 'Reference') in ('R46', 'R47') and '(dnp no)' in t[s:e]:
             ed.append((s, e, t[s:e].replace('(dnp no)', '(dnp yes)', 1)))
     for s, e, rep in sorted(ed, reverse=True): t = t[:s] + rep + t[e:]
-    if ed: open(f, 'w').write(t); report.setdefault('dnp', []).append(os.path.basename(f))
+    if ed: pg.write_text(f, t); report.setdefault('dnp', []).append(os.path.basename(f))
 print('U1 labels', report)
 
 # ------------------------------------------------------------------ add custom symbols to imx6rex.kicad_sym
-st = open(W + '/imx6rex.kicad_sym').read()
+st = pg.read_text(W + '/imx6rex.kicad_sym')
 for blk, nm in ((HX_BLK, 'HX5008NL'), (DRV_BLK, 'DRV8718S')):
     if '(symbol "%s"' % nm not in st:
         b = blk.replace('(symbol "imx6rex:%s"' % nm, '(symbol "%s"' % nm, 1)
         i = st.rfind('\n)'); st = st[:i] + '\n\t' + b + st[i:]
-open(W + '/imx6rex.kicad_sym', 'w').write(st)
+pg.write_text(W + '/imx6rex.kicad_sym', st)
 print('ok')

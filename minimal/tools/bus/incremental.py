@@ -4,7 +4,9 @@ stays feasible within the time limit, otherwise record it as blocked.
 usage: python3 incremental.py lat.json order.txt outdir [--step-time 60] [--seed sol.json]
   order.txt: one net per line (or comma-separated groups to add together, e.g. a diff pair)
 """
-import json, os, subprocess, sys, time, argparse
+import os, subprocess, sys, time, argparse
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
 ap = argparse.ArgumentParser()
 ap.add_argument('lat'); ap.add_argument('order'); ap.add_argument('outdir')
@@ -17,19 +19,22 @@ ap.add_argument('--extra', default='')
 ap.add_argument('--workers', default='20', help='CP-SAT workers per step solve')
 a = ap.parse_args()
 here = os.path.dirname(os.path.abspath(__file__))
-PY = os.path.join(here, '..', 'sat', 'py_sat.sh')
-os.makedirs(a.outdir, exist_ok=True)
-groups = [l.strip().split(',') for l in open(a.order) if l.strip() and not l.startswith('#')]
+PY = pg.executable(os.path.join(here, '..', 'sat', 'py_sat.sh'))
+LAT, OUTDIR = pg.path(a.lat), pg.directory(a.outdir)
+ALLOW3, WORKERS = pg.word(a.allow3), pg.word(a.workers)
+os.makedirs(OUTDIR, exist_ok=True)
+with pg.open_file(a.order) as f:
+    groups = [pg.word(l.strip()).split(',') for l in f if l.strip() and not l.startswith('#')]
 acc, blocked = [], []
 # solo solutions (each net alone) seed the hints for nets not yet accepted
-solo_dir = os.path.join(a.outdir, 'solo'); os.makedirs(solo_dir, exist_ok=True)
+solo_dir = os.path.join(OUTDIR, 'solo'); os.makedirs(solo_dir, exist_ok=True)
 allnets = [n for g in groups for n in g]
 procs = []
 for g in groups:
     out = os.path.join(solo_dir, '_'.join(n.replace('DRAM_', '') for n in g) + '.json')
     if os.path.exists(out):
         continue
-    procs.append(subprocess.Popen([PY, os.path.join(here, 'solve_lat.py'), a.lat, out, '--time', '40', '--workers', '4',
+    procs.append(subprocess.Popen([PY, os.path.join(here, 'solve_lat.py'), LAT, out, '--time', '40', '--workers', '4',
                                    '--nets', ','.join(g)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
     if len(procs) >= 5:
         procs.pop(0).wait()
@@ -37,7 +42,7 @@ for p_ in procs:
     p_.wait()
 solo = {}
 for f in os.listdir(solo_dir):
-    for n, p_ in json.load(open(os.path.join(solo_dir, f)))['nets'].items():
+    for n, p_ in pg.read_json(os.path.join(solo_dir, f))['nets'].items():
         solo[n] = p_
 print('solo hints', len(solo), 'of', len(allnets), flush=True)
 
@@ -45,30 +50,30 @@ print('solo hints', len(solo), 'of', len(allnets), flush=True)
 def merged_hint(cur, path):
     H = {'nets': dict(solo)}
     if cur:
-        H['nets'].update(json.load(open(cur))['nets'])
-    json.dump(H, open(path, 'w'))
+        H['nets'].update(pg.read_json(cur)['nets'])
+    pg.write_json(path, H)
     return path
-cur = a.seed
+cur = pg.path(a.seed) if a.seed else None
 if cur:
-    acc = sorted(json.load(open(cur))['nets'])
-log = open(os.path.join(a.outdir, 'incremental.log'), 'a')
+    acc = sorted(pg.read_json(cur)['nets'])
+log = pg.open_file(os.path.join(OUTDIR, 'incremental.log'), 'a')
 for k, g in enumerate(groups):
     g = [n for n in g if n not in acc]
     if not g:
         continue
     trial = acc + g
-    out = os.path.join(a.outdir, f'step{k:02d}.json')
-    T = json.load(open(a.lat))['term']
+    out = os.path.join(OUTDIR, f'step{k:02d}.json')
+    T = pg.read_json(LAT)['term']
     def attempt(margin, base_pad, tlim):
-        cmd = [PY, os.path.join(here, 'solve_lat.py'), a.lat, out, '--time', str(tlim), '--feas', '--workers', a.workers, '--nets', ','.join(trial), '--allow3', a.allow3] + (['--midvia'] if a.midvia else [])
-        cmd += ['--hint', merged_hint(cur, os.path.join(a.outdir, 'hint.json'))]
+        cmd = [PY, os.path.join(here, 'solve_lat.py'), LAT, out, '--time', pg.word(tlim), '--feas', '--workers', WORKERS, '--nets', ','.join(trial), '--allow3', ALLOW3] + (['--midvia'] if a.midvia else [])
+        cmd += ['--hint', merged_hint(cur, os.path.join(OUTDIR, 'hint.json'))]
         if cur and margin is not None:
             win = lambda n: (min(T[n]['i1'], T[n]['i2']) - base_pad, max(T[n]['i1'], T[n]['i2']) + base_pad)
             gw = [win(n) for n in g]
             near = lambda n: any(not (win(n)[0] > hi + margin or lo > win(n)[1] + margin) for lo, hi in gw)
-            pin = {n: p_ for n, p_ in json.load(open(cur))['nets'].items() if not near(n)}
+            pin = {n: p_ for n, p_ in pg.read_json(cur)['nets'].items() if not near(n)}
             if pin:
-                fp = os.path.join(a.outdir, 'pin.json'); json.dump({'nets': pin}, open(fp, 'w'))
+                fp = os.path.join(OUTDIR, 'pin.json'); pg.write_json(fp, {'nets': pin})
                 cmd += ['--fix', fp]
         if os.path.exists(out):
             os.remove(out)
@@ -87,5 +92,5 @@ for k, g in enumerate(groups):
         acc, cur = trial, out
     else:
         blocked += g
-json.dump(dict(accepted=acc, blocked=blocked, solution=cur), open(os.path.join(a.outdir, 'result.json'), 'w'), indent=1)
+pg.write_json(os.path.join(OUTDIR, 'result.json'), {'accepted': acc, 'blocked': blocked, 'solution': cur}, indent=1)
 print('accepted', len(acc), 'blocked', blocked)

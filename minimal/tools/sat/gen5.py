@@ -8,13 +8,16 @@ and compute pairwise conflicts between options of different nets.  Pure numpy (+
 Every route: <=2 vias, monotone in y (except the local B.Cu stub inside the U2 field), F.Cu unused,
 B.Cu only for <=3 mm escapes.  Output: opts.json
 """
-import json, math, itertools, sys, collections
+import math, itertools, sys, collections
 import numpy as np
 from numba import njit
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
-G = json.load(open('geo.json'))
-NETS = json.load(open('nets.json'))
-VIPOK = json.load(open('../r3/vipok.json'))
+G = pg.read_json('geo.json')
+NETS = pg.read_json('nets.json')
+VIPOK = pg.read_json('../r3/vipok.json')
 
 YA, YB = 112.0, 119.6            # cut lines (inner layers) bounding the order-model gap
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'B'
@@ -338,4 +341,4 @@ pairs = sorted({(min(a, b), max(a, b)) for a, b in pairs})
 print('options', len(ALL), 'conflict pairs', len(pairs))
 for o in ALL:
     o['segs'] = [list(s) for s in o['segs']]; o['vias'] = [list(v) for v in o['vias']]
-json.dump({'opts': ALL, 'conf': pairs, 'YA': YA, 'YB': YB, 'mode': MODE}, open(sys.argv[3] if len(sys.argv) > 3 else 'opts5.json', 'w'))
+pg.write_json(sys.argv[3] if len(sys.argv) > 3 else 'opts5.json', {'opts': ALL, 'conf': pairs, 'YA': YA, 'YB': YB, 'mode': MODE})

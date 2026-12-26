@@ -17,12 +17,16 @@ from kopt import model as M
 from kopt.rules import Rules
 from kopt.obstacles import Obstacles, check_new_copper
 from kopt.writer import add_routes
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
 ap = argparse.ArgumentParser()
 ap.add_argument('pcb'); ap.add_argument('--width', type=float, default=0.4)
 ap.add_argument('--pitch', type=float, default=0.75); ap.add_argument('--via-col', type=float, default=2.4)
 a = ap.parse_args()
-b = pcbnew.LoadBoard(a.pcb)
+PCB = pg.path(a.pcb)
+b = pcbnew.LoadBoard(PCB)
 mm = pcbnew.ToMM
 
 
@@ -79,8 +83,5 @@ if bad:
         print('VIOLATION', n, why[:2])
     sys.exit(1)
 add_routes(b, routes)
-pro = a.pcb[:-10] + '.kicad_pro'
-keep = open(pro, 'rb').read()
-pcbnew.SaveBoard(a.pcb, b, True)
-open(pro, 'wb').write(keep)
+pg.save_board(pcbnew, PCB, b)
 print('outputs routed planar on F.Cu:', len(routes), 'nets,', sum(len(r['segs']) for r in routes.values()), 'segments; exact check clean')

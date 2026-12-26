@@ -15,8 +15,11 @@ from kopt import model as M
 from kopt.rules import Rules
 from kopt.obstacles import Obstacles, new_items
 from kopt.writer import add_routes
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
-pcb, refs = sys.argv[1], sys.argv[2].split(',')
+pcb, refs = pg.path(sys.argv[1]), sys.argv[2].split(',')
 b = pcbnew.LoadBoard(pcb)
 m = M.extract(pcb, b)
 rules = Rules(m)
@@ -76,8 +79,5 @@ for ref in refs:
         if not placed:
             skipped.append(f"{ref}.{p['num']}")
 add_routes(b, routes)
-pro = pcb[:-10] + '.kicad_pro'
-keep = open(pro, 'rb').read()
-pcbnew.SaveBoard(pcb, b, True)
-open(pro, 'wb').write(keep)
+pg.save_board(pcbnew, pcb, b)
 print('plane connections', done, 'skipped', skipped)

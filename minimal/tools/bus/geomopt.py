@@ -57,7 +57,7 @@ P = {}
 for n in nets:
     p = S['nets'][n]
     p['xs'] = [X0 + ST * i for i in p['x']]
-    j1 = pg.bounded(p['j1'], 0, len(ys) - 1); j2 = pg.bounded(p['j2'], j1, len(ys) - 1)
+    j1 = pg.bounded(p['j1'], 0, len(ys) - 1); j2 = pg.bounded(p['j2'], 0, len(ys) - 1)
     p['js'] = list(range(j1, j2 + 1))
     P[n] = p
 

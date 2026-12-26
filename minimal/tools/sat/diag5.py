@@ -1,10 +1,13 @@
 """Why is each unrouted net unrouted?  usage: python3 diag5.py sol.json opts.json pitch cv
 For every candidate (U1 opt, U2 opt) of an unrouted net: which routed nets' chosen options conflict geometrically,
 and which routed nets on that layer would be order-crossed in the gap. Report the candidate with the fewest blockers."""
-import json, sys, collections
-SOL = json.load(open(sys.argv[1])); D = json.load(open(sys.argv[2])); P = float(sys.argv[3]); CV = float(sys.argv[4])
+import sys, collections
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
+SOL = pg.read_json(sys.argv[1]); D = pg.read_json(sys.argv[2]); P = float(sys.argv[3]); CV = float(sys.argv[4])
 OPTS, CONF = D['opts'], D['conf']; YA, YB = D['YA'], D['YB']; H = YB - YA
-NI = json.load(open('nets.json'))
+NI = pg.read_json('nets.json')
 GAPV = [(104.6, 112.3), (98.9, 113.3), (107.0, 116.4), (100.4, 118.5), (107.4, 119.0)]
 conf = collections.defaultdict(set)
 for a, b in CONF: conf[a].add(b); conf[b].add(a)

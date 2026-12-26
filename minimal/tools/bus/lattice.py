@@ -9,10 +9,12 @@ usage: kpy_geo.sh lattice.py brd.json nets.json out.json
   brd.json  : dump of the board (pads, vias, tracks) from dumpboard.py
   nets.json : U1/U2 ball terminals per DDR net (minimal/tools/sat/data/nets.json)
 """
-import json, sys, math, collections, os
+import sys, math, collections, os
 import numpy as np
 import shapely
 from shapely import STRtree
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
 X0, Y0, STEP = 94.0, 104.8, 0.1
 NX, NR = 171, 239                     # x 94.0..111.0, y 104.8..128.6
@@ -49,8 +51,8 @@ def short(n):
 
 
 def main(brd_p, nets_p, out_p):
-    brd = json.load(open(brd_p))
-    nets = json.load(open(nets_p))
+    brd = pg.read_json(brd_p)
+    nets = pg.read_json(nets_p)
     ddr = set(nets)
     # fixed DDR copper kept: F.Cu stubs to terminators, and the U2 VIPs those stubs land on
     keep_ddr_vias = []
@@ -233,10 +235,9 @@ def main(brd_p, nets_p, out_p):
     for v in keep_ddr_vias:
         n = short(v['net'])
         fixed_vip.setdefault(n, []).append([int(round((v['x'] - X0) / STEP)), int(round((v['y'] - Y0) / STEP))])
-    json.dump(dict(X0=X0, Y0=Y0, STEP=STEP, NX=NX, NR=NR, layers=LAYERS,
+    pg.write_json(out_p, dict(X0=X0, Y0=Y0, STEP=STEP, NX=NX, NR=NR, layers=LAYERS,
                    band_layers=[x for x in os.environ.get('BAND_LAYERS', 'I1,I4').split(',') if x], U1_FIELD_END=U1_FIELD_END,
-                   U2_FIELD_START=U2_FIELD_START, GAP_Y0=GAP_Y0, GAP_Y1=GAP_Y1, BAND=BAND, band=band, seg=seg, via=vconf, term=term, fixed_vip=fixed_vip),
-              open(out_p, 'w'))
+                   U2_FIELD_START=U2_FIELD_START, GAP_Y0=GAP_Y0, GAP_Y1=GAP_Y1, BAND=BAND, band=band, seg=seg, via=vconf, term=term, fixed_vip=fixed_vip))
     print('fixed DDR VIPs', fixed_vip, file=sys.stderr)
 
 

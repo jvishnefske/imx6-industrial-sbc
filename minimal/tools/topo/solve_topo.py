@@ -10,9 +10,12 @@ State of net n on cut line k: one gap (layer, interval) or one point (terminal b
 usage: solve_topo.py model.json out.json [--vias 2] [--lane strict|relaxed] [--swaps 0|1]
                      [--fix fixed.json] [--time 600] [--workers 16] [--force-unrouted]
 """
-import json, sys, argparse, time, math
+import sys, argparse, time, math
 from collections import defaultdict
 from ortools.sat.python import cp_model
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
 def build_and_solve(M, vias=2, lane='relaxed', swaps=False, fixed=None, tlimit=600, workers=16,
                     phases=('route', 'n3', 'moves', 'vias', 'lateral'), margin=2.0, quiet=False, force_unrouted=False,
@@ -55,7 +58,8 @@ def build_and_solve(M, vias=2, lane='relaxed', swaps=False, fixed=None, tlimit=6
         epids = {b: M['end'][n][b] for b in cand}
         exs = [P[i]['x'] for i in epids.values()] + [sp['x']]
         wlo, whi = min(exs) - margin, max(exs) + margin
-        ks = sp['line']; ke = max(P[i]['line'] for i in epids.values())
+        ks = pg.bounded(sp['line'], 0, len(lines) - 1)
+        ke = pg.bounded(max(P[i]['line'] for i in epids.values()), 0, len(lines) - 1)
         for k in range(ks, ke + 1):
             if k == ks:
                 v = R[n]; sid = ('P', sp['id'])
@@ -394,10 +398,10 @@ if __name__ == '__main__':
     ap.add_argument('--workers', type=int, default=16); ap.add_argument('--force-unrouted', action='store_true')
     ap.add_argument('--phases', default='route,n3,moves,vias,lateral'); ap.add_argument('--hint')
     a = ap.parse_args()
-    M = json.load(open(a.model))
-    fixed = json.load(open(a.fix)) if a.fix else None
+    M = pg.read_json(a.model)
+    fixed = pg.read_json(a.fix) if a.fix else None
     res = build_and_solve(M, vias=a.vias, lane=a.lane, swaps=bool(a.swaps), fixed=fixed, tlimit=a.time,
                           workers=a.workers, phases=a.phases.split(','), force_unrouted=a.force_unrouted,
-                          hint=(json.load(open(a.hint)) if a.hint else None))
-    json.dump(res, open(a.out, 'w'))
+                          hint=(pg.read_json(a.hint) if a.hint else None))
+    pg.write_json(a.out, res)
     print('status', res.get('status'), 'routed', res.get('routed'), 'stats', res['stats'])

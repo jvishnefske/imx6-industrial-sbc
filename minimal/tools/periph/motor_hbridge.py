@@ -24,8 +24,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sch import parse_top, first, unq, prop, R, libpins, sym_pins
 from schlib import (SY, lib_block, block_span, embed, sym_pins_from_block, symbol_inst, label_txt, noconnect_txt, text_txt,
                     label_angle_for_pin)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
-D = sys.argv[1]
+D = pg.path(sys.argv[1])
 F21 = D + '/[21] - PERIPHERALS.kicad_sch'
 LIBF = D + '/imx6rex.kicad_sym'
 GND, V33, VIN = 'P:power:GND', 'P:power:+3V3', 'P:rex:+VIN'
@@ -82,12 +84,12 @@ def sym_def():
 
 
 def ensure_lib_symbol():
-    t = open(LIBF).read()
+    t = pg.read_text(LIBF)
     if '(symbol "DRV8906-Q1"' in t:
         return
     k = t.rstrip().rfind(')')
     t = t[:k] + sym_def() + t[k:]
-    open(LIBF, 'w').write(t)
+    pg.write_text(LIBF, t)
 
 
 # ------------------------------------------------------------------ schematic helpers (as motor_trim.py)
@@ -98,7 +100,7 @@ def lib(libid):
         raw = lib_block(path, name)
     except KeyError:
         # older project-library entries ("rex:+VIN", 2-space format): reuse the copy already embedded in sheet 21
-        src = open(F21).read()
+        src = pg.read_text(F21)
         i = src.find('(symbol "%s"' % libid)
         if i < 0:
             raise
@@ -179,7 +181,7 @@ def set_prop(t, ref, name, val):
 
 
 # ------------------------------------------------------------------ sheet 21
-t = open(F21).read()
+t = pg.read_text(F21)
 if 'DRV8906-Q1' in t:
     raise SystemExit('already applied')
 ensure_lib_symbol()
@@ -216,7 +218,7 @@ t = set_prop(t, 'R251', 'LCSC', 'C1518135')
 allrefs = set()
 for f in os.listdir(D):
     if f.endswith('.kicad_sch'):
-        allrefs |= set(re.findall(r'\(reference "([A-Z]+\d+)"\)', open(D + '/' + f).read()))
+        allrefs |= set(re.findall(r'\(reference "([A-Z]+\d+)"\)', pg.read_text(D + '/' + f)))
 allrefs -= set(REMOVE) - {'U19', 'J11'}
 
 
@@ -225,7 +227,7 @@ def nxt(p):
     allrefs.add('%s%d' % (p, n)); return '%s%d' % (p, n)
 
 
-pwr = [max(max_pwr(open(D + '/' + f).read()) for f in os.listdir(D) if f.endswith('.kicad_sch')) + 1]
+pwr = [max(max_pwr(pg.read_text(D + '/' + f)) for f in os.listdir(D) if f.endswith('.kicad_sch')) + 1]
 ux, uy = pos['U19']; jx, jy = pos['J11']
 U19 = {'1': GND, '13': GND, '24': GND, '25': GND, '2': 'L:MOT_OUT1', '23': 'L:MOT_OUT2', '14': 'L:MOT_OUT3',
        '11': 'L:MOT_OUT4', '3': 'L:MOT_OUT5', '10': 'L:MOT_OUT6', '16': 'L:MOT_VM', '21': 'L:MOT_VM', '6': V33,
@@ -258,7 +260,7 @@ for libid, blk in need.items():
     t = add_libsym(t, libid, blk)
 k = top_insert_at(t)
 t = t[:k] + body + t[k:]
-open(F21, 'w').write(t)
+pg.write_text(F21, t)
 print('sheet 21: U19 -> DRV8906-Q1, J11 -> Pico-Lock 6, removed C279 C280 C281 R252 C287, R251 -> 10m shunt, added',
       ina, 'C/R')
 
@@ -267,7 +269,7 @@ for f in sorted(os.listdir(D)):
     if not f.endswith('.kicad_sch'):
         continue
     p = D + '/' + f
-    t = open(p).read()
+    t = pg.read_text(p)
     t0 = t
     t = t.replace('(global_label "MOT_DRVOFF"', '(global_label "MOT_nFAULT"')
     t = t.replace('(global_label "MOT_BRAKE"', '(global_label "MOT_ALERT"')
@@ -284,12 +286,12 @@ for f in sorted(os.listdir(D)):
         k = top_insert_at(t)
         t = t[:k] + ''.join(noconnect_txt(x, y) for x, y in ncs) + t[k:]
     if t != t0:
-        open(p, 'w').write(t)
+        pg.write_text(p, t)
         print(f, 'labels updated', len(ncs), 'PWM pads -> NC')
 
 # ------------------------------------------------------------------ net classes (additive edit of rex.kicad_pro)
 pp = D + '/rex.kicad_pro'
-s = open(pp).read()
+s = pg.read_text(pp)
 d = json.loads(s)
 assert json.dumps(d, indent=2) + '\n' == s, 'rex.kicad_pro does not round-trip; refusing to edit'
 ns = d['net_settings']
@@ -303,5 +305,5 @@ for name, w, pats in (('MOTOR_OUT', 0.4, ['*/MOT_OUT*', 'MOT_OUT*']), ('MOTOR_VM
     ns['classes'].append(c)
     for pat in pats:
         ns['netclass_patterns'].append({'netclass': name, 'pattern': pat})
-open(pp, 'w').write(json.dumps(d, indent=2) + '\n')
+pg.write_text(pp, json.dumps(d, indent=2) + '\n')
 print('net classes MOTOR_OUT and MOTOR_VM (0.4 mm / 0.15 mm) added')

@@ -4,9 +4,12 @@ usage: python3 encode_route.py geo.json model.json fixed.json [net ...]
 Writes {net: [[kind, id], ...]} for every DDR net that is routed U1->U2, and prints any line where
 the routed geometry has no matching gap/point in the model (= the model is too conservative there).
 """
-import json, sys, math
+import sys, math
 from collections import defaultdict
-G = json.load(open(sys.argv[1])); M = json.load(open(sys.argv[2])); OUT = sys.argv[3]
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
+G = pg.read_json(sys.argv[1]); M = pg.read_json(sys.argv[2]); OUT = sys.argv[3]
 only = set(sys.argv[4:])
 lines = M['lines']; P = M['points']
 gaps_at = defaultdict(list)
@@ -47,9 +50,10 @@ for n in M['nets']:
     ep = P[M['end'][n][u2[0]['num']]]
     if not trk[n]: continue
     states, bad = [], []
-    for k in range(sp['line'], ep['line'] + 1):
+    k0 = pg.bounded(sp['line'], 0, len(lines) - 1)
+    for k in range(k0, pg.bounded(ep['line'], 0, len(lines) - 1) + 1):
         y = lines[k]
-        if k == sp['line']: states.append(['P', sp['id']]); continue
+        if k == k0: states.append(['P', sp['id']]); continue
         if k == ep['line']: states.append(['P', ep['id']]); continue
         vv = [v for v in vias[n] if abs(v['y'] - y) < 0.02]
         if vv:
@@ -72,7 +76,7 @@ for n in M['nets']:
         problems.append((n, bad))
     else:
         fixed[n] = states
-json.dump(fixed, open(OUT, 'w'))
+pg.write_json(OUT, fixed)
 print('encoded', len(fixed), 'nets; problems in', len(problems))
 for n, b in problems:
     print(' ', n, '; '.join(b[:4]), ('... +%d' % (len(b) - 4)) if len(b) > 4 else '')

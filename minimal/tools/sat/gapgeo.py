@@ -1,10 +1,13 @@
 """Gap realization (pure python): per layer, monotone dogleg (vertical, 45deg, vertical) from (xA,YA) to (xB,YB),
 jog height chosen greedily with exact clearance checks.  usage: python3 gapgeo.py sol.json opts.json out.json"""
-import json, math, sys
+import math, sys
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
-SOL = json.load(open(sys.argv[1])); D = json.load(open(sys.argv[2])); OUT = sys.argv[3]
+SOL = pg.read_json(sys.argv[1]); D = pg.read_json(sys.argv[2]); OUT = sys.argv[3]
 YA, YB = D['YA'], D['YB']
-NI = json.load(open('nets.json'))
+NI = pg.read_json('nets.json')
 W = 0.09; CLR = 0.09; VCLR = 0.1 + 0.2 + W / 2      # 0.4/0.2 gap via: hole r + hole clr + hw
 GAPV = [(104.6, 112.3), (98.9, 113.3), (107.0, 116.4), (100.4, 118.5), (107.4, 119.0)]
 
@@ -93,7 +96,7 @@ for layer in ('I1', 'I4'):
         if not f: break
         prio |= set(f)
     res.update(best[0]); fails += best[1]
-json.dump({'gap': {n: [[*s] for s in v] for n, v in res.items()}, 'fails': fails}, open(OUT, 'w'))
+pg.write_json(OUT, {'gap': {n: [[*s] for s in v] for n, v in res.items()}, 'fails': fails})
 print('gap realized', len(res), 'fails', fails)
 import sys as _s; _s.exit()
 for layer in ('I1', 'I4'):
@@ -118,5 +121,5 @@ for layer in ('I1', 'I4'):
                 if ok(segs, placed):
                     placed += segs; res[n] = segs; tmin = t; done = True; break
             if not done: fails.append(n)
-json.dump({'gap': {n: [[*s] for s in v] for n, v in res.items()}, 'fails': fails}, open(OUT, 'w'))
+pg.write_json(OUT, {'gap': {n: [[*s] for s in v] for n, v in res.items()}, 'fails': fails})
 print('gap realized', len(res), 'fails', fails)

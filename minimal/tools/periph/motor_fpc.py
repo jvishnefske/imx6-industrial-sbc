@@ -10,8 +10,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sch import parse_top, find, first, unq, prop, R, libpins, sym_pins
 from schlib import (SY, lib_block, embed, sym_pins_from_block, symbol_inst, label_txt, noconnect_txt,
                     text_txt, label_angle_for_pin, block_span, fnum)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
-D = sys.argv[1]
+D = pg.path(sys.argv[1])
 F21 = D + '/[21] - PERIPHERALS.kicad_sch'
 F13 = D + '/[13] - ETHERNET PHY-SchDoc.kicad_sch'
 GND, V25 = 'P:power:GND', 'P:power:+2V5'
@@ -69,7 +71,7 @@ def delete_spans(t, spans):
     return t
 
 # ------------------------------------------------------------------ sheet 21: J11 + SO1/SO2
-t = open(F21).read()
+t = pg.read_text(F21)
 root, sp = parse_top(t)
 lp = libpins(root)
 path21 = sheet_path(t)
@@ -103,6 +105,6 @@ txt = txt[:i + 7] + old_uuid + txt[j:]                      # keep J11 UUID -> b
 for libid, blk in need.items(): t = add_libsym(t, libid, blk)
 k = t.rfind('\t(embedded_fonts'); t = t[:k] + txt + t[k:]
 t = t.replace('with 2x18 power-stage breakout', 'with 36-way 0.5 mm FPC power-stage breakout')
-open(F21, 'w').write(t)
+pg.write_text(F21, t)
 print('J11 rebuilt at', jx, jy, 'uuid kept', old_uuid)
 

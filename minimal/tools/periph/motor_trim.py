@@ -4,13 +4,14 @@
 Edits the schematic sheets in place in the directory given as argv[1] (normally minimal/).
 J11 keeps its symbol UUID so the board footprint path stays valid."""
 import sys, os, re
-S = '/tmp/claude-1000/-home-j-Documents-Kicad-imx6-openrex-kicad-port/3fa32403-c0e9-470d-bfa6-981546a0f0b6/scratchpad'
-sys.path.insert(0, S)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # sch.py / schlib.py helpers (were in a scratch dir)
 from sch import parse_top, find, first, unq, prop, R, libpins, sym_pins
 from schlib import (SY, lib_block, embed, sym_pins_from_block, symbol_inst, label_txt, noconnect_txt,
                     text_txt, label_angle_for_pin, block_span, fnum)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import pathguard as pg
 
-D = sys.argv[1]
+D = pg.path(sys.argv[1])
 F21 = D + '/[21] - PERIPHERALS.kicad_sch'
 F13 = D + '/[13] - ETHERNET PHY-SchDoc.kicad_sch'
 GND, V25 = 'P:power:GND', 'P:power:+2V5'
@@ -68,7 +69,7 @@ def delete_spans(t, spans):
     return t
 
 # ------------------------------------------------------------------ sheet 21: J11 + SO1/SO2
-t = open(F21).read()
+t = pg.read_text(F21)
 root, sp = parse_top(t)
 lp = libpins(root)
 path21 = sheet_path(t)
@@ -102,25 +103,25 @@ for (X, Y) in so.values(): txt += noconnect_txt(X / 100, Y / 100)
 for libid, blk in need.items(): t = add_libsym(t, libid, blk)
 k = t.rfind('\t(embedded_fonts'); t = t[:k] + txt + t[k:]
 t = t.replace('with 2x20 power-stage breakout', 'with 2x18 power-stage breakout')
-open(F21, 'w').write(t)
+pg.write_text(F21, t)
 print('J11 rebuilt at', jx, jy, 'uuid kept', old_uuid)
 
 # ------------------------------------------------------------------ sheet 13: 125 MHz reference option
-t = open(F13).read()
+t = pg.read_text(F13)
 if 'ENET_REF125' not in t:
     root, sp = parse_top(t)
     path13 = sheet_path(t)
     ys = [float(first(n, 'at')[2]) for n, s, e in sp if n[0] in ('symbol', 'label', 'global_label', 'text') and first(n, 'at')]
     xs = [float(first(n, 'at')[1]) for n, s, e in sp if n[0] in ('symbol', 'label', 'global_label', 'text') and first(n, 'at')]
     y0 = round((max(ys) + 30.48) / 2.54) * 2.54; x0 = 30.48
-    refs = set(re.findall(r'\(property "Reference" "([A-Z]+\d+)"', open(F13).read()))
+    refs = set(re.findall(r'\(property "Reference" "([A-Z]+\d+)"', pg.read_text(F13)))
     allrefs = set()
     for f in os.listdir(D):
-        if f.endswith('.kicad_sch'): allrefs |= set(re.findall(r'\(reference "([A-Z]+\d+)"\)', open(D + '/' + f).read()))
+        if f.endswith('.kicad_sch'): allrefs |= set(re.findall(r'\(reference "([A-Z]+\d+)"\)', pg.read_text(D + '/' + f)))
     def nxt(p):
         n = max(int(r[len(p):]) for r in allrefs if re.fullmatch(p + r'\d+', r)) + 1
         allrefs.add('%s%d' % (p, n)); return '%s%d' % (p, n)
-    pwr = [max(max_pwr(open(D + '/' + f).read()) for f in os.listdir(D) if f.endswith('.kicad_sch')) + 1]
+    pwr = [max(max_pwr(pg.read_text(D + '/' + f)) for f in os.listdir(D) if f.endswith('.kicad_sch')) + 1]
     yref, rref, cref = nxt('Y'), nxt('R'), nxt('C')
     body = text_txt('Option (DNP): 125 MHz 2.5 V CMOS reference into ENET_REF_CLK (U1 V22, NVCC_ENET 2.5 V) for low-jitter RGMII TX clock.\\n'
                     'Default: i.MX6 internal ENET PLL (IOMUXC_GPR1[21]=1). With %s/%s fitted: GPR1[21]=0, clock from pad.' % (yref, rref), x0, y0 - 7.62)
@@ -134,5 +135,5 @@ if 'ENET_REF125' not in t:
         body += s_; need.update(n_)
     for libid, blk in need.items(): t = add_libsym(t, libid, blk)
     k = t.rfind('\t(embedded_fonts'); t = t[:k] + body + t[k:]
-    open(F13, 'w').write(t)
+    pg.write_text(F13, t)
     print('sheet13 option added', yref, rref, cref)
