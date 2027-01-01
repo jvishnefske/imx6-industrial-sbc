@@ -27,6 +27,18 @@ variables):
 | kicad-cli | a `kicad-small-10.*` / `kicad-10.*` wrapper already in `/nix/store`, else `nix build nixpkgs#kicad-small` | `KICAD_CLI` |
 | pcbnew python | the python that `_pcbnew.so` links to (found with `ldd`), with the `PYTHONPATH` from the kicad-cli wrapper | `KICAD_PYTHON`, `KICAD_PYTHONPATH` |
 
+## Unit tests of the board tools (no KiCad)
+
+`unit/` tests the scripts in `fab/` and `tools/` themselves: each test runs a real script in-process (so coverage
+sees it) on small inputs and checks what it writes. KiCad's `pcbnew` and the `kopt` library are replaced by the
+stand-ins in `unit/fakes/` (the pcbnew one records the copper a tool adds or removes), `kicad-cli` by a small script,
+and the CP-SAT child processes by `toolharness.FakeSolver`. CI (`.github/workflows/sonar.yml`) runs them with the
+KiCad-free checks and sends the coverage to SonarCloud:
+
+    python3 -m pip install --require-hashes --only-binary=:all: -r .github/requirements-tests.txt
+    python3 -m pytest minimal/tests/unit minimal/tests/test_pathguard.py minimal/tests/test_parsers.py \
+        minimal/tests/test_cpl.py --cov --cov-report=xml:coverage.xml
+
 ## Reading results
 
 * **PASSED**: the automated part of the item holds. If an item can only be checked in part, the test

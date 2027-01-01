@@ -146,3 +146,11 @@ def test_a_tool_refuses_an_outside_output(tmp_path):
     r = _run('bus/metrics.py', str(sol), '--json', OUTSIDE)
     assert r.returncode != 0
     assert 'pathguard: refusing path' in r.stderr
+
+
+def test_paths_with_a_line_break_are_refused(tmp_path):
+    """a name with a newline could split a command line or a log record: refused even inside the allowed roots"""
+    with pytest.raises(SystemExit, match='not a plain absolute path'):
+        pg.path(tmp_path / 'a\nb.json')
+    with pytest.raises(SystemExit, match='not a plain absolute path'):
+        pg.directory(tmp_path / 'a\nb')

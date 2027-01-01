@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """JLCPCB CPL (pick and place) from the board: minimal/fab/rex-cpl-jlc.csv
 
-  make_cpl.py [board.kicad_pcb]
+  make_cpl.py [board.kicad_pcb] [--out-dir DIR]   (DIR holds make_bom.py's rex-bom-jlc.csv and gets the CPL
+                                                  files; default minimal/fab)
 
 kicad-cli exports positions (mm, both sides, DNP excluded); rows are renamed to JLC's columns
 Designator, Mid X, Mid Y, Layer, Rotation. Same exclusions as the BOM: fiducials, mounting holes, test points,
@@ -14,7 +15,7 @@ pin 1 or the board edge). Each row is therefore corrected with jlc_align.fit() o
 origin. The corrections are listed in fab/rex-cpl-corrections.txt. Parts without an EasyEDA footprint, parts whose
 pin 1 the fit cannot tell, and bottom-side parts are written uncorrected and reported: check those in JLC's preview.
 """
-import csv, glob, math, os, subprocess, sys, tempfile
+import argparse, csv, glob, math, os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKIP_PREFIX = ('FID', 'MH', 'TP')
@@ -26,12 +27,17 @@ import pathguard as pg
 
 
 def lcsc_of(bom):
-    with open(bom, newline='') as f:
+    with pg.open_file(bom, newline='') as f:
         return {ref: r['LCSC Part #'].strip() for r in csv.DictReader(f) for ref in r['Designator'].split(',')}
 
 
 def main():
-    board = pg.path(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'rex.kicad_pcb'))
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('board', nargs='?', default=os.path.join(HERE, '..', 'rex.kicad_pcb'))
+    ap.add_argument('--out-dir', default=HERE, help='directory with rex-bom-jlc.csv, for the CPL files (default: minimal/fab)')
+    a = ap.parse_args()
+    board = pg.path(a.board)
+    out_dir = pg.directory(a.out_dir)
     cli = os.environ.get('KICAD_CLI') or next(iter(sorted(glob.glob('/nix/store/*-kicad-10.*/bin/kicad-cli'))), '')
     if not cli:
         sys.exit('kicad-cli not found (set KICAD_CLI)')
@@ -43,7 +49,7 @@ def main():
         with open(raw, newline='') as f:
             rows = list(csv.DictReader(f))
     fps = jlc_align.board_footprints(pg.read_text(board))
-    lcsc = lcsc_of(os.path.join(HERE, 'rex-bom-jlc.csv'))
+    lcsc = lcsc_of(os.path.join(out_dir, 'rex-bom-jlc.csv'))
     out, sides, notes, review = [], {}, {}, []
     for r in rows:
         ref = r['Ref']
@@ -75,11 +81,11 @@ def main():
                 x, y, rot = x + dx, y + dy, rot + f.delta
         out.append({'Designator': ref, 'Mid X': f"{x:.4f}mm", 'Mid Y': f"{y:.4f}mm",
                     'Layer': layer, 'Rotation': f"{rot % 360:g}"})
-    with open(os.path.join(HERE, 'rex-cpl-jlc.csv'), 'w', newline='') as f:
+    with pg.open_file(os.path.join(out_dir, 'rex-cpl-jlc.csv'), 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])
         w.writeheader()
         w.writerows(out)
-    with open(os.path.join(HERE, 'rex-cpl-corrections.txt'), 'w') as f:
+    with pg.open_file(os.path.join(out_dir, 'rex-cpl-corrections.txt'), 'w') as f:
         f.write('CPL corrections, KiCad footprint -> JLC (EasyEDA) footprint. rot: degrees CCW added; origin: EasyEDA origin in our footprint (mm)\n')
         for (lib, part, d, tx, ty), refs in sorted(notes.items()):
             f.write(f'{lib}  {part}  rot +{d}  origin ({tx:g}, {ty:g})  {",".join(refs)}\n')
