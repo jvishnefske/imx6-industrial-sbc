@@ -152,14 +152,16 @@ def test_cpl_corrects_rotation_and_origin_to_the_easyeda_footprint(cpl_run, caps
     assert out.startswith("rex-cpl-jlc.csv: 6 parts {'Top': 5, 'Bottom': 1}; 2 corrected (2 footprint/part pairs")
     assert 'WARNING: bottom-side parts in the CPL' in out
     (args,) = [line.split('\t') for line in log.read_text(encoding='utf-8').splitlines()]
-    assert args[:3] == ['pcb', 'export', 'pos'] and '--exclude-dnp' in args
+    assert args[:3] == ['pcb', 'export', 'pos']
+    assert '--exclude-dnp' in args
     assert args[-1] == str(MINIMAL / 'rex.kicad_pcb')
 
 
 def test_cpl_leaves_parts_whose_pads_do_not_fit_uncorrected(cpl_run):
     # C13585 is a 1206 capacitor footprint; R269 is an 0402 resistor: the pads do not fit
     _, cpl, notes = cpl_run([pos('R269', 5, 6, 0)], [bom_row('R269', lcsc='C13585')])
-    assert cpl['R269']['Mid X'] == '5.0000mm' and cpl['R269']['Rotation'] == '0'
+    assert cpl['R269']['Mid X'] == '5.0000mm'
+    assert cpl['R269']['Rotation'] == '0'
     assert '  R269: C13585 pads do not fit Resistor_SMD:R_0402_1005Metric' in notes
 
 

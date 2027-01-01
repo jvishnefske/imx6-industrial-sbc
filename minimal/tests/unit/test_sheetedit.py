@@ -77,7 +77,8 @@ def libs(tmp_path, monkeypatch):
 
 def test_lib_embeds_the_symbol_under_its_library_id_and_lists_unit_1_pins(libs):
     blk, pins = sheetedit.lib('Device:Q')
-    assert blk.startswith('(symbol "Device:Q"') and '(symbol "Q_1_1"' in blk
+    assert blk.startswith('(symbol "Device:Q"')
+    assert '(symbol "Q_1_1"' in blk
     assert pins == [('1', -5.08, 0.0, 0.0), ('2', 2.54, 5.08, 270.0), ('3', 2.54, -5.08, 90.0)]
     with pytest.raises(KeyError):
         sheetedit.lib('Device:C')
@@ -104,12 +105,14 @@ def test_place_puts_a_label_power_symbol_or_no_connect_at_every_pin(libs):
     text, need = sheetedit.place('Device:Q', 'Q7', 'AO3400', 'Package_TO_SOT_SMD:SOT-23', 100.0, 50.0,
                                  {'1': 'L:MOT_GATE', '2': 'G:MOT_OUT', '3': 'P:power:GND'}, '/0b5f/c21a', pwr,
                                  lcsc='C20917', dnp=True)
-    assert sorted(need) == ['Device:Q', 'power:GND'] and pwr == [41]
+    assert sorted(need) == ['Device:Q', 'power:GND']
+    assert pwr == [41]
     root, _ = sch.parse_top('(kicad_sch\n' + text + ')')
     syms = sch.find(root, 'symbol')
     assert [sch.prop(s, 'Reference') for s in syms] == ['Q7', '#PWR040']
     q = syms[0]
-    assert sch.prop(q, 'LCSC') == 'C20917' and sch.first(q, 'dnp')[1] == 'yes'
+    assert sch.prop(q, 'LCSC') == 'C20917'
+    assert sch.first(q, 'dnp')[1] == 'yes'
     assert sch.first(syms[1], 'in_bom')[1] == 'no'
     # pin positions: symbol origin + (px, -py); labels point away from the body
     label = sch.first(root, 'label')

@@ -80,7 +80,8 @@ def test_fieldmod_swaps_a_power_via_for_a_strap(tmp_path, run_tool, capsys):
         'add_tracks': [['B', 'GND', 0.15, [[100.0, 110.0], [100.4, 110.4], [100.8, 110.0]]]]})
     run_tool('tools/bus/fieldmod.py', tmp_path / 'in.kicad_pcb', spec, tmp_path / 'out.kicad_pcb')
     assert b.removed == [gone, stub]
-    assert kept in b.items and other_layer in b.items
+    assert kept in b.items
+    assert other_layer in b.items
     new_via = b.vias()[-1]
     assert (new_via.GetNetname(), new_via.position, new_via.width, new_via.drill) == \
         ('/Power/NVCC_DRAM', pcbnew.VECTOR2I(101_600_000, 110 * NM), 400_000, 200_000)
@@ -126,7 +127,8 @@ def test_dumpboard_writes_the_ddr_window_copper_and_courtyards(tmp_path, run_too
                               'y2': 104.25, 'w': 0.09}]
     assert [(p['ref'], p['num'], p['lay'], p['drill']) for p in out['pads']] == [
         ('U1', 'A1', ['F'], 0.0), ('J1', '1', ['F', 'B'], 1.0)]
-    assert out['pads'][1]['w'] == 1.0 and out['pads'][1]['h'] == 1.7
+    assert out['pads'][1]['w'] == 1.0
+    assert out['pads'][1]['h'] == 1.7
     assert out['crtyd_F'] == [[[99.0, 99.0], [101.0, 99.0], [101.0, 101.0], [99.0, 101.0]]]
     assert capsys.readouterr().out == '1 1 2\n'
 
@@ -157,7 +159,8 @@ def test_motor_board_post_removes_the_corridor_and_renames_the_guard_copper(tmp_
     out1 = track(b, 'MOT_OUT1', pcbnew.In1_Cu, (1.5, 1), (1.5, 5))
     board_file(tmp_path, 'rex.kicad_pcb', b)
     run_tool('tools/periph/motor_board.py', 'post', tmp_path)
-    assert b.removed == [corridor] and b.Zones() == [keepout, pour]
+    assert b.removed == [corridor]
+    assert b.Zones() == [keepout, pour]
     assert (guard.GetNetname(), out1.GetNetname()) == ('GND', 'MOT_OUT1')
     assert [p.GetNetname() for p in j11.Pads()] == ['GND', 'MOT_OUT1']
     assert b.saved == [str(tmp_path / 'rex.kicad_pcb')]
@@ -188,14 +191,18 @@ def test_tune_grows_the_short_net_of_a_byte_lane_with_45_degree_sawteeth(tmp_pat
     plan = read_json(tmp_path / 'plan.json')
     assert plan['targets'] == {'LANE0': 21.0}
     assert plan['nets'] == {'D0': {'need': 1.0, 'added': 0.994, 'short': 0.006}}
-    assert b.removed == [d0] and p in b.items and n in b.items
+    assert b.removed == [d0]
+    assert p in b.items
+    assert n in b.items
     segs = [t for t in b.tracks() if t.GetNetname() == '/DDR/DRAM_D0']
     pts = [(t.start.x / NM, t.start.y / NM, t.end.x / NM, t.end.y / NM) for t in segs]
-    assert pts[0][:2] == (100.0, 105.0) and pts[-1][2:] == (100.0, 125.0)
+    assert pts[0][:2] == (100.0, 105.0)
+    assert pts[-1][2:] == (100.0, 125.0)
     for (x1, y1, x2, y2), nxt in zip(pts, pts[1:] + [None]):
         assert y2 > y1, 'monotone in y'
         assert x1 == x2 or abs(abs(x2 - x1) - (y2 - y1)) < 1e-6, 'vertical or 45 deg only'
-        assert max(x1, x2) <= 100.3 + 1e-9 and min(x1, x2) >= 100.0 - 1e-9, 'amplitude 0.3 mm to one side'
+        assert max(x1, x2) <= 100.3 + 1e-9, 'amplitude 0.3 mm to one side'
+        assert min(x1, x2) >= 100.0 - 1e-9, 'amplitude 0.3 mm to one side'
         if nxt:
             assert nxt[:2] == (x2, y2), 'connected'
         assert 109.8 - 1e-9 <= y1 or x1 == x2 == 100.0, 'sawteeth only inside the gap window'

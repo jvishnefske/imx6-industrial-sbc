@@ -76,13 +76,10 @@ def test_remap_carries_states_over_by_geometry(tmp_path, run_tool, capsys):
     assert capsys.readouterr().out == "mapped 2 dropped {'DRAM_D2': 'point (90.000,112.000)'}\n"
 
 
-def test_remap_drops_nets_on_lines_the_new_model_lacks(tmp_path):
-    import sys
-    sys.path.insert(0, str(MINIMAL / 'tools' / 'topo'))
-    try:
-        import remap
-    finally:
-        sys.path.remove(str(MINIMAL / 'tools' / 'topo'))
+def test_remap_drops_nets_on_lines_the_new_model_lacks(monkeypatch):
+    import importlib
+    monkeypatch.syspath_prepend(str(MINIMAL / 'tools' / 'topo'))
+    remap = importlib.import_module('remap')
     model_b = dict(MODEL_B, lines=[110.0, 111.9])          # A's line 112.0 has no match within 1 um
     sol = {'sol': {'DRAM_D0': {'path': [{'k': 0, 'kind': 'start', 'id': 0}, {'k': 1, 'kind': 'end', 'id': 1}]}}}
     assert remap.remap(MODEL_A, sol, model_b) == ({}, {'DRAM_D0': 'line 1'})
@@ -129,7 +126,8 @@ def test_attach3d_is_idempotent_on_the_committed_board(tmp_path, run_tool, commi
     assert model_offsets(after) == model_offsets(committed_board)
     log = capsys.readouterr().out.splitlines()
     usb = [line for line in log if line.startswith('J4 ') or line.startswith('J5 ')]
-    assert len(usb) == 2 and all(' rot   0 ' in line and line.endswith(' rz 180') for line in usb)
+    assert len(usb) == 2
+    assert all(' rot   0 ' in line and line.endswith(' rz 180') for line in usb)
     assert any(line.startswith('TP') and line.endswith('stock -> (no model)') for line in log)
 
 
@@ -146,7 +144,9 @@ def test_attach3d_turns_the_easyeda_model_with_the_footprint_pads(tmp_path, run_
     (tmp_path / 'rex.kicad_pcb').write_text('(kicad_pcb\n\t' + turned + ')\n', encoding='utf-8')
     run_tool('fab/attach3d.py', tmp_path, MINIMAL / 'fab' / 'easyeda_ref')
     (line,) = capsys.readouterr().out.splitlines()
-    assert line.startswith('J5 ') and ' rot  90 ' in line and line.endswith(' rz 90')
+    assert line.startswith('J5 ')
+    assert ' rot  90 ' in line
+    assert line.endswith(' rz 90')
     ((key, (_, _, z, rz)),) = model_offsets((tmp_path / 'rex.kicad_pcb').read_text(encoding='utf-8')).items()
     assert key == ('J5', '${KIPRJMOD}/rex.3dshapes/USB-C_SMD-TYPE-C-31-M-12_1.step')
     assert (z, rz) == (0.85, 90.0)
@@ -267,7 +267,8 @@ def test_build_model_cuts_the_ddr_region_into_lines_gaps_and_points(tmp_path, ru
     m = read_json(out)
     nets = read_json(SAT_DATA / 'nets.json')
     assert sorted(m['nets']) == sorted(nets)
-    assert m['lines'] == sorted(m['lines']) and len(set(m['lines'])) == len(m['lines'])
+    assert m['lines'] == sorted(m['lines'])
+    assert len(set(m['lines'])) == len(m['lines'])
     assert [p['id'] for p in m['points']] == list(range(len(m['points'])))
     assert set(m['start']) == set(m['end']) == set(nets)
     for n, e in nets.items():           # each net starts on its U1 ball and may end on its U2 ball
@@ -275,7 +276,9 @@ def test_build_model_cuts_the_ddr_region_into_lines_gaps_and_points(tmp_path, ru
         assert (start['x'], start['y']) == pytest.approx((e['U1'][1], e['U1'][2]))
         assert e['U2'][0] in m['end'][n]
     for g in m['gaps']:
-        assert 93.5 <= g['xa'] < g['xb'] <= 112.5 and g['l'] in ('B', 'I1', 'I4') and 0 <= g['k'] < len(m['lines'])
+        assert 93.5 <= g['xa'] < g['xb'] <= 112.5
+        assert g['l'] in ('B', 'I1', 'I4')
+        assert 0 <= g['k'] < len(m['lines'])
     assert capsys.readouterr().out.splitlines()[-1].startswith('lines %d gaps %d points %d'
                                                                 % (len(m['lines']), len(m['gaps']), len(m['points'])))
 
@@ -293,10 +296,12 @@ def test_lattice_blocks_only_the_pieces_near_fixed_copper(tmp_path, run_tool, ca
     assert lat['term']['DRAM_A0'] == {'i1': round((a0['U1'][1] - 94.0) / 0.1), 'r1': round((a0['U1'][2] - 104.8) / 0.1),
                                       'i2': round((a0['U2'][1] - 94.0) / 0.1), 'r2': round((a0['U2'][2] - 104.8) / 0.1),
                                       'b1': a0['U1'][0], 'b2': a0['U2'][0]}
-    assert lat['via'] and all(v == ['GND'] for v in lat['via'].values())
+    assert lat['via']
+    assert all(v == ['GND'] for v in lat['via'].values())
     for key in lat['via']:                  # 'r,i': a new 0.35 mm via there would break clearance to the GND via
         r, i = map(int, key.split(','))
         assert ((94.0 + 0.1 * i - 100.0) ** 2 + (104.8 + 0.1 * r - 115.0) ** 2) ** 0.5 < 0.7
     assert '102,60' in lat['via']                                  # right on the fixed via
-    assert all(v == ['GND'] for v in lat['seg'].values()) and lat['fixed_vip'] == {}
+    assert all(v == ['GND'] for v in lat['seg'].values())
+    assert lat['fixed_vip'] == {}
     assert 'via nodes 40869 blocked %d' % len(lat['via']) in capsys.readouterr().err

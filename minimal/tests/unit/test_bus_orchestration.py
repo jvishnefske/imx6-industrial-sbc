@@ -57,7 +57,8 @@ def test_incremental_from_a_seed_pins_far_nets_and_retries_wide(tmp_path, run_to
     solver = fake_solver(decide)
     run_tool('tools/bus/incremental.py', lat, order, tmp_path / 'out', '--seed', seed, '--local', '1')
     res = read_json(tmp_path / 'out' / 'result.json')
-    assert res['accepted'] == ['DRAM_A1', 'DRAM_D0', 'DRAM_A2'] and res['blocked'] == []
+    assert res['accepted'] == ['DRAM_A1', 'DRAM_D0', 'DRAM_A2']
+    assert res['blocked'] == []
     steps = [c for c in solver.calls if 'feas' in c[2]]
     assert len(steps) == 1                 # D0 was in the seed already; A2: the tight window pins D0 only
     assert pinned[-1] == ['DRAM_D0']
@@ -83,7 +84,8 @@ def test_polish_re_solves_sliding_windows_and_keeps_improvements(tmp_path, run_t
                          ['DRAM_DQS0_N', 'DRAM_DQS0_P'], ['DRAM_A1', 'DRAM_A2'], ['DRAM_A1', 'DRAM_A2']]
     assert read_json(tmp_path / 'out.json')['obj'] == 70
     out = capsys.readouterr().out
-    assert out.count('no improvement') == 2 and out.strip().endswith('final obj 70')
+    assert out.count('no improvement') == 2
+    assert out.strip().endswith('final obj 70')
 
 
 def test_addnets_greedy_orders_keep_the_largest_feasible_set(tmp_path, run_tool, fake_solver, capsys):
@@ -94,7 +96,9 @@ def test_addnets_greedy_orders_keep_the_largest_feasible_set(tmp_path, run_tool,
     def decide(nets, opts):              # D0 and A1 conflict; the base pair is always there
         assert nets[:2] == ['DRAM_DQS0_P', 'DRAM_DQS0_N']
         for n in nets[2:]:
-            assert opts['maxvia'].count(n + ':4') == 1 and n in opts['gapB'] and n in opts['relax-escape']
+            assert opts['maxvia'].count(n + ':4') == 1
+            assert n in opts['gapB']
+            assert n in opts['relax-escape']
         return None if {'DRAM_D0', 'DRAM_A1'} <= set(nets) else solution(nets)
     fake_solver(decide)
     run_tool('tools/bus/addnets.py', lat, hint, out, 'DRAM_D0,DRAM_A1,DRAM_A2', '--orders', '3',
@@ -102,7 +106,9 @@ def test_addnets_greedy_orders_keep_the_largest_feasible_set(tmp_path, run_tool,
     best = capsys.readouterr().out.strip().splitlines()[-1]
     assert best.startswith('BEST 2 ')
     kept = sorted(read_json(out)['nets'])
-    assert len(kept) == 4 and 'DRAM_A2' in kept and not {'DRAM_D0', 'DRAM_A1'} <= set(kept)
+    assert len(kept) == 4
+    assert 'DRAM_A2' in kept
+    assert not {'DRAM_D0', 'DRAM_A1'} <= set(kept)
     assert not os.path.exists(str(out) + '.try')
 
 
@@ -128,7 +134,8 @@ def test_seedcheck_keeps_seed_nets_until_one_conflicts(tmp_path, run_tool, fake_
     run_tool('tools/bus/seedcheck.py', 'lat.json', 'sol.json', 'kept.json', MINIMAL / 'tools')
     assert sorted(read_json(tmp_path / 'kept.json')['nets']) == ['DRAM_A1', 'DRAM_D0', 'DRAM_DQS0_P']
     out = capsys.readouterr().out
-    assert 'conflict: DRAM_A2 status INFEASIBLE' in out and out.strip().endswith('kept 3')
+    assert 'conflict: DRAM_A2 status INFEASIBLE' in out
+    assert out.strip().endswith('kept 3')
 
 
 @pytest.mark.parametrize('conc', [False, True])
