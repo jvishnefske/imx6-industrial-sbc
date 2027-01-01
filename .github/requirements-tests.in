@@ -1,0 +1,12 @@
+# Top-level packages of the unit-test job (.github/workflows/sonar.yml); .github/requirements-tests.txt pins them
+# and their dependencies with hashes:
+#   uv pip compile --python-version 3.12 --python-platform x86_64-manylinux_2_28 --only-binary :all: --generate-hashes -o .github/requirements-tests.txt .github/requirements-tests.in
+coverage==7.18.1
+numpy==2.5.5
+ortools==9.15.6755
+pillow==13.0.0
+pytest-cov==7.1.0
+pytest==9.2.0
+PyYAML==6.0.5
+scipy==1.18.1
+shapely==2.2.0

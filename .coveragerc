@@ -1,0 +1,13 @@
+# Coverage of the board tools (minimal/fab, minimal/tools) by the pytest suite, for SonarCloud
+# (sonar.python.coverage.reportPaths). The source root is the checkout, so the report's file names are paths from
+# the repo root; the tests and fuzz harnesses are what runs, not what is measured.
+[run]
+source = .
+omit =
+    minimal/tests/*
+    minimal/fuzz/*
+relative_files = true
+
+[report]
+# The tool folders have no __init__.py: list their files that no test ran too, at 0 %.
+include_namespace_packages = true

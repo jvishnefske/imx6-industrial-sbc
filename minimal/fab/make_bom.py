@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """JLCPCB BOM from the schematic: minimal/fab/rex-bom-jlc.csv (+ rex-bom-hand-assembled.csv).
 
-  make_bom.py            (kicad-cli: $KICAD_CLI, else a KiCad 10 kicad-cli in /nix/store)
+  make_bom.py [--out-dir DIR]   (kicad-cli: $KICAD_CLI, else a KiCad 10 kicad-cli in /nix/store;
+                                 the CSVs go to DIR, default minimal/fab)
 
 kicad-cli exports the BOM grouped by Value/Footprint/LCSC with DNP parts excluded. Board features with no part
 (fiducials, mounting holes, test points, the J3 Tag-Connect pad pattern) are dropped; U1/U2 (bottom BGAs, hand
@@ -20,7 +21,9 @@ import pathguard as pg
 
 
 def main():
-    argparse.ArgumentParser(description=__doc__.split('\n')[0]).parse_args()
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--out-dir', default=HERE, help='directory for the BOM CSVs (default: minimal/fab)')
+    out_dir = pg.directory(ap.parse_args().out_dir)
     cli = os.environ.get('KICAD_CLI') or next(iter(sorted(glob.glob('/nix/store/*-kicad-10.*/bin/kicad-cli'))), '')
     if not cli:
         sys.exit('kicad-cli not found (set KICAD_CLI)')
@@ -41,7 +44,7 @@ def main():
             continue
         (hand if set(refs) <= HAND else jlc).append(r)
     for name, rs in (('rex-bom-jlc.csv', jlc), ('rex-bom-hand-assembled.csv', hand)):
-        with open(os.path.join(HERE, name), 'w', newline='') as f:
+        with pg.open_file(os.path.join(out_dir, name), 'w', newline='') as f:
             w = csv.DictWriter(f, fieldnames=FIELDS, quoting=csv.QUOTE_ALL)
             w.writeheader()
             w.writerows(rs)

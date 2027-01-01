@@ -1,3 +1,6 @@
 *-backups
 # KiCad "Update PCB from Schematic" reports (generated)
 report.txt
+# pytest-cov output (.coveragerc, .github/workflows/sonar.yml)
+.coverage
+coverage.xml
