@@ -114,7 +114,10 @@ class FixedCopper:
         self.cl, self.hc, self.vd, self.vdr, self.rref = cl, hc, vd, vdr, rref
         self.circ, self.segs, self.rects = [], [], []
         for v in geo['vias']:
-            d, dr = (fixv if fixv else (v['d'] if v['d'] else 0.4, v['drill']))
+            if fixv:
+                d, dr = fixv
+            else:
+                d, dr = v['d'] or 0.4, v['drill']
             self.circ.append(('*', v['x'], v['y'], d / 2, dr / 2, v['net']))
         for t in geo['tracks']:
             if t['l'] in ('B', 'I1', 'I4', 'F'):
@@ -263,8 +266,7 @@ def conflicts(seg, sid, via, vid, netid, cl, hc, vd, vdr, rref):
         for b in range(a + 1, n):
             if netid[sid[a]] != netid[sid[b]] and _segs_conflict(seg, a, b, cl, rref):
                 out.append((sid[a], sid[b]))
-    for p in _via_pairs(seg, sid, via, vid, netid, cl, hc, vd, vdr):
-        out.append(p)
+    out.extend(_via_pairs(seg, sid, via, vid, netid, cl, hc, vd, vdr))
     return out
 
 

@@ -85,7 +85,8 @@ def routed(tmp_path, monkeypatch):
 
 def test_load_routes_keeps_only_the_added_ddr_copper(routed, satcheck):
     board, nets, tr, vi = satcheck.load_routes(['check.py', *routed])
-    assert board is pcbnew.LoadBoard(routed[0]) and nets == NETS
+    assert board is pcbnew.LoadBoard(routed[0])
+    assert nets == NETS
     assert sorted(tr) == ['DRAM_D10', 'DRAM_D3']              # the A2 stub is also on the baseline board
     assert tr['DRAM_D3'][0] == ('B', 106.4, 106.4, 106.4, 107.0)
     assert vi['DRAM_D3'] == [(106.4, 107.0), (107.4, 122.4)]
@@ -118,7 +119,8 @@ def test_checkers_pass_the_good_route_and_flag_the_bad_one(routed, run_tool, cap
     rows, summary = report(capsys.readouterr().out)
     assert set(rows) == {'D3', 'D10'}
     assert rows['D3'].endswith('[]'), rows['D3']
-    assert 'vias' in rows['D10'] and 'not connected' in rows['D10'], rows['D10']
+    assert 'vias' in rows['D10'], rows['D10']
+    assert 'not connected' in rows['D10'], rows['D10']
     assert summary == ['routed nets 2 violating 1']
 
 
@@ -154,5 +156,6 @@ def test_lenrep_reports_lengths_against_the_lane_reference(tmp_path, run_tool, c
     within = abs(d3 - ref) <= 0.635
     assert out[1] == f'   routed 2/11; within tol {int(within)}; out of tol {[] if within else [("D3", round(d3 - ref, 2))]}'
     assert out[2] == f'   lengths: D3 {d3:.1f}'
-    assert out[3].startswith('   unrouted: D0, D1, D2, D4') and out[4].endswith('ref DQS1_P = UNROUTED')
+    assert out[3].startswith('   unrouted: D0, D1, D2, D4')
+    assert out[4].endswith('ref DQS1_P = UNROUTED')
     assert out[-1] == 'RESET_B UNROUTED'

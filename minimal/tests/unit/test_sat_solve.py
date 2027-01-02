@@ -52,14 +52,21 @@ def test_parser_has_the_shared_options(satsolve):
 
 def test_setup_drops_lateral_excursions_and_indexes_the_options(satsolve, inputs, capsys):
     setup = satsolve.Setup(args(satsolve, '--pitch', '0.2'))
-    assert setup.opts == inputs and setup.conf == [[1, 3], [5, 7]] and (setup.ya, setup.yb) == (112.0, 119.6)
+    assert setup.opts == inputs
+    assert setup.conf == [[1, 3], [5, 7]]
+    assert (setup.ya, setup.yb) == (112.0, 119.6)
     assert setup.drop == {6}
     assert 'options dropped for lateral excursion >2 mm: 1 of 8' in capsys.readouterr().out
-    assert setup.nets == list(NETS) and setup.nid == {'D0': 0, 'D1': 1, 'D2': 2}
-    assert setup.by[('DRAM_D2', 'U1')] == [] and setup.by[('DRAM_D1', 'U2')] == [3, 5]
-    assert setup.confs[1] == {3} and setup.confs[5] == {7} and setup.confs[0] == set()
+    assert setup.nets == list(NETS)
+    assert setup.nid == {'D0': 0, 'D1': 1, 'D2': 2}
+    assert setup.by[('DRAM_D2', 'U1')] == []
+    assert setup.by[('DRAM_D1', 'U2')] == [3, 5]
+    assert setup.confs[1] == {3}
+    assert setup.confs[5] == {7}
+    assert setup.confs[0] == set()
     assert (setup.p, round(setup.h, 6)) == (20, 7.6)
-    assert setup.reach_ok(100.0, 107.0) and not setup.reach_ok(100.0, 108.0)
+    assert setup.reach_ok(100.0, 107.0)
+    assert not setup.reach_ok(100.0, 108.0)
     assert satsolve.x_range(inputs[6]) == (102.0, 105.5)
 
 
@@ -80,8 +87,9 @@ def test_greedy_keeps_the_pitch_between_nets_on_one_layer(satsolve, inputs):
 
 def test_setup_with_greedy_prints_the_greedy_routing_and_exits(satsolve, inputs, capsys):
     assert isinstance(satsolve.setup(args(satsolve)), satsolve.Setup)
+    greedy = args(satsolve, '--greedy', '--pitch', '0.2')
     with pytest.raises(SystemExit):
-        satsolve.setup(args(satsolve, '--greedy', '--pitch', '0.2'))
+        satsolve.setup(greedy)
     out = capsys.readouterr().out
     assert 'greedy (trivial-first, no lookahead): routed 2 of 3' in out
     assert "['D0', 'D1']" in out
