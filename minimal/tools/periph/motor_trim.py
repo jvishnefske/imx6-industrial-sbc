@@ -72,9 +72,7 @@ if 'ENET_REF125' not in t:
     root, sp = parse_top(t)
     path13 = sheet_path(t)
     ys = [float(first(n, 'at')[2]) for n, s, e in sp if n[0] in ('symbol', 'label', 'global_label', 'text') and first(n, 'at')]
-    xs = [float(first(n, 'at')[1]) for n, s, e in sp if n[0] in ('symbol', 'label', 'global_label', 'text') and first(n, 'at')]
     y0 = round((max(ys) + 30.48) / 2.54) * 2.54; x0 = 30.48
-    refs = set(re.findall(r'\(property "Reference" "([A-Z]+\d+)"', pg.read_text(F13)))
     allrefs = set()
     for f in os.listdir(D):
         if f.endswith('.kicad_sch'): allrefs |= set(re.findall(r'\(reference "([A-Z]+\d+)"\)', pg.read_text(D + '/' + f)))

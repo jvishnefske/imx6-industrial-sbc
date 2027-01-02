@@ -88,7 +88,7 @@ res = {}; fails = []
 for layer in ('I1', 'I4'):
     nets = [n for n in SOL['routed'] if SOL['layer'][n] == layer]
     best = None; prio = set()
-    for it in range(4):
+    for _ in range(4):
         r, f = place_layer(nets, prio)
         if best is None or len(f) < len(best[1]): best = (r, f)
         if not f: break

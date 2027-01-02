@@ -279,11 +279,11 @@ for k, y in enumerate(lines):
                     lp = LP if ci == 0 else None
                     rp = RP if ci == ncell - 1 else None
                     caps = {}
-                    for a in ('0', 't', 'v'):
-                        if lp is None and a != '0': continue
-                        for b in ('0', 't', 'v'):
-                            if rp is None and b != '0': continue
-                            caps[a + b] = cap((xb - shrink[b]) - (xa + shrink[a]), y)
+                    for sa in ('0', 't', 'v'):
+                        if lp is None and sa != '0': continue
+                        for sb in ('0', 't', 'v'):
+                            if rp is None and sb != '0': continue
+                            caps[sa + sb] = cap((xb - shrink[sb]) - (xa + shrink[sa]), y)
                     c00 = caps['00']
                     if c00 <= 0: continue
                     gaps.append(dict(id=len(gaps), k=k, l=l, xa=round(xa, 4), xb=round(xb, 4), cap00=c00,
@@ -299,7 +299,6 @@ for k in range(len(lines) - 1):
         A = dict(objs_on.get((k, l), [])); B = dict(objs_on.get((k + 1, l), []))
         for i in set(A) & set(B):
             walls.append((k, l, round(A[i], 4), round(B[i], 4)))
-points = [p for p in points if not p.get('bad')] if False else points
 bad_sites = sum(1 for p in points if p.get('bad'))
 for p in points:
     if p.get('bad'): p['layers'] = []     # site collides with fixed copper on some layer -> unusable

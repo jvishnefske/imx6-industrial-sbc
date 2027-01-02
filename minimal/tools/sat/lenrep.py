@@ -1,6 +1,7 @@
-import pcbnew, sys, json, math, heapq, collections
+import pcbnew, sys, heapq, collections
+import satio as pg
 b = pcbnew.LoadBoard(sys.argv[1]); mm = pcbnew.ToMM
-NETS = json.load(open('nets.json'))
+NETS = pg.read_json('nets.json')
 Z = {pcbnew.F_Cu: 0, pcbnew.In1_Cu: 0.2175, pcbnew.In4_Cu: 1.345, pcbnew.B_Cu: 1.5625}
 def k(x, y): return (round(x, 3), round(y, 3))
 def netlen(n):

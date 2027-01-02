@@ -5,7 +5,6 @@ import sys, os, re, math
 import pcbnew
 import xml.etree.ElementTree as ET
 from shapely.geometry import box as sbox
-from shapely.strtree import STRtree
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import pathguard as pg
 
@@ -105,7 +104,8 @@ def cyard(f):
     try:
         bb = f.GetCourtyard(side).BBox()
         if bb.GetWidth() > 0: return mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom())
-    except Exception: pass
+    except Exception:
+        pass  # no usable courtyard on this footprint: fall back to its bounding box below
     bb = f.GetBoundingBox(False, False); return mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom())
 def is_tht(f): return any(p.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH) for p in f.Pads())
 

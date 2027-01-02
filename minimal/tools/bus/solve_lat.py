@@ -319,9 +319,9 @@ if a.feas:
 
 
 class CB(cp_model.CpSolverSolutionCallback):
-    def __init__(s_): super().__init__(); s_.k = 0
-    def on_solution_callback(s_):
-        s_.k += 1
+    def __init__(self): super().__init__(); self.k = 0
+    def on_solution_callback(self):
+        self.k += 1
         print(f'  sol {s_.k} obj {s_.ObjectiveValue():.0f} bound {s_.BestObjectiveBound():.0f} t {s_.WallTime():.0f}s',
               file=sys.stderr, flush=True)
 

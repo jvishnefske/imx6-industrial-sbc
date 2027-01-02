@@ -3,14 +3,15 @@
 Keeps refs J6/J8 (and their symbol UUIDs, so the board link survives), keeps one 100n CT cap per port on P1.
 usage: kpy.sh magjack.py   (edits minimal/[13] in place; idempotence guard: aborts if T1 is already gone)"""
 import sys, re, os
+from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sch import parse_top, find, first, prop, unq, R, libpins, sym_pins
-from schlib import block_span, sym_pins_from_block, symbol_inst, label_txt, label_angle_for_pin, fnum
+from sch import parse_top, first, prop, unq, R, libpins, sym_pins
+from schlib import block_span, sym_pins_from_block, symbol_inst, label_txt, label_angle_for_pin
 
 M = '/home/j/Documents/Kicad/imx6-openrex-kicad-port/minimal'
 F13 = M + '/[13] - ETHERNET PHY-SchDoc.kicad_sch'
 PATH13 = '/374df68c-14cd-4a6f-8fd1-e97fb7118726/3fa318df-d681-43b1-a67c-b41a78e79c51'
-t = open(F13).read()
+t = Path(F13).read_text()
 assert '(property "Reference" "T1"' in t, 'already swapped'
 
 # ---------------------------------------------------------------- what goes
@@ -80,7 +81,7 @@ def drop_lib(t, libid):
     return t[:s] + t[j:]
 t = drop_lib(t, 'imx6rex:HX5008NL')
 t = drop_lib(t, 'Connector:8P8C_LED_Shielded')
-L = open(M + '/imx6rex.kicad_sym').read()
+L = Path(M + '/imx6rex.kicad_sym').read_text()
 i = L.find('\t(symbol "HR911130A"'); i += 1
 blk = L[i:block_span(L, i)].replace('(symbol "HR911130A"', '(symbol "imx6rex:HR911130A"', 1)
 blk = '\t\t' + blk.replace('\n', '\n\t') + '\n'
@@ -105,5 +106,5 @@ for port, p in PORTS.items():
         add += label_txt('label', nets[num], x + px, y - py, label_angle_for_pin(ang))
 i = t.rfind('\t(embedded_fonts no)\n)')
 t = t[:i] + add + t[i:]
-open(F13, 'w').write(t)
+Path(F13).write_text(t)
 print('removed blocks', nrm, 'dropped parts', sorted(DROP), 'jacks at', {k: v['xy'] for k, v in keep_at.items()})

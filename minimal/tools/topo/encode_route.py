@@ -4,7 +4,7 @@ usage: python3 encode_route.py geo.json model.json fixed.json [net ...]
 Writes {net: [[kind, id], ...]} for every DDR net that is routed U1->U2, and prints any line where
 the routed geometry has no matching gap/point in the model (= the model is too conservative there).
 """
-import sys, math
+import sys
 from collections import defaultdict
 import os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
@@ -39,7 +39,6 @@ for n in M['nets']:
     if only and n not in only: continue
     sp = P[M['start'][n]]
     endb = M['cand_end'][n]['noswap']
-    own = [b for b in endb if b in M['end'][n]]
     ep = None
     for b in endb:
         pid = M['end'][n][b]

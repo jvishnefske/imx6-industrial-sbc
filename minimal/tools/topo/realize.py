@@ -17,7 +17,6 @@ import pcbnew
 from scipy.optimize import linprog
 from scipy.sparse import lil_matrix
 from shapely.geometry import LineString, Point, box
-from shapely.ops import unary_union
 from shapely.strtree import STRtree
 import os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
@@ -246,7 +245,6 @@ def shapes(x0, y0, x1, y1):
     dx = x1 - x0; dy = y1 - y0; ad = abs(dx)
     if ad < 1e-6: return [('V', [(x0, y0), (x1, y1)])]
     if ad > dy + 1e-6: return [('X', [(x0, y0), (x1, y1)])]            # steeper than 45: flagged
-    sg = 1 if dx > 0 else -1
     out = [('DV', [(x0, y0), (x1, y0 + ad), (x1, y1)]), ('VD', [(x0, y0), (x0, y1 - ad), (x1, y1)])]
     for f in (0.5, 0.25, 0.75):                    # diagonal placed at a fraction of the free vertical run
         m0 = y0 + (dy - ad) * f

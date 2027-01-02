@@ -40,7 +40,9 @@ def test_every_bom_part_fits_its_jlc_footprint():
     board = (FAB.parent / 'rex.kicad_pcb').read_text()
     fps = jlc_align.board_footprints(board)
     no_footprint, unverified, bad = [], [], []
-    for r in csv.DictReader(open(FAB / 'rex-bom-jlc.csv')):
+    with open(FAB / 'rex-bom-jlc.csv', newline='') as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
         ee = FAB / 'easyeda_ref' / 'lcsc' / (r['LCSC Part #'] + '.kicad_mod')
         for ref in r['Designator'].split(','):
             if not ee.exists():

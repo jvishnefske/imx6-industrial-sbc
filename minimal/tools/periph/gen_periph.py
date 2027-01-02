@@ -7,8 +7,9 @@ usage: gen_periph.py WORK_DIR   (WORK_DIR holds base.net.xml, the netlist of the
                                  scratch dir whose inputs were not kept)"""
 import sys, os, re, glob, shutil, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # helpers
-from sch import *
-from schlib import *
+from sch import R, libpins, prop, sym_pins
+from schlib import (SY, block_span, embed, find, first, fnum, label_angle_for_pin, label_txt, lib_block,
+                    noconnect_txt, parse_top, sym_pins_from_block, symbol_inst, text_txt, unq, xform_angle)
 import xml.etree.ElementTree as ET
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import pathguard as pg
@@ -204,7 +205,6 @@ for port, jref, tref in ((1, 'J6', 'T1'), (2, 'J8', 'T2')):
     Gp = 'Port %d: %s HX5008NLT discrete magnetics (separate centre taps, DS 7.2) + %s RJ45' % (port, tref, jref)
     tn = {}
     for k, pr in enumerate('ABCD'):
-        c = k + 1
         tn[str(3 * k + 1)] = 'L:P%d_TCT%s' % (port, pr)
         tn[str(3 * k + 2)] = 'L:P%d_TRX%s_P' % (port, pr); tn[str(3 * k + 3)] = 'L:P%d_TRX%s_N' % (port, pr)
         tn[str(24 - 3 * k)] = 'L:P%d_MCT%s' % (port, pr)

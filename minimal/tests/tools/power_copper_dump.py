@@ -42,7 +42,8 @@ def item_poly(item, layer):
 
 def main(src, nets_json, out):
     b = pcbnew.LoadBoard(src)
-    want = set(json.load(open(nets_json)))
+    with open(nets_json) as f:
+        want = set(json.load(f))
     cu = list(b.GetEnabledLayers().CuStack())
     names = {l: b.GetLayerName(l) for l in cu}
     acc = {n: {l: pcbnew.SHAPE_POLY_SET() for l in cu} for n in want}
@@ -95,7 +96,8 @@ def main(src, nets_json, out):
         for l in cu:
             if acc[n][l].OutlineCount():
                 res[n]['copper'][names[l]] = poly_out(acc[n][l])
-    json.dump(dict(layers=[names[l] for l in cu], nets=res), open(out, 'w'))
+    with open(out, 'w') as f:
+        json.dump(dict(layers=[names[l] for l in cu], nets=res), f)
 
 
 if __name__ == '__main__':

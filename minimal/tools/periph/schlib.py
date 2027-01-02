@@ -1,7 +1,8 @@
 """helpers to build KiCad schematic s-expr text"""
-import re, uuid, math, sys, os
+import re, uuid, sys, os
+from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sch import parse_top, find, first, unq, prop, TOK
+from sch import parse_top, find, first, unq, TOK
 
 SY = '/nix/store/1zvkafhqwk2i7vbszbswi3iqcjp3jvir-kicad-symbols-402e704beb/share/kicad/symbols/'
 
@@ -19,7 +20,7 @@ def block_span(text, start):
     raise ValueError
 
 def lib_block(path, name):
-    t = open(path).read()
+    t = Path(path).read_text()
     i = t.find('\n\t(symbol "%s"' % name)
     if i < 0: raise KeyError(name)
     i += 1

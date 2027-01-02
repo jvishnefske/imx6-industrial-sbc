@@ -3,7 +3,7 @@ F/In1 cross-layer separation >= RREF (reference rule), --keep sol.json pins thos
 CP-SAT: maximum routable DDR nets under <=2 vias, monotone, planar-per-layer gap, local geometric conflicts.
 usage: py_sat.sh solve.py [--lanes strict|relaxed] [--time 120] [--out sol.json]
 """
-import json, sys, itertools, collections, argparse, time, math
+import sys, itertools, collections, argparse, time, math
 import satio as pg
 from ortools.sat.python import cp_model
 
@@ -22,7 +22,7 @@ ap.add_argument('--targets', default=None)            # comma list: only these e
 A = ap.parse_args()
 
 D = pg.read_json(A.opts); OPTS = D['opts']; CONF = D['conf']; YA, YB = D['YA'], D['YB']
-_NI = json.load(open('nets.json'))
+_NI = pg.read_json('nets.json')
 def _xr(o):
     xs = [v for s in o['segs'] for v in (s[1], s[3])] + [v[0] for v in o['vias']]
     return min(xs), max(xs)
@@ -32,7 +32,7 @@ for k, o in enumerate(OPTS):
     lo, hi = _xr(o)
     if lo < min(x1, x2) - 2.0 - 1e-6 or hi > max(x1, x2) + 2.0 + 1e-6: _drop.add(k)
 print('options dropped for lateral excursion >2 mm:', len(_drop), 'of', len(OPTS))
-NETS = list(json.load(open('nets.json')))
+NETS = list(pg.read_json('nets.json'))
 GAPV = [(104.6, 112.3), (98.9, 113.3), (107.0, 116.4), (100.4, 118.5), (107.4, 119.0)]
 CV = A.cv          # track centre to gap-via centre (B: 0.1 hole r + 0.2 hole clr + 0.045 hw; A: 0.05+0.15+0.038)
 S = 100            # 0.01 mm units
@@ -55,7 +55,7 @@ def reach_ok(xa, xb):
 
 # ---------------- greedy "trivial" pass: route nets one by one, cheapest first, no SAT ----------------
 def greedy():
-    chosen = {}; used = set(); order_ok = []
+    chosen = {}
     def ordered(n, l, xa, xb):
         for m, (l2, xa2, xb2) in chosen.items():
             if l2 != l: continue
@@ -167,7 +167,7 @@ for o, (ox, oy) in enumerate(GAPV):
         m.AddBoolOr([actv(i, j).Not(), W[j].Not(), W[i], left(j, i)])
 
 # F-only gap obstacles: top-side pads between the cut lines (circle approx: half-diagonal + clr + hw)
-G_ = json.load(open('geo.json'))
+G_ = pg.read_json('geo.json')
 FOB = [(p['x'], p['y'], math.hypot(p['w'], p['h']) / 2 + 0.09 + 0.045) for p in G_['pads']
        if 'F' in p['lay'] and YA - 0.4 < p['y'] < YB + 0.4 and 88 < p['x'] < 116]
 print('F gap obstacles', len(FOB))

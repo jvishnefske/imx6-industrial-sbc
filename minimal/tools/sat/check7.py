@@ -7,9 +7,10 @@ v5 checker: also rejects horizontal segments, any angle other than 90/45 deg, an
 Check routed DDR nets on a board: <=2 vias (incl. VIP), no F.Cu, B.Cu escape <=3 mm per end,
 inner-layer path monotone in y (non-decreasing from U1 to U2) except the local B.Cu stub inside the U2 field,
 single inner layer, connectivity U1 ball -> U2 ball.  usage: kpy.sh check.py board.kicad_pcb"""
-import pcbnew, sys, json, collections, math
+import pcbnew, sys, collections, math
+import satio as pg
 b = pcbnew.LoadBoard(sys.argv[1]); mm = pcbnew.ToMM
-NETS = json.load(open('nets.json'))
+NETS = pg.read_json('nets.json')
 LN = {pcbnew.F_Cu: 'F', pcbnew.In1_Cu: 'I1', pcbnew.In4_Cu: 'I4', pcbnew.B_Cu: 'B'}
 base = pcbnew.LoadBoard(sys.argv[2]) if len(sys.argv) > 2 else None
 BK = set()
@@ -81,8 +82,6 @@ for n, info in NETS.items():
     for s in segs:
         a, c = (round(s[1], 3), round(s[2], 3)), (round(s[3], 3), round(s[4], 3))
         adj[a].append((c, s[0])); adj[c].append((a, s[0]))
-    for v in vias:
-        pass
     start = (round(info['U1'][1], 3), round(info['U1'][2], 3)); goal = (round(info['U2'][1], 3), round(info['U2'][2], 3))
     # BFS over points, vias connect layers at same point
     seen = {start}; q = [start]; par = {start: None}

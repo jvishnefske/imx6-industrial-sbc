@@ -18,7 +18,6 @@ import json
 import os
 import re
 import sys
-import uuid
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sch import parse_top, first, unq, prop, R, libpins, sym_pins

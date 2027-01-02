@@ -4,13 +4,14 @@ and compute pairwise conflicts between options of different nets.  Pure numpy (+
 Every route: <=2 vias, monotone in y (except the local B.Cu stub inside the U2 field), F.Cu unused,
 B.Cu only for <=3 mm escapes.  Output: opts.json
 """
-import json, math, itertools, sys, collections
+import math, sys, collections
+import satio as pg
 import numpy as np
 from numba import njit
 
-G = json.load(open('geo.json'))
-NETS = json.load(open('nets.json'))
-VIPOK = json.load(open('../r3/vipok.json'))
+G = pg.read_json('geo.json')
+NETS = pg.read_json('nets.json')
+VIPOK = pg.read_json('../r3/vipok.json')
 
 YA, YB = 112.0, 119.6            # cut lines (inner layers) bounding the order-model gap
 WF = 0.09                        # escape / field track width
@@ -72,10 +73,9 @@ def fixed_ok(net, osegs, ovias):
         for (sl, sx1, sy1, sx2, sy2, shw, sn) in segs:
             if sn == net or sl != l: continue
             if segseg((x1, y1, x2, y2), (sx1, sy1, sx2, sy2)) < hw + shw + CL - 1e-6: return False
-        if True:
-            for (rl, a, b_, c, d, rn) in rects:
-                if rl != l or rn == net or c < bx0 or a > bx1 or d < by0 or b_ > by1: continue
-                if rectseg((a, b_, c, d), (x1, y1, x2, y2)) < hw + CL - 1e-6: return False
+        for (rl, a, b_, c, d, rn) in rects:
+            if rl != l or rn == net or c < bx0 or a > bx1 or d < by0 or b_ > by1: continue
+            if rectseg((a, b_, c, d), (x1, y1, x2, y2)) < hw + CL - 1e-6: return False
     for (vx, vy) in ovias:
         for (cl, cx, cy, rc, rh, cn) in circ:
             if cn == net or abs(cx - vx) > 1.5 or abs(cy - vy) > 1.5: continue
@@ -184,7 +184,6 @@ def u2_options(net, info):
         sites += [(r2(x + d), vy) for vy in (129.4, 130.2) for d in (-0.4, 0.0, 0.4)]
     for (vx, vy) in sites:
         # B.Cu stub from via to ball (local escape inside U2 field)
-        up = vy > y          # via is south of ball -> stub goes north
         bopts = []
         has_between = any(min(vy, y) < by < max(vy, y) and abs(bx - x) < 0.01 for (bx, by) in U2BALLS)
         blines = [r2(x + c + o) for c in (-0.4, 0.4) for o in (-0.09, 0.0, 0.09)] + ([] if has_between else [r2(x)])
@@ -266,7 +265,7 @@ def _pseg(px, py, ax, ay, bx, by):
         t = ((px - ax) * dx + (py - ay) * dy) / L2
         t = min(1.0, max(0.0, t))
     ex = px - ax - t * dx; ey = py - ay - t * dy
-    return math.sqrt(ex * ex + ey * ey)
+    return math.hypot(ex, ey)
 
 @njit(cache=True)
 def _cross(ax, ay, bx, by, cx, cy, dx, dy):
@@ -313,4 +312,4 @@ pairs = sorted({(min(a, b), max(a, b)) for a, b in pairs})
 print('options', len(ALL), 'conflict pairs', len(pairs))
 for o in ALL:
     o['segs'] = [list(s) for s in o['segs']]; o['vias'] = [list(v) for v in o['vias']]
-json.dump({'opts': ALL, 'conf': pairs, 'YA': YA, 'YB': YB}, open('opts.json', 'w'))
+pg.write_json('opts.json', {'opts': ALL, 'conf': pairs, 'YA': YA, 'YB': YB})

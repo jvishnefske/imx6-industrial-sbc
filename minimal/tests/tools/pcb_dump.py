@@ -25,7 +25,8 @@ MM = 1e-6
 
 def stackup_z(src, b):
     """copper mid-plane depth (mm) per copper layer, from the (stackup ...) block of the board file"""
-    text = open(src, encoding='utf-8').read()
+    with open(src, encoding='utf-8') as f:
+        text = f.read()
     m = re.search(r'\(stackup\b', text)
     if not m:
         return {}
@@ -105,8 +106,8 @@ def main(src, out):
             if w not in n['widths']:
                 n['widths'].append(w)
     layers = [b.GetLayerName(l) for l in b.GetEnabledLayers().CuStack()]
-    json.dump(dict(footprints=fps, nets=nets, layers=layers, stackup_z=stackup_z(src, b), routing=routing),
-              open(out, 'w'))
+    with open(out, 'w') as f:
+        json.dump(dict(footprints=fps, nets=nets, layers=layers, stackup_z=stackup_z(src, b), routing=routing), f)
 
 
 if __name__ == '__main__':

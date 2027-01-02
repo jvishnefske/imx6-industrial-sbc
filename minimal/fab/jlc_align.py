@@ -16,6 +16,7 @@ counts (a part that really is symmetric, or one whose pin 1 cannot be told): loo
 """
 import math, re
 from collections import namedtuple
+from pathlib import Path
 
 TOL = 0.8  # mm; the libraries differ by up to ~0.55 mm in pad centre on the same land pattern. Fine-pitch and small
 # parts get 0.45 x the smallest distance between two differently numbered pads instead, so a neighbour never counts.
@@ -100,4 +101,4 @@ def fit(ours, ee):
 
 
 def easyeda_pads(path):
-    return pads(open(path).read())
+    return pads(Path(path).read_text())

@@ -43,7 +43,6 @@ def build_and_solve(M, vias=2, lane='relaxed', swaps=False, fixed=None, tlimit=6
 
     m = cp_model.CpModel()
     SW = m.NewBoolVar('swap') if swaps else None
-    roles = M['roles']
     # ---- per-net state graph ----
     S = {}           # (n, sid) -> dict(var, k, kind, l/pid, pos, lo, hi)
     by_nk = defaultdict(list)

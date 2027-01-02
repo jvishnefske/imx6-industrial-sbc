@@ -204,7 +204,7 @@ def build(stage, fix_t=None):
 def evaluate(xval):
     Ls = {}; lat = 0.0; bends = 0
     for n in nets:
-        p = P[n]; L = 0.0; prev = None
+        p = P[n]; L = 0.0
         for q in range(len(p['js']) - 1):
             j, j2 = p['js'][q], p['js'][q + 1]
             dx = xval[n, j2] - xval[n, j]; dy = ys[j2] - ys[j]
@@ -262,7 +262,6 @@ el = time.time() - t0
 out = dict(ys=ys, nets={}, stats={})
 for n in nets:
     p = P[n]
-    pts = path_pts(n, xval)
     # attach layers: walk steps and split polyline by step layer
     segs = []
     for q in range(len(p['js']) - 1):

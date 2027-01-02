@@ -8,9 +8,8 @@ only if it is exactly clean (shapely, 0.09 clearance) against fixed copper and e
 
 usage: kpy_geo.sh regularize.py board_prebus.kicad_pcb lp.json out.json [--pitch 0.2] [--report r.json]
 """
-import sys, math, argparse
+import sys, argparse
 import shapely
-from shapely import STRtree
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__file__), '..'))
 import pathguard as pg
