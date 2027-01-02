@@ -20,7 +20,8 @@ def cyard(f):
     try:
         bb = f.GetCourtyard(pcbnew.B_CrtYd if f.IsFlipped() else pcbnew.F_CrtYd).BBox()
         if bb.GetWidth() > 0: return (mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom()))
-    except Exception: pass
+    except Exception:
+        pass  # no usable courtyard on this footprint: fall back to its bounding box below
     bb = f.GetBoundingBox(False, False)
     return (mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom()))
 def hit(a, c, g=0.05): return a[0] < c[2] + g and c[0] < a[2] + g and a[1] < c[3] + g and c[1] < a[3] + g

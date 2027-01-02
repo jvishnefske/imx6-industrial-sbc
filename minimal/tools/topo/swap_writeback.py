@@ -5,8 +5,8 @@ usage: python3 swap_writeback.py sheet04.kicad_sch swaps.json
 All edits are applied at once by span, so names never clash mid-swap.
 """
 import sys, os, collections
-sys.path.insert(0, os.path.dirname(__file__))
-from sch import parse_top, find, first, prop, unq, R, libpins, sym_pins
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'periph'))
+from sch import parse_top, find, first, prop, unq, R, libpins, sym_pins    # the s-expression helpers of periph/
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import pathguard as pg
 

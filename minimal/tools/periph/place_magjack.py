@@ -67,7 +67,8 @@ def cyard(f):
     try:
         bb = f.GetCourtyard(pcbnew.B_CrtYd if f.IsFlipped() else pcbnew.F_CrtYd).BBox()
         if bb.GetWidth() > 0: return (mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom()))
-    except Exception: pass
+    except Exception:
+        pass  # no usable courtyard on this footprint: fall back to its bounding box below
     bb = f.GetBoundingBox(False, False); return (mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom()))
 def hit(a, c, g=0.0): return a[0] < c[2] + g and c[0] < a[2] + g and a[1] < c[3] + g and c[1] < a[3] + g
 def is_tht(f): return any(p.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH) for p in f.Pads())
@@ -144,7 +145,7 @@ def spiral(f, x0, y0, rot0):
                 if tht_f and any(hit(c, tb) for tb in TRK): continue
                 return True
     return False
-for it in range(6):
+for _ in range(6):
     ov = overlaps()
     if not ov: break
     for a, c in ov:

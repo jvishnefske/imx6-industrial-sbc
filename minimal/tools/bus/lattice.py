@@ -9,7 +9,7 @@ usage: kpy_geo.sh lattice.py brd.json nets.json out.json
   brd.json  : dump of the board (pads, vias, tracks) from dumpboard.py
   nets.json : U1/U2 ball terminals per DDR net (minimal/tools/sat/data/nets.json)
 """
-import sys, math, collections, os
+import sys, collections, os
 import numpy as np
 import shapely
 from shapely import STRtree
@@ -53,7 +53,6 @@ def short(n):
 def main(brd_p, nets_p, out_p):
     brd = pg.read_json(brd_p)
     nets = pg.read_json(nets_p)
-    ddr = set(nets)
     # fixed DDR copper kept: F.Cu stubs to terminators, and the U2 VIPs those stubs land on
     keep_ddr_vias = []
     for t in brd['tracks']:

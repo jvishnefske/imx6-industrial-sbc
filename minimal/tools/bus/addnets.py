@@ -4,7 +4,7 @@ joint model of all accepted nets stays feasible.
 
 usage: python3 addnets.py lat.json hint.json out.json NET1,NET2,... [--time 120] [--orders K]
 """
-import os, subprocess, sys, argparse, itertools, random
+import os, subprocess, sys, argparse, random
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import pathguard as pg
 ap = argparse.ArgumentParser()

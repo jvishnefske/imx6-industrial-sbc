@@ -7,7 +7,8 @@ usage: kpy_geo.sh build_lat.py board_in.kicad_pcb lat.json sol.json board_out.ki
   sol.json nets[n] either has lattice nodes {j1,j2,x,layer,vias} (solve_lat) or explicit
   {segs:[[layer,[x,y],[x,y]],...], vias:[[x,y],...]} (geomopt).
 """
-import sys, json, math, os
+import sys, json, os
+from pathlib import Path
 import pcbnew
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 from features import merge_collinear
@@ -23,7 +24,6 @@ def isddr(n):
 def node_paths(L, sol):
     """lattice solution -> {net: [(layer, [pts...]), ...], vias: [(x,y)]}"""
     X0, Y0, ST = L['X0'], L['Y0'], L['STEP']
-    G0, G1 = L['GAP_Y0'], L['GAP_Y1']
     ys = sol['ys']
     out = {}
     for n, p in sol['nets'].items():
@@ -49,10 +49,9 @@ def node_paths(L, sol):
 
 
 def main(bin_, latp, solp, bout, keep_other=False):
-    L = json.load(open(latp)); sol = json.load(open(solp))
+    L = json.loads(Path(latp).read_text()); sol = json.loads(Path(solp).read_text())
     G0, G1 = L['GAP_Y0'], L['GAP_Y1']
     b = pcbnew.LoadBoard(bin_)
-    fixed = {(n.split('/')[-1], tuple(xy)) for n, v in L['fixed_vip'].items() for xy in v}
     fixed_xy = set()
     for n, v in L['fixed_vip'].items():
         for i, r in v:

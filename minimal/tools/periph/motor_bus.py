@@ -45,7 +45,6 @@ def xy(p):
 def build(b, pocket):
     u = b.FindFootprintByReference('U19'); j = b.FindFootprintByReference('J11')
     U, J = pads(u), pads(j)
-    cx, cy = xy(u)
     netname = lambda p: p.GetNetname()
     routes = {}
 

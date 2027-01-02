@@ -3,7 +3,6 @@ import warnings
 
 import pytest
 
-from conftest import fmt
 
 item = pytest.mark.checklist
 

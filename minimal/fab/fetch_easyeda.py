@@ -21,7 +21,8 @@ def main():
     api.API_ENDPOINT = 'https://lceda.cn/api/products/{lcsc_id}/components?version=6.4.19.5'
     force = '--force' in sys.argv
     os.makedirs(OUT, exist_ok=True)
-    ids = sorted({r['LCSC Part #'].strip() for r in csv.DictReader(open(os.path.join(HERE, 'rex-bom-jlc.csv')))} - {''})
+    with open(os.path.join(HERE, 'rex-bom-jlc.csv'), newline='') as f:
+        ids = sorted({r['LCSC Part #'].strip() for r in csv.DictReader(f)} - {''})
     bad = []
     for i in ids:
         dst = os.path.join(OUT, i + '.kicad_mod')

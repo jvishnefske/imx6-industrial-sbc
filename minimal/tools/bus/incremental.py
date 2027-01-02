@@ -56,7 +56,10 @@ def merged_hint(cur, path):
 cur = pg.path(a.seed) if a.seed else None
 if cur:
     acc = sorted(pg.read_json(cur)['nets'])
-log = pg.open_file(os.path.join(OUTDIR, 'incremental.log'), 'a')
+LOG = os.path.join(OUTDIR, 'incremental.log')
+def log_line(msg):
+    with pg.open_file(LOG, 'a') as f:
+        f.write(msg + '\n')
 for k, g in enumerate(groups):
     g = [n for n in g if n not in acc]
     if not g:
@@ -87,7 +90,7 @@ for k, g in enumerate(groups):
         ok, st1 = attempt(a.local, 20, a.step_time); tier = 'wide'
     st = [st1 + f' [{tier}]']
     msg = f"{k:02d} +{','.join(n.replace('DRAM_', '') for n in g)}: {'OK' if ok else 'BLOCKED'} {st[-1] if st else ''} ({time.time() - t0:.0f}s) total {len(trial) if ok else len(acc)}"
-    print(msg, flush=True); log.write(msg + '\n'); log.flush()
+    print(msg, flush=True); log_line(msg)
     if ok:
         acc, cur = trial, out
     else:

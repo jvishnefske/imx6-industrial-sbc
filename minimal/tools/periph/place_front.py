@@ -101,7 +101,8 @@ def cyard(f):
     try:
         bb = f.GetCourtyard(side).BBox()
         if bb.GetWidth() > 0: return (mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom()))
-    except Exception: pass
+    except Exception:
+        pass  # no usable courtyard on this footprint: fall back to its bounding box below
     bb = f.GetBoundingBox(False, False)
     return (mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom()))
 
@@ -194,6 +195,7 @@ def bump_place(ref, x, y, rot=0):
 def pad_xy(ref, num):
     for p in fps[ref].Pads():
         if p.GetNumber() == num: return mm(p.GetPosition().x), mm(p.GetPosition().y)
+    return None
 
 # ---------------------------------------------------------------- groups
 ETH = {r for r, c in comps.items() if 'ETHERNET' in c['sheet']}

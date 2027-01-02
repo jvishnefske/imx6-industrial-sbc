@@ -23,6 +23,7 @@ def first(n,key):
 def prop(n,name):
     for p in find(n,'property'):
         if unq(p[1])==name: return unq(p[2])
+    return None
 def R(v): return round(float(v)*100)  # 0.01mm grid key
 def libpins(root):
     """lib_id -> {unit: [(num,x,y)]}  (unit 0 = common)"""

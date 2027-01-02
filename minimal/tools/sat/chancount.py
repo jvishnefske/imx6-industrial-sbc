@@ -1,4 +1,4 @@
-import pcbnew,sys,collections,math
+import pcbnew,sys,collections
 b=pcbnew.LoadBoard(sys.argv[1]); mm=pcbnew.ToMM
 def segs(layer):
     out=[]
@@ -14,7 +14,6 @@ res=collections.Counter(); ex={}
 for ref in ('U1','U2'):
     fp=b.FindFootprintByReference(ref)
     balls=[(mm(p.GetPosition().x),mm(p.GetPosition().y)) for p in fp.Pads()]
-    bs=set((round(x,2),round(y,2)) for x,y in balls)
     for lname,layer,pts in (('B.Cu pads',pcbnew.B_Cu,balls),('In1 vias',pcbnew.In1_Cu,vias),('In4 vias',pcbnew.In4_Cu,vias)):
         S_=segs(layer); P=set((round(x,2),round(y,2)) for x,y in pts)
         if layer!=pcbnew.B_Cu:   # only vias inside this BGA's area

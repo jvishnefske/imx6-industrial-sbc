@@ -8,8 +8,7 @@ Via nodes: the continuous x-interval (at y_j) where a 0.35/0.15 via fits.
 
 usage: kpy_geo.sh geom_prep.py brd.json nets.json sol.json bounds.json
 """
-import sys, math
-import numpy as np
+import sys
 import shapely
 from shapely import STRtree
 sys.path.insert(0, __import__('os').path.dirname(__file__))

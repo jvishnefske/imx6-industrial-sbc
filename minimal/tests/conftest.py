@@ -49,6 +49,7 @@ def _kicad_cli():
         if os.path.exists(p + '/bin/kicad-cli'):
             return p + '/bin/kicad-cli'
     pytest.exit('kicad-cli not found: set KICAD_CLI or make nixpkgs#kicad-small buildable', returncode=3)
+    return None  # not reached: pytest.exit() raises
 
 
 def _pcbnew_python(cli):

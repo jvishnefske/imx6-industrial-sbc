@@ -1,6 +1,4 @@
 """IMX6DQ6SDLHDG Rev.3 Table 2-2 (EIM boot) and Table 2-3 (BOOT_MODE inputs)."""
-import re
-
 import pytest
 
 item = pytest.mark.checklist

@@ -236,21 +236,21 @@ def neck(R, src, dst, exempt_mm=1.0, via_exempt_mm=0.5):
 
 # ----------------------------------------------------------------------------------------------- via max-flow
 class MaxFlow:
-    def __init__(s):
-        s.g = collections.defaultdict(dict)
+    def __init__(self):
+        self.g = collections.defaultdict(dict)
 
-    def add(s, u, v, c):
-        s.g[u][v] = s.g[u].get(v, 0) + c
-        s.g[v].setdefault(u, 0)
+    def add(self, u, v, c):
+        self.g[u][v] = self.g[u].get(v, 0) + c
+        self.g[v].setdefault(u, 0)
 
-    def run(s, S, T, inf=1e9):
+    def run(self, S, T, inf=1e9):
         f = 0
         while True:
             par = {S: None}
             q = collections.deque([S])
             while q and T not in par:
                 u = q.popleft()
-                for v, c in s.g[u].items():
+                for v, c in self.g[u].items():
                     if c > 1e-9 and v not in par:
                         par[v] = u
                         q.append(v)
@@ -258,13 +258,13 @@ class MaxFlow:
                 return f, set(par)
             v, m = T, inf
             while par[v] is not None:
-                m = min(m, s.g[par[v]][v])
+                m = min(m, self.g[par[v]][v])
                 v = par[v]
             v = T
             while par[v] is not None:
                 u = par[v]
-                s.g[u][v] -= m
-                s.g[v][u] += m
+                self.g[u][v] -= m
+                self.g[v][u] += m
                 v = u
             f += m
             if f >= inf / 2:
@@ -342,7 +342,8 @@ def via_flow(R, src, dst):
 def analyse_rail(dump_path, rail):
     """rail: dict(net, pitch, src [spec], clusters {name: [spec]}, exempt_mm, via_exempt_mm) -> {cluster: result}"""
     import json
-    d = json.load(open(dump_path))
+    with open(dump_path) as f:
+        d = json.load(f)
     net = d['nets'][rail['net']]
     R = Raster(net, d['layers'], rail['pitch'])
     src = select(net['pads'], rail['src'])

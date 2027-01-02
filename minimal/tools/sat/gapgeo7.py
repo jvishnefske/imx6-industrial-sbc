@@ -105,10 +105,7 @@ for n in SOL['routed']:
     if n in SOL.get('swap', []):
         LEGS[n] = None                                   # searched last: free (XM, YM) against placed geometry
         continue
-    if False:
-        pass
-    else:
-        LEGS[n] = [(lu, SOL['XA'][n], YA, SOL['XB'][n], YB)]
+    LEGS[n] = [(lu, SOL['XA'][n], YA, SOL['XB'][n], YB)]
 
 res = {}; fails = []
 SWAP_FIRST = True
@@ -164,12 +161,12 @@ for layer in ('I1', 'I4', 'F'):                     # F last: it must clear ever
     legs = [(n, i, L) for n, Ls in LEGS.items() if Ls for i, L in enumerate(Ls) if L and L[0] == layer]
     # right movers rightmost first, left movers leftmost first, straight first (same heuristic as v6)
     def key(it):
-        n, i, (l, xa, ya, xb, yb) = it
+        _, _, (_, xa, _, xb, _) = it
         mv = 0 if abs(xb - xa) < 1e-6 else (1 if xb > xa else 2)
         return (mv, -xa if mv == 1 else xa)
     best = None
     order = sorted(legs, key=key)
-    for attempt in range(4):
+    for _ in range(4):
         saved = list(PLACED[layer]); r = {}; f = []
         for n, i, (l, xa, ya, xb, yb) in order:
             segs = place_leg(n, l, xa, ya, xb, yb)

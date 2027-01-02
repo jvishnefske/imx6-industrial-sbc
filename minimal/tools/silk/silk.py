@@ -44,7 +44,6 @@ def inside(a): return a[0] >= EB[0] and a[1] >= EB[1] and a[2] <= EB[2] and a[3]
 to_remove = []   # removed last: fp.Remove() breaks SWIG typing for later calls
 for fp in b.GetFootprints():
     flip = fp.IsFlipped()
-    silk = pcbnew.B_SilkS if flip else pcbnew.F_SilkS
     fab = pcbnew.B_Fab if flip else pcbnew.F_Fab
     for it in list(fp.GraphicalItems()):
         if it.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS):
@@ -142,7 +141,8 @@ def make_text(parent, s, layer, x, y, mirror):
     t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER); t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
     t.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y)))
     try: t.SetKeepUpright(True)
-    except Exception: pass
+    except Exception:
+        pass  # older KiCad text items have no keep-upright flag: the text stays as placed
     return t
 
 def place_label(fp, s, prefer_right=False):
