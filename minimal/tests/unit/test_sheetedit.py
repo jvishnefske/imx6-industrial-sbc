@@ -133,3 +133,12 @@ def test_delete_spans_removes_blocks_with_their_indent_and_newline():
     out = sheetedit.delete_spans(SHEET, sym_spans + sym_spans[:1])      # a repeated span is deleted once
     assert out == '(kicad_sch\n\t(version 20250114)\n\t(lib_symbols\n\t)\n)\n'
     sch.parse_top(out)
+
+
+def test_magjack_refuses_a_sheet_that_is_already_swapped(run_tool):
+    """periph/magjack.py edits sheet [13] in place; its guard stops it once T1 (the discrete transformer) is gone"""
+    sheet = MINIMAL / '[13] - ETHERNET PHY-SchDoc.kicad_sch'
+    before = sheet.read_bytes()
+    with pytest.raises(AssertionError, match='already swapped'):
+        run_tool('tools/periph/magjack.py')
+    assert sheet.read_bytes() == before

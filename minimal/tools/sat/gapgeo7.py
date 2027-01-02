@@ -161,7 +161,7 @@ for layer in ('I1', 'I4', 'F'):                     # F last: it must clear ever
     legs = [(n, i, L) for n, Ls in LEGS.items() if Ls for i, L in enumerate(Ls) if L and L[0] == layer]
     # right movers rightmost first, left movers leftmost first, straight first (same heuristic as v6)
     def key(it):
-        _, _, (l, xa, ya, xb, yb) = it
+        _, _, (_, xa, _, xb, _) = it
         mv = 0 if abs(xb - xa) < 1e-6 else (1 if xb > xa else 2)
         return (mv, -xa if mv == 1 else xa)
     best = None

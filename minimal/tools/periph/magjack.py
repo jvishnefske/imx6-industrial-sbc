@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sch import parse_top, first, prop, unq, R, libpins, sym_pins
 from schlib import block_span, sym_pins_from_block, symbol_inst, label_txt, label_angle_for_pin
 
-M = '/home/j/Documents/Kicad/imx6-openrex-kicad-port/minimal'
+M = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # this checkout's minimal/
 F13 = M + '/[13] - ETHERNET PHY-SchDoc.kicad_sch'
 PATH13 = '/374df68c-14cd-4a6f-8fd1-e97fb7118726/3fa318df-d681-43b1-a67c-b41a78e79c51'
 t = Path(F13).read_text()

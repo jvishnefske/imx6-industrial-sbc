@@ -4,22 +4,8 @@ Check routed DDR nets on a board: <=2 vias (incl. VIP), no F.Cu, B.Cu escape <=3
 inner-layer path monotone in y (non-decreasing from U1 to U2) except the local B.Cu stub inside the U2 field,
 single inner layer, connectivity U1 ball -> U2 ball.  usage: kpy.sh check.py board.kicad_pcb"""
 import pcbnew, sys, collections, math
-import satio as pg
-b = pcbnew.LoadBoard(sys.argv[1]); mm = pcbnew.ToMM
-NETS = pg.read_json('nets.json')
-LN = {pcbnew.F_Cu: 'F', pcbnew.In1_Cu: 'I1', pcbnew.In4_Cu: 'I4', pcbnew.B_Cu: 'B'}
-base = pcbnew.LoadBoard(sys.argv[2]) if len(sys.argv) > 2 else None
-BK = set()
-if base:
-    for t in base.GetTracks():
-        BK.add((t.GetNetname(), t.GetClass(), t.GetStart().x, t.GetStart().y, t.GetEnd().x, t.GetEnd().y))
-tr = collections.defaultdict(list); vi = collections.defaultdict(list)
-for t in b.GetTracks():
-    if (t.GetNetname(), t.GetClass(), t.GetStart().x, t.GetStart().y, t.GetEnd().x, t.GetEnd().y) in BK: continue
-    n = t.GetNetname().split('/')[-1]
-    if n not in NETS: continue
-    if t.GetClass() == 'PCB_VIA': vi[n].append((round(mm(t.GetPosition().x), 3), round(mm(t.GetPosition().y), 3)))
-    else: tr[n].append((LN.get(t.GetLayer(), '?'), mm(t.GetStart().x), mm(t.GetStart().y), mm(t.GetEnd().x), mm(t.GetEnd().y)))
+import satcheck
+b, NETS, tr, vi = satcheck.load_routes(sys.argv); mm = pcbnew.ToMM
 rows = []; bad = 0
 for n, info in NETS.items():
     if n not in tr: continue

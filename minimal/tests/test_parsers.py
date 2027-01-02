@@ -13,6 +13,13 @@ import sch
 import schlib
 
 
+def test_prop_reads_a_symbol_property_and_none_when_absent():
+    root, _ = sch.parse_top('(kicad_sch (symbol (property "Reference" "R1") (property "Value" "10k")))')
+    sym = sch.first(root, 'symbol')
+    assert sch.prop(sym, 'Value') == '10k'
+    assert sch.prop(sym, 'Footprint') is None
+
+
 def test_parse_top_spans():
     text = '(kicad_sch (version 1) (symbol "R1" (at 1 2)))'
     root, spans = sch.parse_top(text)

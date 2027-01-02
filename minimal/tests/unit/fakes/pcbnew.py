@@ -165,6 +165,13 @@ class PcbVia(_Item):
     def get_position(self):
         return self.position
 
+    def get_start(self):
+        """KiCad's PCB_VIA is a PCB_TRACK whose start and end are its position"""
+        return self.position
+
+    def get_end(self):
+        return self.position
+
 
 @kicad_api
 class BOX2I:
@@ -258,6 +265,13 @@ class FOOTPRINT:
 
     def is_flipped(self):
         return self.flipped
+
+    def get_bounding_box(self, *_flags):
+        """the box around its pads (KiCad's flags choose whether text and invisible items count: no text here)"""
+        boxes = [p.get_bounding_box() for p in self.pad_list]
+        if not boxes:
+            return BOX2I(0, 0, 0, 0)
+        return BOX2I(min(b.x0 for b in boxes), min(b.y0 for b in boxes), max(b.x1 for b in boxes), max(b.y1 for b in boxes))
 
     def get_courtyard(self, layer):
         """the courtyard outline on layer (BBox() gives its box); raises like KiCad when the footprint has none"""
