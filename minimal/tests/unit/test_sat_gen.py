@@ -52,7 +52,8 @@ def check_options(data, nets, fixed_ok, layers):
         assert fixed_ok(o['net'], [tuple(s) for s in o['segs']], [tuple(v) for v in o['vias']])
     assert data['conf'], 'two nets under one BGA always have some conflicting options'
     for a, b in data['conf']:
-        assert a < b and opts[a]['net'] != opts[b]['net']
+        assert a < b
+        assert opts[a]['net'] != opts[b]['net']
     assert (data['YA'], data['YB']) == (112.0, 119.6)
 
 
@@ -140,8 +141,10 @@ def test_load_inputs_rounds_coordinates_for_v6(workdir, satgen):
     geo['tracks'][0]['y2'] = 7.654321
     write_json('geo.json', geo)
     geo2, nets, vipok = satgen.load_inputs(round4=True)
-    assert geo2['pads'][0]['x'] == 1.2346 and geo2['tracks'][0]['y2'] == 7.6543
-    assert list(nets) == ['DRAM_D3'] and vipok == read_json('../r3/vipok.json')
+    assert geo2['pads'][0]['x'] == 1.2346
+    assert geo2['tracks'][0]['y2'] == 7.6543
+    assert list(nets) == ['DRAM_D3']
+    assert vipok == read_json('../r3/vipok.json')
     assert satgen.load_inputs()[0]['pads'][0]['x'] == 1.234567
 
 
