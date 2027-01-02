@@ -5,7 +5,7 @@ on:
   push:
     branches: [minimal-board]
   schedule:
-    - cron: '17 4 * * *'
+    - cron: '17 17 * * *'
   workflow_dispatch:
     inputs:
       seconds:
